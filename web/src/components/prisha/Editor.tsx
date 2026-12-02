@@ -20,6 +20,8 @@ type QDraft = {
   accept: string;
   choices: string;
   hint: string;
+  /** Not edited here; kept so a copied learn / spell / order question still works. */
+  extra?: Pick<Question, "kind" | "meaning" | "say">;
 };
 type PDraft = { id: string; instruction: string; helper: string; questions: QDraft[] };
 
@@ -38,6 +40,7 @@ const toQDraft = (q: Question): QDraft => ({
   accept: q.accept?.join(", ") ?? "",
   choices: q.choices?.join(", ") ?? "",
   hint: q.hint ?? "",
+  extra: q.kind || q.meaning || q.say ? { kind: q.kind, meaning: q.meaning, say: q.say } : undefined,
 });
 
 const blankQ = (): QDraft => ({ id: newId("q"), prompt: "", image: "", sequence: "", answer: "", accept: "", choices: "", hint: "" });
@@ -146,6 +149,7 @@ export default function Editor({ initial, knownSubjects, onSave, onCancel }: Pro
           accept: splitList(q.accept),
           choices: splitList(q.choices).filter((c) => c !== q.answer.trim()),
           hint: q.hint.trim() || undefined,
+          ...q.extra,
         });
       });
       if (qs.length) built.push({ id: p.id, instruction: p.instruction.trim() || `Part ${pi + 1}`, helper: p.helper.trim() || undefined, questions: qs });

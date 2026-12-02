@@ -16,6 +16,17 @@ export type Question = {
   /** Wrong choices shown next to the answer. Empty = typing only. */
   choices?: string[];
   hint?: string;
+  /**
+   * How the child answers. Missing = the usual choose / type question.
+   *  - "learn": a word card (word, letters, meaning, 🔊); tapping "I said it" counts.
+   *  - "spell": tap the shuffled letters of `answer` into empty slots.
+   *  - "order": tap the words of `answer` (space-separated) into the right order.
+   */
+  kind?: "learn" | "spell" | "order";
+  /** A meaning shown under the prompt, e.g. Hindi "रविवार" for Sunday. */
+  meaning?: string;
+  /** What the 🔊 next to the prompt reads, when it differs from the prompt. */
+  say?: string;
 };
 
 export type Part = {
