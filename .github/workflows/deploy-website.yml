@@ -58,6 +58,28 @@ jobs:
       # are uploaded. Removing empty directories here means they are never
       # tracked, so there is nothing to delete later. This holds for every
       # deploy, not just the next one.
+      # The real cause of the recurring "550 No such file or directory":
+      # FTP-Deploy-Action deletes files with paths relative to the website
+      # folder, but deletes FOLDERS with an absolute path ("/" + folder), which
+      # on this Hostinger account is not the website folder. So any folder that
+      # disappears between two builds fails the job, after every file is
+      # already uploaded. The only such folder is out/_next/static/<buildId>/,
+      # whose name changes on every build. It holds _buildManifest.js,
+      # _ssgManifest.js and _clientMiddlewareManifest.js, which only the
+      # pages router loads; this site is app-router only and no page or chunk
+      # references them (checked below). Not uploading the folder means no
+      # folder ever has to be deleted, so deploys stop failing.
+      - name: Drop the per-build manifest folder from the export
+        working-directory: web
+        run: |
+          for d in $(find out/_next/static -mindepth 1 -maxdepth 1 -type d ! -name chunks ! -name media); do
+            id=$(basename "$d")
+            if grep -rqE "_buildManifest|_ssgManifest|_clientMiddlewareManifest|static/$id/" out --exclude-dir="$id"; then
+              echo "Something references $d — keeping it."; exit 1
+            fi
+            echo "Removing $d (unreferenced build manifests)"; rm -rf "$d"
+          done
+
       - name: Remove empty directories from the export
         working-directory: web
         run: |
@@ -86,6 +108,10 @@ jobs:
       # files but never wrote the new state, so every later run tried to delete
       # that folder again and died with 550 after uploading. A fresh state name
       # uploads everything once, deletes nothing, and writes a clean state.
+      #
+      # state-name v6 (Dec 2026): v5 states still list the old
+      # _next/static/<buildId> folders. A fresh name deletes nothing once;
+      # from then on the step above keeps those folders out of the sync.
       # continue-on-error only lets the retry step below run; the job still
       # fails if the retry fails too.
       - name: Deploy to Hostinger via FTP
@@ -98,7 +124,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: web/out/
           server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
-          state-name: .ftp-deploy-sync-state-v5.json
+          state-name: .ftp-deploy-sync-state-v6.json
           dangerous-clean-slate: false
           exclude: |
             **/.git*
@@ -117,7 +143,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: web/out/
           server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
-          state-name: .ftp-deploy-sync-state-v5.json
+          state-name: .ftp-deploy-sync-state-v6.json
           dangerous-clean-slate: false
           exclude: |
             **/.git*
