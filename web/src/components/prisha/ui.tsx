@@ -1,6 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { askMic, micPermission, type MicState } from "@/lib/prisha/speech";
 
 /*
  * Many computers have no Marathi voice (Windows almost never does), and the
@@ -176,3 +177,49 @@ export const GENTLE = [
   "Nice effort! Let's learn this one 🌱",
 ];
 export const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
+
+/**
+ * The microphone is blocked: a button that asks the browser again, and the
+ * steps to unblock it in site settings when the browser no longer asks.
+ */
+export function MicHelp({ onAllowed, compact = false }: { onAllowed?: () => void; compact?: boolean }) {
+  const [state, setState] = useState<MicState | "checking">("checking");
+  const [tried, setTried] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    micPermission().then((s) => alive && setState(s));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const allow = async () => {
+    setTried(true);
+    const ok = await askMic();
+    setState(ok ? "granted" : await micPermission());
+    if (ok) onAllowed?.();
+  };
+  if (state === "granted") {
+    return compact ? null : <p className="ph-mic-ok">✅ Microphone is allowed — “Say it · बोला” is ready.</p>;
+  }
+  const blocked = state === "denied" || tried;
+  return (
+    <div className="ph-michelp" role="status">
+      <p className="ph-michelp-title">🎤 {blocked ? "The microphone is blocked for this site" : "Allow the microphone to answer by speaking"}</p>
+      <button type="button" className="ph-btn ph-btn-main" onClick={allow}>
+        🎤 Allow microphone · माइक चालू करें
+      </button>
+      {blocked && (
+        <div className="ph-michelp-steps">
+          <p>
+            <b>Android (Chrome):</b> tap the ⚙️/🔒 icon left of <b>printsahaj.com</b> in the address bar → <b>Permissions</b> →{" "}
+            <b>Microphone</b> → <b>Allow</b>. Then reload the page.
+          </p>
+          <p>
+            <b>iPhone (Safari):</b> tap <b>aA</b> in the address bar → <b>Website Settings</b> → <b>Microphone</b> → <b>Allow</b>.
+          </p>
+          <p className="ph-michelp-note">Speaking is optional — tapping the answers always works.</p>
+        </div>
+      )}
+    </div>
+  );
+}
