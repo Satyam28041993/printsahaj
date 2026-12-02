@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { listenOnce, matchSpoken, speechSupported } from "@/lib/prisha/speech";
 import { isCorrect } from "@/lib/prisha/store";
 import type { Mode, Question, Worksheet } from "@/lib/prisha/types";
+import TapBuilder from "./TapBuilder";
 import { Avatar, CHEERS, CornerPhoto, GENTLE, Picture, SpeakButton, TopBar, pick, roundStars, shuffle, speak } from "./ui";
 
 type Item = { q: Question; instruction: string; helper?: string };
@@ -47,6 +48,8 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
   const [canListen] = useState(speechSupported);
   const [listening, setListening] = useState(false);
   const [heard, setHeard] = useState("");
+  /** Bumped by "Try again" so the tap-to-build tiles start fresh. */
+  const [tryKey, setTryKey] = useState(0);
   const stopListening = useRef<(() => void) | null>(null);
   // Stop the mic when leaving the screen.
   useEffect(() => () => stopListening.current?.(), []);
@@ -61,6 +64,8 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
   const item = items[index];
   const q = item?.q;
   const hasChoices = !!q?.choices?.length;
+  /** Learn cards and tap-to-build questions have their own controls. */
+  const special = q?.kind === "learn" || q?.kind === "spell" || q?.kind === "order";
   const useTyping = typing || !hasChoices;
 
   const options = useMemo(
@@ -290,11 +295,40 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
           </div>
         )}
 
-        <p className="ph-prompt" lang={worksheet.lang}>
+        <p className={`ph-prompt${q.kind === "learn" ? " ph-prompt-word" : ""}`} lang={worksheet.lang}>
           {q.prompt}
+          {q.say && <SpeakButton text={q.say} lang={worksheet.lang} label="Listen again" />}
         </p>
+        {q.kind === "learn" && (
+          <p className="ph-spellout" aria-label={`Spelling: ${q.answer.split("").join(" ")}`}>
+            {q.answer.toUpperCase().split("").join(" – ")}
+          </p>
+        )}
+        {q.meaning && (
+          <p className="ph-meaning" lang="hi">
+            {q.meaning}
+          </p>
+        )}
 
-        {hasChoices && (
+        {q.kind === "learn" ? (
+          <div className="ph-actions">
+            <button type="button" className="ph-btn ph-btn-main ph-btn-big" onClick={() => answer(q.answer)} disabled={status === "right"}>
+              🗣️ I said “{q.answer}”!
+            </button>
+          </div>
+        ) : q.kind === "spell" || q.kind === "order" ? (
+          <TapBuilder
+            key={`${q.id}-${tryKey}`}
+            tokens={q.kind === "spell" ? q.answer.toUpperCase().split("") : q.answer.split(" ")}
+            joiner={q.kind === "spell" ? "" : " "}
+            variant={q.kind === "spell" ? "letter" : "word"}
+            lang={worksheet.lang}
+            solved={status === "right"}
+            onCheck={answer}
+          />
+        ) : null}
+
+        {hasChoices && !special && (
           <div className="ph-inputswitch" role="group" aria-label="How to answer">
             <button type="button" className={!typing ? "on" : ""} onClick={() => setTypingPref(false)}>
               👆 Choose
@@ -305,7 +339,7 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
           </div>
         )}
 
-        {useTyping ? (
+        {special ? null : useTyping ? (
           <form
             className="ph-typeform"
             onSubmit={(e) => {
@@ -349,7 +383,7 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
           </div>
         )}
 
-        {canListen && (
+        {canListen && q.kind !== "spell" && q.kind !== "order" && (
           <div className="ph-voice">
             <button
               type="button"
@@ -381,6 +415,13 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
         {status === "wrong" && (
           <div className="ph-feedback ph-feedback-soft" role="status">
             <p className="ph-feedback-msg">{message}</p>
+            {(q.kind === "spell" || q.kind === "order") && rightStart(q, last) > 0 && (
+              <p className="ph-hint">
+                👍 {rightStart(q, last) === 1
+                  ? `The first ${q.kind === "spell" ? "letter is" : "day is"} right!`
+                  : `The first ${rightStart(q, last)} ${q.kind === "spell" ? "letters are" : "days are"} right!`}
+              </p>
+            )}
             {q.hint && <p className="ph-hint">💡 {q.hint}</p>}
             <p className="ph-correct" lang={worksheet.lang}>
               The answer is <strong>{q.answer}</strong>
@@ -398,6 +439,7 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
                 setStatus("asking");
                 setTyped("");
                 setHeard("");
+                setTryKey((k) => k + 1);
               }}
             >
               🔁 Try again
@@ -412,4 +454,14 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
       </section>
     </div>
   );
+}
+
+/** How many letters (spell) or days (order) at the start of a wrong try are already right. */
+function rightStart(q: Question, given: string): number {
+  const split = (t: string) => (q.kind === "spell" ? t.toLowerCase().split("") : t.toLowerCase().split(" "));
+  const want = split(q.answer);
+  const got = split(given);
+  let n = 0;
+  while (n < want.length && got[n] === want[n]) n++;
+  return n;
 }
