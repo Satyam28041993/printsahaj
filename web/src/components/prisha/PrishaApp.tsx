@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   emptyProgress,
   loadCustom,
@@ -17,7 +17,8 @@ import type { Mode, Progress, Worksheet } from "@/lib/prisha/types";
 import { BUILT_IN, SUBJECTS, subjectStyle } from "@/lib/prisha/worksheets";
 import Editor, { cropPortrait } from "./Editor";
 import Runner, { type RoundResult } from "./Runner";
-import { Avatar, CornerPhoto, StarCount, TopBar } from "./ui";
+import { speechSupported } from "@/lib/prisha/speech";
+import { Avatar, CornerPhoto, MicHelp, StarCount, TopBar } from "./ui";
 
 type View =
   | { name: "home" }
@@ -36,17 +37,58 @@ export default function PrishaApp() {
   const [parentOk, setParentOk] = useState(false);
   const [notice, setNotice] = useState("");
   const roundRef = useRef(0);
+  /*
+   * Every screen is a browser-history entry, so the ⬅ button and the
+   * phone's own back button both go one screen back (worksheet → list →
+   * home) instead of leaving the hub. Views stay in memory; history only
+   * holds their position (Next.js keeps its own state alongside).
+   */
+  const stack = useRef<View[]>([{ name: "home" }]);
+  const pos = useRef(0);
+  useEffect(() => {
+    window.history.replaceState({ ...window.history.state, prishaPos: 0 }, "");
+    const onPop = (e: PopStateEvent) => {
+      const p = typeof e.state?.prishaPos === "number" ? e.state.prishaPos : 0;
+      const v = stack.current[p];
+      pos.current = v ? p : 0;
+      setView(v ?? { name: "home" });
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   const all = [...BUILT_IN, ...custom];
   const byId = (id: string) => all.find((w) => w.id === id);
   const subjects = Array.from(new Set([...SUBJECTS.slice(0, 2).map((s) => s.name), ...all.map((w) => w.subject)]));
 
-  const go = (v: View) => {
+  /** Opens a screen; `replace` swaps the current one (e.g. Practice ⇄ Test). */
+  const go = (v: View, replace = false) => {
+    if (v.name === "home") return home();
+    if (replace) stack.current[pos.current] = v;
+    else {
+      pos.current += 1;
+      stack.current = [...stack.current.slice(0, pos.current), v];
+      window.history.pushState({ prishaPos: pos.current }, "");
+    }
     setView(v);
     window.scrollTo({ top: 0 });
   };
-  const run = (worksheetId: string, mode: Mode, onlyIds?: string[], label?: string) =>
-    go({ name: "run", worksheetId, mode, onlyIds, label, round: ++roundRef.current });
+  /** One screen back. */
+  const back = () => {
+    if (pos.current > 0) window.history.back();
+    else home();
+  };
+  /** Straight to the home screen, dropping the screens in between. */
+  const home = () => {
+    if (pos.current > 0) window.history.go(-pos.current);
+    else {
+      setView({ name: "home" });
+      window.scrollTo({ top: 0 });
+    }
+  };
+  const run = (worksheetId: string, mode: Mode, onlyIds?: string[], label?: string, replace = false) =>
+    go({ name: "run", worksheetId, mode, onlyIds, label, round: ++roundRef.current }, replace);
 
   const updateCustom = (list: Worksheet[]) => {
     const ok = saveCustom(list);
@@ -86,8 +128,9 @@ export default function PrishaApp() {
         photo={photo}
         mode={view.mode}
         onlyIds={view.onlyIds}
-        onExit={() => go({ name: "home" })}
-        onPracticeIds={(ids) => run(ws.id, "practice", ids)}
+        onExit={back}
+        onHome={home}
+        onPracticeIds={(ids) => run(ws.id, "practice", ids, undefined, true)}
         onFinish={(r) => saveRound(ws, view.mode, view.onlyIds, view.label, r)}
       />
     );
@@ -100,16 +143,16 @@ export default function PrishaApp() {
       <div className="ph-screen">
         <TopBar
           title={style ? `${style.emoji} ${style.name}` : view.mode === "test" ? "📝 Take a test" : "🎯 Practice"}
-          onBack={() => go({ name: "home" })}
+          onBack={back}
           right={<Avatar photo={photo} size="sm" />}
         />
         <CornerPhoto photo={photo} />
         {view.subject && (
           <div className="ph-modeswitch" role="group" aria-label="Mode">
-            <button type="button" className={view.mode === "practice" ? "on" : ""} onClick={() => go({ ...view, mode: "practice" })}>
+            <button type="button" className={view.mode === "practice" ? "on" : ""} onClick={() => go({ ...view, mode: "practice" }, true)}>
               🎯 Practice
             </button>
-            <button type="button" className={view.mode === "test" ? "on" : ""} onClick={() => go({ ...view, mode: "test" })}>
+            <button type="button" className={view.mode === "test" ? "on" : ""} onClick={() => go({ ...view, mode: "test" }, true)}>
               📝 Test
             </button>
           </div>
@@ -162,7 +205,7 @@ export default function PrishaApp() {
   if (view.name === "progress") return renderProgress();
 
   if (view.name === "parent") {
-    if (!parentOk) return <ParentGate onPass={() => setParentOk(true)} onBack={() => go({ name: "home" })} />;
+    if (!parentOk) return <ParentGate onPass={() => setParentOk(true)} onBack={back} />;
     return renderParent();
   }
 
@@ -171,13 +214,13 @@ export default function PrishaApp() {
       <Editor
         initial={view.worksheet}
         knownSubjects={all.map((w) => w.subject)}
-        onCancel={() => go({ name: "parent" })}
+        onCancel={back}
         onSave={(w) => {
           const exists = custom.some((c) => c.id === w.id);
           const ok = updateCustom(exists ? custom.map((c) => (c.id === w.id ? w : c)) : [...custom, w]);
           if (ok) {
             setNotice(`Saved “${w.title}”.`);
-            go({ name: "parent" });
+            back();
           }
           return ok;
         }}
@@ -253,7 +296,7 @@ export default function PrishaApp() {
     }
     return (
       <div className="ph-screen">
-        <TopBar title="🏆 My Progress" onBack={() => go({ name: "home" })} right={<StarCount n={progress.stars} />} />
+        <TopBar title="🏆 My Progress" onBack={back} right={<StarCount n={progress.stars} />} />
         <section className="ph-stats">
           <div className="ph-stat">
             <b>{total}</b>
@@ -349,7 +392,7 @@ export default function PrishaApp() {
 
     return (
       <div className="ph-screen">
-        <TopBar title="👨‍👩‍👧 Parent corner" onBack={() => go({ name: "home" })} />
+        <TopBar title="👨‍👩‍👧 Parent corner" onBack={back} />
         {notice && (
           <p className="ph-notice" role="status">
             {notice}
@@ -451,6 +494,19 @@ export default function PrishaApp() {
             The photo stays <strong>only in this browser on this device</strong> — it is not uploaded to the website. Add it again on
             another phone or laptop (or restore a backup there).
           </p>
+        </section>
+
+        <section className="ph-card">
+          <h2 className="ph-h2">🎤 Microphone</h2>
+          <p className="ph-text">
+            Prisha can answer by speaking with the “Say it · बोला” button. The browser asks once for the microphone; if it was
+            blocked, allow it here.
+          </p>
+          {speechSupported() ? (
+            <MicHelp />
+          ) : (
+            <p className="ph-text">This browser cannot listen. Use Chrome on Android or Safari on iPhone — tapping answers works everywhere.</p>
+          )}
         </section>
 
         <section className="ph-card">

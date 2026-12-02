@@ -165,3 +165,32 @@ export function listenOnce(lang: string, onStart?: (stop: () => void) => void): 
     onStart?.(() => r.abort());
   });
 }
+
+/* ---- Microphone permission ---- */
+
+export type MicState = "granted" | "denied" | "prompt" | "unknown";
+
+/** What the browser has decided about the mic for this site ("unknown" where it won't say, e.g. older Safari). */
+export async function micPermission(): Promise<MicState> {
+  try {
+    const r = await navigator.permissions.query({ name: "microphone" as PermissionName });
+    return r.state;
+  } catch {
+    return "unknown";
+  }
+}
+
+/**
+ * Shows the browser's own "Allow microphone?" question and closes the mic
+ * straight away. Resolves false when the answer is no, or was "Block"
+ * earlier (then only the browser's site settings can change it).
+ */
+export async function askMic(): Promise<boolean> {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach((t) => t.stop());
+    return true;
+  } catch {
+    return false;
+  }
+}

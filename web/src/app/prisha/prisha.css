@@ -1530,3 +1530,41 @@ body:has(.ph-root) {
   min-height: 52px;
   padding: 6px 14px;
 }
+
+/* ---------- Microphone help ---------- */
+
+.ph-michelp {
+  margin: 12px auto 0;
+  max-width: 520px;
+  padding: 14px;
+  border: 3px dashed #c9b6ff;
+  border-radius: 20px;
+  background: #f6f1ff;
+  text-align: left;
+}
+.ph-michelp-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+}
+.ph-michelp > .ph-btn {
+  display: flex;
+  margin: 0 auto;
+}
+.ph-michelp-steps {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.ph-michelp-steps p {
+  margin: 0 0 8px;
+}
+.ph-michelp-note {
+  color: var(--ph-muted);
+}
+.ph-mic-ok {
+  margin: 6px 0 0;
+  font-weight: 700;
+  color: var(--ph-good);
+}

@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { listenOnce, matchSpoken, speechSupported } from "@/lib/prisha/speech";
+import { askMic, listenOnce, matchSpoken, micPermission, speechSupported } from "@/lib/prisha/speech";
 import { isCorrect } from "@/lib/prisha/store";
 import type { Mode, Question, Worksheet } from "@/lib/prisha/types";
 import TapBuilder from "./TapBuilder";
-import { Avatar, CHEERS, CornerPhoto, GENTLE, Picture, SpeakButton, TopBar, pick, roundStars, shuffle, speak } from "./ui";
+import { Avatar, CHEERS, CornerPhoto, GENTLE, MicHelp, Picture, SpeakButton, TopBar, pick, roundStars, shuffle, speak } from "./ui";
 
 type Item = { q: Question; instruction: string; helper?: string };
 
@@ -23,13 +23,16 @@ type Props = {
   /** Only these questions (practising mistakes). */
   onlyIds?: string[];
   onFinish: (r: RoundResult) => void;
+  /** One screen back (the worksheet list). */
   onExit: () => void;
+  /** Straight to the home screen. */
+  onHome: () => void;
   onPracticeIds: (ids: string[]) => void;
 };
 
 const INPUT_PREF = "prisha.input.v1";
 
-export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onExit, onPracticeIds }: Props) {
+export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onExit, onHome, onPracticeIds }: Props) {
   const items: Item[] = useMemo(() => {
     const all = worksheet.parts.flatMap((p) =>
       p.questions.map((q) => ({ q, instruction: p.instruction, helper: p.helper })),
@@ -48,6 +51,7 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
   const [canListen] = useState(speechSupported);
   const [listening, setListening] = useState(false);
   const [heard, setHeard] = useState("");
+  const [micBlocked, setMicBlocked] = useState(false);
   /** Bumped by "Try again" so the tap-to-build tiles start fresh. */
   const [tryKey, setTryKey] = useState(0);
   const stopListening = useRef<(() => void) | null>(null);
@@ -139,6 +143,14 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
     setHeard("");
     setListening(true);
     try {
+      // Ask for the mic with the browser's own prompt first: some phones never
+      // show it for speech recognition alone.
+      const perm = await micPermission();
+      if ((perm === "prompt" || perm === "denied") && !(await askMic())) {
+        setMicBlocked(true);
+        return;
+      }
+      setMicBlocked(false);
       const alts = await listenOnce(worksheet.lang, (stop) => (stopListening.current = stop));
       if (!alts.length) {
         setHeard("I didn't hear anything — press 🎤 and say it 🙂");
@@ -162,10 +174,12 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
       }
     } catch (e) {
       const err = (e as Error).message;
+      if (err === "not-allowed" || err === "service-not-allowed") {
+        setMicBlocked(true);
+        return;
+      }
       setHeard(
-        err === "not-allowed" || err === "service-not-allowed"
-          ? "The microphone is blocked. Allow it for this site in the browser, then try again."
-          : err === "network"
+        err === "network"
             ? "Voice needs the internet. Tap or type the answer instead."
             : "Voice is not working right now. Tap or type the answer instead.",
       );
@@ -240,7 +254,7 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
             >
               ▶ Play again
             </button>
-            <button type="button" className="ph-btn ph-btn-ghost" onClick={onExit}>
+            <button type="button" className="ph-btn ph-btn-ghost" onClick={onHome}>
               🏠 Home
             </button>
           </div>
@@ -398,6 +412,15 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
               <p className="ph-heard" role="status" lang={worksheet.lang}>
                 {heard}
               </p>
+            )}
+            {micBlocked && (
+              <MicHelp
+                compact
+                onAllowed={() => {
+                  setMicBlocked(false);
+                  setHeard("🎤 Microphone is on — press “Say it” and speak 🙂");
+                }}
+              />
             )}
           </div>
         )}
