@@ -54,3 +54,12 @@ SetEnvIf Request_URI "^/prisha(/|$)" PRISHA_PAGE
 <IfModule mod_headers.c>
   Header always set X-Robots-Tag "noindex, nofollow, noarchive" env=PRISHA_PAGE
 </IfModule>
+
+# /crm/demo/ is the CRM live demo (an offline Flutter web app with made-up
+# data). Browsers refuse to stream-compile WebAssembly unless it is served as
+# application/wasm, and the app is not a page for search engines.
+AddType application/wasm .wasm
+SetEnvIf Request_URI "^/crm/demo(/|$)" CRM_DEMO
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex" env=CRM_DEMO
+</IfModule>
