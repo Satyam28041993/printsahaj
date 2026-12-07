@@ -23,8 +23,17 @@ export default function CrmHero() {
 
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <GlowButton href={crmHero.primaryCta.href}>{crmHero.primaryCta.label}</GlowButton>
+            <a
+              href={crmHero.liveDemoCta.href}
+              target="_blank"
+              rel="noopener"
+              className="glass-btn"
+            >
+              {crmHero.liveDemoCta.label}
+            </a>
             <GlassButton href={crmHero.secondaryCta.href}>{crmHero.secondaryCta.label}</GlassButton>
           </div>
+          <p className="mt-4 text-sm text-muted">{crmHero.liveDemoCta.note}</p>
         </div>
 
         <div id="crm-demo" className="mt-16 sm:mt-20">

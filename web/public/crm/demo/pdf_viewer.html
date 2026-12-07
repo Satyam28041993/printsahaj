@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Viewer</title>
+  <base href="$FLUTTER_BASE_HREF">
+  <script src="pdfjs/pdf.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #525659;
+      color: #fff;
+    }
+    #toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      background: #323639;
+      border-bottom: 1px solid #1f2123;
+    }
+    #title {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    button {
+      border: 0;
+      border-radius: 6px;
+      padding: 8px 14px;
+      background: #0d6efd;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover { background: #0b5ed7; }
+    #pageInfo { opacity: 0.85; font-size: 14px; }
+    #container {
+      padding: 16px 0 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    canvas {
+      display: block;
+      max-width: calc(100vw - 24px);
+      height: auto;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      background: #fff;
+    }
+    #status {
+      padding: 48px 24px;
+      text-align: center;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div id="toolbar">
+    <span id="title">PDF</span>
+    <span id="pageInfo"></span>
+    <button id="downloadBtn" type="button">Download</button>
+  </div>
+  <div id="status">Loading PDF…</div>
+  <div id="container"></div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var key = params.get('key');
+      var status = document.getElementById('status');
+      if (!key) {
+        status.textContent = 'Missing PDF key. Close this tab and open the PDF again from LeadTrack CRM.';
+        return;
+      }
+
+      var b64 = sessionStorage.getItem(key);
+      var name = sessionStorage.getItem(key + '_name') || 'document.pdf';
+      if (!b64) {
+        status.textContent =
+          'PDF not found (session expired). Close this tab and use View PDF again from the app.';
+        return;
+      }
+
+      document.getElementById('title').textContent = name;
+      sessionStorage.removeItem(key);
+      sessionStorage.removeItem(key + '_name');
+
+      var base = document.querySelector('base');
+      var href = (base && base.getAttribute('href')) || '/';
+      if (!href.endsWith('/')) href += '/';
+      if (typeof pdfjsLib !== 'undefined') {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = href + 'pdfjs/pdf.worker.min.js';
+      }
+
+      var binary = atob(b64);
+      var bytes = new Uint8Array(binary.length);
+      for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+
+      document.getElementById('downloadBtn').onclick = function () {
+        var blob = new Blob([bytes], { type: 'application/pdf' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      };
+
+      pdfjsLib.getDocument({ data: bytes }).promise.then(function (pdf) {
+        status.style.display = 'none';
+        var container = document.getElementById('container');
+        var scale = Math.min(1.6, (window.innerWidth - 32) / 595);
+        var rendered = 0;
+
+        function renderPage(num) {
+          return pdf.getPage(num).then(function (page) {
+            var viewport = page.getViewport({ scale: scale });
+            var canvas = document.createElement('canvas');
+            var ctx = canvas.getContext('2d');
+            canvas.height = viewport.height;
+            canvas.width = viewport.width;
+            container.appendChild(canvas);
+            return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
+              rendered += 1;
+              document.getElementById('pageInfo').textContent =
+                rendered + ' / ' + pdf.numPages + ' pages';
+              if (num < pdf.numPages) return renderPage(num + 1);
+            });
+          });
+        }
+
+        return renderPage(1);
+      }).catch(function (err) {
+        status.textContent = 'Could not display PDF: ' + (err && err.message ? err.message : err);
+      });
+    })();
+  </script>
+</body>
+</html>

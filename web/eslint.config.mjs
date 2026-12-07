@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The CRM live demo is a compiled Flutter app (web/scripts/sync-crm-demo.sh).
+    "public/crm/demo/**",
   ]),
 ]);
 
