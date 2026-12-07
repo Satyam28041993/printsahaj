@@ -335,7 +335,8 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
             key={`${q.id}-${tryKey}`}
             tokens={q.kind === "spell" ? q.answer.toUpperCase().split("") : q.answer.split(" ")}
             joiner={q.kind === "spell" ? "" : " "}
-            variant={q.kind === "spell" ? "letter" : "word"}
+            // Short tiles (letters, numbers) sit in a row; day names get a numbered column.
+            variant={q.kind === "spell" || q.answer.split(" ").every((t) => t.length <= 2) ? "letter" : "word"}
             lang={worksheet.lang}
             solved={status === "right"}
             onCheck={answer}
@@ -441,8 +442,8 @@ export default function Runner({ worksheet, photo, mode, onlyIds, onFinish, onEx
             {(q.kind === "spell" || q.kind === "order") && rightStart(q, last) > 0 && (
               <p className="ph-hint">
                 👍 {rightStart(q, last) === 1
-                  ? `The first ${q.kind === "spell" ? "letter is" : "day is"} right!`
-                  : `The first ${rightStart(q, last)} ${q.kind === "spell" ? "letters are" : "days are"} right!`}
+                  ? `The first ${q.kind === "spell" ? "letter" : "one"} is right!`
+                  : `The first ${rightStart(q, last)} ${q.kind === "spell" ? "letters " : ""}are right!`}
               </p>
             )}
             {q.hint && <p className="ph-hint">💡 {q.hint}</p>}
