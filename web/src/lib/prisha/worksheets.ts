@@ -1,5 +1,6 @@
 import { blanks, word } from "./builders";
 import { DAYS_OF_WEEK } from "./days-of-week";
+import { MATHS_ORDER } from "./maths-order";
 import { EXAM_PRACTICE } from "./exam-practice";
 import type { Question, Worksheet } from "./types";
 
@@ -133,7 +134,7 @@ export const EVS_WORKSHEET: Worksheet = {
   ],
 };
 
-export const BUILT_IN: Worksheet[] = [MARATHI_WORKSHEET, EVS_WORKSHEET, ...EXAM_PRACTICE, DAYS_OF_WEEK];
+export const BUILT_IN: Worksheet[] = [MARATHI_WORKSHEET, EVS_WORKSHEET, ...EXAM_PRACTICE, DAYS_OF_WEEK, MATHS_ORDER];
 
 export const SUBJECTS: { name: string; emoji: string; color: string }[] = [
   { name: "Marathi", emoji: "🌸", color: "#ff7a59" },
