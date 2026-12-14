@@ -83,10 +83,10 @@ Object.assign(UI, {
 
 /* ---------- picks (all from the client's own catalogue) ---------- */
 const HERO = [
-  { img:'assets/img/hero-1.jpg', g:'sealing', kick:'Sealing machines', l1:'Sealing machines', l2:'built to run all day', text:'Band sealers, impulse sealers and cup, tray and induction sealers for every pouch and bag.', wa:'Hi, I would like details of your sealing machines.' },
-  { img:'assets/img/hero-2.jpg', g:'shrink', kick:'Shrink wrapping', l1:'Shrink wrapping', l2:'with a clean finish', text:'L sealers, shrink tunnels and web sealers that give every pack a tight, neat finish.', wa:'Hi, I would like details of your shrink wrapping machines.' },
-  { img:'assets/img/hero-3.jpg', g:'filling', kick:'Filling machines', l1:'Precise filling', l2:'for every product', text:'Liquid, paste, oil, powder and tube filling machines, semi-automatic to fully automatic.', wa:'Hi, I would like details of your filling machines.' },
-  { img:'assets/img/hero-4.jpg', g:'pouch', kick:'Packing and strapping', l1:'Pouch packing,', l2:'vacuum and strapping', text:'Form fill seal and pouch packing machines, vacuum packers and box strapping for dispatch.', wa:'Hi, I would like details of your packing machines.' }
+  { img:'assets/img/banner/hero-1', g:'sealing', kick:'Sealing machines', l1:'Sealing machines', l2:'built to run all day', text:'Band sealers, impulse sealers and cup, tray and induction sealers for every pouch and bag.', wa:'Hi, I would like details of your sealing machines.' },
+  { img:'assets/img/banner/hero-2', g:'shrink', kick:'Shrink wrapping', l1:'Shrink wrapping', l2:'with a clean finish', text:'L sealers, shrink tunnels and web sealers that give every pack a tight, neat finish.', wa:'Hi, I would like details of your shrink wrapping machines.' },
+  { img:'assets/img/banner/hero-3', g:'filling', kick:'Filling machines', l1:'Precise filling', l2:'for every product', text:'Liquid, paste, oil, powder and tube filling machines, semi-automatic to fully automatic.', wa:'Hi, I would like details of your filling machines.' },
+  { img:'assets/img/banner/hero-4', g:'pouch', kick:'Packing and strapping', l1:'Pouch packing,', l2:'vacuum and strapping', text:'Form fill seal and pouch packing machines, vacuum packers and box strapping for dispatch.', wa:'Hi, I would like details of your packing machines.' }
 ];
 const FEATURED = ['continuous-sealing-machine-gpm1001v','shrink-tunnel-with-l-sealer','automatic-liquid-filling-machine-4-head','automatic-form-fill-seal-machine','vacuum-packing-machine','box-strapping-machine'];
 const GROUP_PIC = { sealing:'continuous-sealing-machine-gpm1001v', shrink:'shrink-tunnel-with-l-sealer', filling:'automatic-liquid-filling-machine-4-head', pouch:'collar-type-packing-machine', vacuum:'pharmaceutical-vacuum-packaging-machine', strapping:'pet-box-strapping-machine', coding:'semi-automatic-bottle-labeling-machine', conveyor:'bucket-conveyor-machine' };
@@ -296,6 +296,7 @@ V.home = () => `
   <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Highlights">
     <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
     <div class="slides">${HERO.map((s, i) => `<div class="slide${i ? '' : ' on'}" aria-hidden="${i ? 'true' : 'false'}" aria-roledescription="slide" aria-label="${i + 1} of ${HERO.length}">
+      <picture class="hbg"><source media="(max-width: 760px)" srcset="${s.img}-m.jpg"><img src="${s.img}.jpg" alt="${esc(s.kick)} by Global Pack Machinery" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></picture>
       <div class="wrap hero-in">
         <div class="hero-t">
           <span class="kick">${gIcon(s.g)}${esc(s.kick)}</span>
@@ -304,7 +305,6 @@ V.home = () => `
           <div class="ctas"><a class="btn btn-wa" href="${esc(waText(s.wa))}" target="_blank" rel="noopener">${waIcon()} WhatsApp us</a><a class="btn btn-ghost" href="#g-${s.g}">View range ${ui('arrow')}</a></div>
           <div class="hero-mini"><span>${ui('calendar')}<b>${CO.established}</b>Established</span><span>${ui('layers')}<b>${C.products.length}</b>Machine models</span><span>${ui('globe')}<b>${CO.exports.length}</b>Export countries</span></div>
         </div>
-        <div class="hero-stage"><span class="ring" aria-hidden="true"></span><img src="${s.img}" alt="${esc(s.kick)} by Global Pack Machinery" ${i ? 'loading="lazy"' : ''}><a class="stage-tag" href="#g-${s.g}">${gIcon(s.g)}<span>${esc(G[s.g].name)}</span>${ui('arrow')}</a></div>
       </div></div>`).join('')}</div>
     <div class="hero-nav wrap"><button type="button" class="hn" data-d="-1" aria-label="Previous slide">${ui('left')}</button><div class="dots">${HERO.map((s, i) => `<button type="button" data-i="${i}" class="${i ? '' : 'on'}" aria-label="Slide ${i + 1}"></button>`).join('')}</div><button type="button" class="hn" data-d="1" aria-label="Next slide">${ui('right')}</button></div>
     <div class="hero-prog"><i></i></div>
