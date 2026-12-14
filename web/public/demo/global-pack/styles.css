@@ -832,3 +832,7 @@ a{color:var(--blue)}
   .gm-label{display:none}
   .map-info{padding:24px 18px}
 }
+/* footer credit */
+.fbot .credit{font-size:12px;opacity:.75}
+.fbot .credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.fbot .credit a:hover{opacity:1;color:#fff}

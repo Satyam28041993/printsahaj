@@ -186,7 +186,7 @@ const mapBlock = () => `<section class="map-sec"><div class="wrap"><div class="m
     <ul class="mi-list"><li>${ui('factory')}<span>${CO.address.map(esc).join(', ')}</span></li><li>${ui('clock')}<span>${esc(CO.hours)}</span></li><li>${ui('phone')}<a href="tel:${esc(CO.phone)}">${esc(PHONE_TXT)}</a></li></ul>
     <div class="mi-acts"><a class="btn btn-pri" href="${DIRECTIONS}" target="_blank" rel="noopener">${ui('nav')} Get directions</a>
     <a class="btn btn-wa" href="${esc(waText('Hi, please share your factory location.'))}" target="_blank" rel="noopener">${waIcon()} Ask for location</a></div>
-    ${LIVE ? '' : '<p class="note">Preview: the map here is a drawing. The live website shows the real Google map at the factory pin (19.41293, 72.85207).</p>'}</div>
+    </div>
 </div></div></section>`;
 
 /* ---------- enquiry form ---------- */
@@ -471,7 +471,7 @@ V.contact = () => banner('Contact Us', [['#home', 'Home'], ['', 'Contact Us']]) 
     ${formHTML('', 'Send your requirement')}</div></section>
   ${mapBlock()}`;
 
-V.notfound = () => `<div class="wrap empty"><h2>Page not found</h2><p>This page does not exist in the preview.</p><a class="btn btn-blue" href="#home">Go to home</a></div>`;
+V.notfound = () => `<div class="wrap empty"><h2>Page not found</h2><p>This page does not exist.</p><a class="btn btn-blue" href="#home">Go to home</a></div>`;
 
 /* ---------- footer ---------- */
 $('#foot').innerHTML = `<div class="wrap ft">
@@ -481,7 +481,7 @@ $('#foot').innerHTML = `<div class="wrap ft">
   <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#industries">Industries</a></li><li><a href="#contact">Contact us</a></li></ul></div>
   <div><h4>Contact</h4><p>${CO.address.map(esc).join('<br>')}</p><p><a href="tel:${esc(CO.phone)}">${esc(PHONE_TXT)}</a><br><a href="mailto:${esc(CO.email)}">${esc(CO.email)}</a><br>${esc(CO.hours)}</p>
     <div class="social"><a href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp">${waIcon()}</a><a href="${IG}" target="_blank" rel="noopener" aria-label="Instagram">${ui('insta')}</a><a href="mailto:${esc(CO.email)}" aria-label="Email">${ui('mail')}</a></div></div>
-</div><a class="wa-float" href="${WA}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${waIcon()}<span>WhatsApp us</span></a><div class="fbot"><div class="wrap"><span>&copy; ${new Date().getFullYear()} Global Pack Machinery. All rights reserved.</span><span>Website preview</span></div></div>`;
+</div><a class="wa-float" href="${WA}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${waIcon()}<span>WhatsApp us</span></a><div class="fbot"><div class="wrap"><span>&copy; ${new Date().getFullYear()} Global Pack Machinery. All rights reserved.</span><span class="credit">Website by <a href="https://printsahaj.com/" target="_blank" rel="noopener">PrintSahaj</a></span></div></div>`;
 
 /* ---------- hero slider: slides scroll sideways ---------- */
 let timer = null;
