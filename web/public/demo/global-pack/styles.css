@@ -871,7 +871,7 @@ a{color:var(--blue)}
   .hero-mini{justify-content:flex-start}
 }
 @media (max-width:760px){
-  .slide{align-items:flex-start;min-height:760px}
+  .slide{align-items:flex-start;min-height:720px}
   .hbg img{object-position:center bottom}
   .slide::after{background:linear-gradient(180deg,rgba(7,18,25,.96) 0%,rgba(7,18,25,.9) 38%,rgba(7,18,25,.35) 56%,rgba(7,18,25,0) 66%)}
   .hero-in{padding:34px 0 0;text-align:center}

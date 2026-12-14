@@ -296,7 +296,7 @@ V.home = () => `
   <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Highlights">
     <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
     <div class="slides">${HERO.map((s, i) => `<div class="slide${i ? '' : ' on'}" aria-hidden="${i ? 'true' : 'false'}" aria-roledescription="slide" aria-label="${i + 1} of ${HERO.length}">
-      <picture class="hbg"><source media="(max-width: 760px)" srcset="${s.img}-m.jpg"><img src="${s.img}.jpg" alt="${esc(s.kick)} by Global Pack Machinery" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></picture>
+      <picture class="hbg"><source media="(max-width: 760px)" srcset="${s.img}-m.jpg?v=8"><img src="${s.img}.jpg?v=8" alt="${esc(s.kick)} by Global Pack Machinery" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></picture>
       <div class="wrap hero-in">
         <div class="hero-t">
           <span class="kick">${gIcon(s.g)}${esc(s.kick)}</span>
