@@ -63,3 +63,11 @@ SetEnvIf Request_URI "^/crm/demo(/|$)" CRM_DEMO
 <IfModule mod_headers.c>
   Header always set X-Robots-Tag "noindex" env=CRM_DEMO
 </IfModule>
+
+# /demo/ holds client website demos (plain static sites) for clients to
+# review. They are not PrintSahaj pages, so keep them out of search engines.
+# Each page also carries a robots noindex meta tag.
+SetEnvIf Request_URI "^/demo(/|$)" CLIENT_DEMO
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow" env=CLIENT_DEMO
+</IfModule>
