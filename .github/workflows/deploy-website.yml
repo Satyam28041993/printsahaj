@@ -112,6 +112,13 @@ jobs:
       # state-name v6 (Dec 2026): v5 states still list the old
       # _next/static/<buildId> folders. A fresh name deletes nothing once;
       # from then on the step above keeps those folders out of the sync.
+      # Dec 2026, Global Pack demo: the v7 redesign dropped the folder
+      # demo/global-pack/assets/img/banner. The v6 state still lists it, so
+      # every deploy tried to delete it with the absolute path above and died
+      # with "550 /demo/global-pack/assets/img/banner" after uploading. The
+      # folder is kept in the repo with a placeholder index.html, so it is in
+      # the export and there is nothing to delete. Do not delete a folder under
+      # web/public without the same placeholder (or a new state name).
       # continue-on-error only lets the retry step below run; the job still
       # fails if the retry fails too.
       - name: Deploy to Hostinger via FTP
