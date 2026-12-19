@@ -357,7 +357,7 @@ const gallery = p => {
       <img class="pd-main" src="${esc(imgs[0])}" alt="${esc(photoAlt(p, 0, n))}" width="640" height="480" fetchpriority="high">
       <span class="pd-hint">${ui('zoom')}<span class="h-mouse">Click to enlarge</span><span class="h-touch">Tap to enlarge</span></span>
       ${wmark('pd-wm')}</button></div>
-    ${n > 1 ? `<div class="pd-thumbs" aria-label="Photos of ${esc(p.name)}">${imgs.map((src, i) => `<button type="button" class="pd-th${i ? '' : ' on'}" data-i="${i}" aria-current="${i ? 'false' : 'true'}" aria-label="Show ${esc(photoAlt(p, i, n))}"><img src="${esc(src)}" alt="${esc(photoAlt(p, i, n))}" loading="lazy" width="160" height="120"></button>`).join('')}</div>` : ''}
+    ${n > 1 ? `<div class="pd-thumbs" style="--cols:${Math.max(4, Math.min(n, 6))}" aria-label="Photos of ${esc(p.name)}">${imgs.map((src, i) => `<button type="button" class="pd-th${i ? '' : ' on'}" data-i="${i}" aria-current="${i ? 'false' : 'true'}" aria-label="Show ${esc(photoAlt(p, i, n))}"><img src="${esc(src)}" alt="${esc(photoAlt(p, i, n))}" loading="lazy" width="160" height="120"></button>`).join('')}</div>` : ''}
   </div>`;
 };
 const listCard = (title, icon, items, cls) => `<div class="pd-list ${cls}"><h2>${ui(icon)}${esc(title)}</h2><ul>${items.map(x => `<li>${ui('check')}<span>${esc(x)}</span></li>`).join('')}</ul></div>`;

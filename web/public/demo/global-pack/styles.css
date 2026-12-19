@@ -525,7 +525,8 @@ html{overflow-x:hidden}
 .pd-open:hover .pd-hint,.pd-open:focus-visible .pd-hint{opacity:1}
 .pd-hint .h-touch{display:none}
 @media (hover:none){.pd-hint .h-mouse{display:none}.pd-hint .h-touch{display:inline}}
-.pd-thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 30px) / 4);gap:10px;overflow-x:auto;scrollbar-width:thin;padding:2px}
+/* --cols = thumbnails per row, set by app.js: max(4, min(photos, 6)); up to 6 photos sit in one row, more scroll */
+.pd-thumbs{--cols:4;--gap:10px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));gap:var(--gap);overflow-x:auto;scrollbar-width:thin;padding:2px}
 .pd-th{position:relative;aspect-ratio:4/3;padding:0;background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 .pd-th img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain}
 .pd-th:hover{border-color:#b9c7e6}
@@ -545,7 +546,7 @@ html{overflow-x:hidden}
 .pd-list li{display:flex;gap:10px;align-items:flex-start;color:#334155}
 .pd-list li svg{width:18px;height:18px;margin-top:3px;color:var(--blue);flex:none}
 @media (max-width:760px){
-  .pd-thumbs{gap:8px;grid-auto-columns:calc((100% - 24px) / 4)}
+  .pd-thumbs{--gap:8px}
   .pd-th{border-radius:10px}
   .pd-img .pd-open img.pd-wm{inset:auto 8px 8px auto;width:clamp(70px,26%,120px)}
   .pd-hint{left:8px;bottom:8px;padding:5px 9px;font-size:12px}
