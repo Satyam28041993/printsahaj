@@ -514,3 +514,64 @@ html{overflow-x:hidden}
 @media (max-width:900px){.cgrid.home{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.why.why-sm{grid-template-columns:1fr}}
 .pd-note{margin:10px 2px 0;font-size:13px;color:var(--muted)}
+
+/* product gallery (v12): big photo, thumbnails below, lightbox, logo watermark */
+.pd-gal{display:grid;gap:12px}
+.pd-open{position:absolute;inset:0;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:inherit}
+.pd-open:focus-visible{outline:3px solid var(--blue-l);outline-offset:-3px}
+.pd-img .pd-open img.pd-wm,.lb img.lb-wm{position:absolute;inset:auto 14px 12px auto;width:clamp(84px,24%,150px);height:auto;opacity:.42;pointer-events:none;user-select:none}
+.pd-hint{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(20,44,115,.78);color:#fff;font-size:12.5px;font-weight:600;line-height:1;opacity:.9;transition:opacity .2s}
+.pd-hint svg{width:15px;height:15px}
+.pd-open:hover .pd-hint,.pd-open:focus-visible .pd-hint{opacity:1}
+.pd-hint .h-touch{display:none}
+@media (hover:none){.pd-hint .h-mouse{display:none}.pd-hint .h-touch{display:inline}}
+.pd-thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 30px) / 4);gap:10px;overflow-x:auto;scrollbar-width:thin;padding:2px}
+.pd-th{position:relative;aspect-ratio:4/3;padding:0;background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.pd-th img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain}
+.pd-th:hover{border-color:#b9c7e6}
+.pd-th.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,60,154,.14)}
+.pd-th:focus-visible{outline:3px solid var(--blue-l);outline-offset:2px}
+.pd-model{display:inline-flex;gap:6px;align-items:center;margin:-2px 0 14px;padding:5px 12px;border-radius:999px;background:var(--tint);border:1px solid #d5e0f3;color:var(--blue-d);font-size:13.5px}
+.pd-model b{font-weight:700;letter-spacing:.02em}
+.pd-desc{color:#3b4452;font-size:16px;line-height:1.65}
+.pd-desc p+p{margin-top:10px}
+.pd-lists{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pd-lists.one{grid-template-columns:1fr;max-width:720px}
+.pd-list{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
+.pd-list h2{display:flex;align-items:center;gap:10px;font-size:21px;margin-bottom:16px}
+.pd-list h2 svg{width:22px;height:22px;color:var(--red);flex:none}
+.pd-list ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pd-list.apps ul{grid-template-columns:1fr 1fr;gap:10px 18px}
+.pd-list li{display:flex;gap:10px;align-items:flex-start;color:#334155}
+.pd-list li svg{width:18px;height:18px;margin-top:3px;color:var(--blue);flex:none}
+@media (max-width:760px){
+  .pd-thumbs{gap:8px;grid-auto-columns:calc((100% - 24px) / 4)}
+  .pd-th{border-radius:10px}
+  .pd-img .pd-open img.pd-wm{inset:auto 8px 8px auto;width:clamp(70px,26%,120px)}
+  .pd-hint{left:8px;bottom:8px;padding:5px 9px;font-size:12px}
+  .pd-lists{grid-template-columns:1fr;gap:16px}.pd-list{padding:20px}
+}
+@media (max-width:400px){.pd-list.apps ul{grid-template-columns:1fr}}
+
+.lb{position:fixed;inset:0;z-index:200;background:rgba(8,14,32,.92);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:56px 12px 20px}
+.lb[hidden]{display:none}
+.lb-fig{margin:0;display:grid;justify-items:center;gap:12px;min-width:0}
+.lb-frame{position:relative;display:inline-block;line-height:0;max-width:100%}
+.lb-img{display:block;max-width:min(100%,1200px);max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);width:auto;height:auto;object-fit:contain;border-radius:8px;background:#fff}
+.lb-cap{color:#dbe4f5;font-size:14px;text-align:center}
+.lb-x,.lb-nav{display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;transition:background .15s}
+.lb-x:hover,.lb-nav:hover{background:rgba(255,255,255,.26)}
+.lb-x:focus-visible,.lb-nav:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lb-x{position:absolute;top:10px;right:12px;width:44px;height:44px}
+.lb-nav{width:48px;height:48px}
+.lb-x svg,.lb-nav svg{width:24px;height:24px}
+.lb.single .lb-nav{display:none}
+@media (max-width:760px){
+  .lb{grid-template-columns:1fr;padding:60px 8px 84px}
+  .lb-nav{position:absolute;bottom:18px;width:52px;height:52px}
+  .lb-nav.prev{left:calc(50% - 64px)}.lb-nav.next{right:calc(50% - 64px)}
+  .lb-img{max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px)}
+  .lb img.lb-wm{inset:auto 8px 8px auto;width:clamp(64px,24%,110px)}
+}
+/* product pages already show inline WhatsApp and Call buttons, so the floating pill is hidden there */
+body.pg-p .wa-float{display:none}

@@ -577,17 +577,49 @@ window.CATALOGUE = {
    "id": "jumbo-band-sealer-machine",
    "category": "continuous-band-sealer-machine",
    "name": "Jumbo Band Sealer Machine",
-   "image": "assets/img/p/jumbo-25-kg-continuous-band-sealer-machine.webp",
-   "about": "Vertical continuous band sealer built for heavy bags above 10 kg.",
+   "model": "GPCBS2000",
+   "image": "assets/img/p/jumbo-band-sealer-machine-1.webp",
+   "images": [
+    "assets/img/p/jumbo-band-sealer-machine-1.webp",
+    "assets/img/p/jumbo-band-sealer-machine-2.webp",
+    "assets/img/p/jumbo-band-sealer-machine-3.webp",
+    "assets/img/p/jumbo-band-sealer-machine-4.webp"
+   ],
+   "description": [
+    "Continues Band sealer is one of the best sealing machines which is specially designed for high production pouch sealing machine. Continuous band Sealer Comprised of power On Off switch, Variable Speed DC Drive, Cooling Blower, Special Digital Temperature controller & Conveyor Belt, which can be adjusted according to the pouch. The set point of temperature in Continuous band sealer machine is kept according to the speed of band sealer and the thickness of the pouch. The Only Accessories which need to be changed time to time in band sealer is Teflon belt.",
+    "The pouch is inserted between the revolving pulley and it passes from hot sealing jaws following cooling area, embossing wheel and then comes out with finished sealing. & Low maintenance with easy operation. Continuous Band Sealer is used to seal LD, Aluminium Foil Pouch, P.P., BOPP, Laminated Pouch, etc."
+   ],
+   "optionalFeatures": [
+    "Batch Coding on the Sealing width",
+    "Nitrogen Gas Flushing Unit for Food Items.",
+    "Variable Speed with AC Drive",
+    "Electronic Counting System."
+   ],
+   "applications": [
+    "Pesticides.",
+    "Wheat Flour (Atta).",
+    "Pharmaceutical Powder.",
+    "Cosmetics.",
+    "Disposable Vessels.",
+    "Surgical Products.",
+    "Seeds.",
+    "Pickles."
+   ],
    "specs": {
-    "Mounting Type": "Vertical",
-    "Automation Grade": "Semi-Automatic",
-    "Max. Pouch Load": "Above 10 kg",
-    "Sealing Width": "12 mm",
-    "Conveyor Speed": "0 to 10 m/min",
-    "Temperature Range": "0 to 300 C",
-    "Material": "MS with powder coating",
-    "Power": "4-12 kW"
+    "Model": "GPCBS2000",
+    "Sealing Width": "12mm",
+    "Sealing Speed": "400-500 pouch / hours",
+    "Power Supply": "Single phase (load 6-8 amp)",
+    "Temperature": "0 to 300-degree PID temperature Controller with dual display",
+    "Machine Head": "Head UP Down",
+    "Pouch size": "According to your pouch size",
+    "Heating Jaw": "Brass material for better bonding",
+    "Max Conveyor load": "30kg",
+    "Conveyor length": "2000mm",
+    "Body Material": "MS With Powder Coted",
+    "Type of Material": "LD, BOPP, ALLU. Laminated Pouch Metallic Pouch",
+    "Approx. Weight": "250 Kg",
+    "Type of Sealing": "Diamond sealing"
    }
   },
   {
