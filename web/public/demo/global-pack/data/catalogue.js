@@ -578,13 +578,13 @@ window.CATALOGUE = {
    "category": "continuous-band-sealer-machine",
    "name": "Jumbo Band Sealer Machine",
    "model": "GPCBS2000",
-   "image": "assets/img/p/jumbo-band-sealer-machine-1.webp",
+   "image": "assets/img/p/jumbo-band-sealer-machine-1.webp?v=2",
    "images": [
-    "assets/img/p/jumbo-band-sealer-machine-1.webp",
+    "assets/img/p/jumbo-band-sealer-machine-1.webp?v=2",
     "assets/img/p/jumbo-band-sealer-machine-2.webp",
     "assets/img/p/jumbo-band-sealer-machine-3.webp",
-    "assets/img/p/jumbo-band-sealer-machine-4.webp",
-    "assets/img/p/jumbo-band-sealer-machine-5.webp"
+    "assets/img/p/jumbo-band-sealer-machine-4.webp?v=2",
+    "assets/img/p/jumbo-band-sealer-machine-5.webp?v=2"
    ],
    "description": [
     "Continues Band sealer is one of the best sealing machines which is specially designed for high production pouch sealing machine. Continuous band Sealer Comprised of power On Off switch, Variable Speed DC Drive, Cooling Blower, Special Digital Temperature controller & Conveyor Belt, which can be adjusted according to the pouch. The set point of temperature in Continuous band sealer machine is kept according to the speed of band sealer and the thickness of the pouch. The Only Accessories which need to be changed time to time in band sealer is Teflon belt.",
