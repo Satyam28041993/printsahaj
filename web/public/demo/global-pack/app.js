@@ -71,7 +71,8 @@ const UI = {
   close:'<path d="M6 6l12 12M18 6L6 18"/>',
   store:'<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M9.5 20v-5h5v5"/>',
   map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
-  plus:'<path d="M12 5v14M5 12h14"/>'
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  zoom:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21M11 8v6M8 11h6"/>'
 };
 const ui = (k, cls = '') => I(UI[k] || UI.grid, cls);
 const waIcon = (cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>`;
@@ -340,33 +341,131 @@ V.c = cid => {
   </div></div>`;
 };
 
+/* ---------- product page template ----------
+   Optional product fields (all 91 machines can adopt them one by one):
+   model, images[] (images[0] = main photo, keep "image" equal to it), description[] (paragraphs),
+   optionalFeatures[], applications[], specs{}. A product without them renders as before. */
+const WM = 'assets/img/logo/global-pack-logo.webp';
+const wmark = cls => `<img class="${cls}" src="${WM}" alt="" aria-hidden="true" width="600" height="110" draggable="false">`;
+const pImages = p => p.images && p.images.length ? p.images : (p.image ? [p.image] : []);
+const pSummary = p => { const t = p.description && p.description[0]; return !t ? (p.about || CAT[p.category].intro) : t.length > 160 ? t.slice(0, t.lastIndexOf(' ', 157)) + '...' : t; };
+const photoAlt = (p, i, n) => n > 1 ? `${p.name} photo ${i + 1} of ${n}` : p.name;
+const gallery = p => {
+  const imgs = pImages(p), n = imgs.length;
+  return `<div class="pd-gal" data-gal="${esc(p.id)}">
+    <div class="pd-img"><button type="button" class="pd-open" aria-label="Enlarge photo: ${esc(photoAlt(p, 0, n))}">
+      <img class="pd-main" src="${esc(imgs[0])}" alt="${esc(photoAlt(p, 0, n))}" width="640" height="480" fetchpriority="high">
+      <span class="pd-hint">${ui('zoom')}<span class="h-mouse">Click to enlarge</span><span class="h-touch">Tap to enlarge</span></span>
+      ${wmark('pd-wm')}</button></div>
+    ${n > 1 ? `<div class="pd-thumbs" aria-label="Photos of ${esc(p.name)}">${imgs.map((src, i) => `<button type="button" class="pd-th${i ? '' : ' on'}" data-i="${i}" aria-current="${i ? 'false' : 'true'}" aria-label="Show ${esc(photoAlt(p, i, n))}"><img src="${esc(src)}" alt="${esc(photoAlt(p, i, n))}" loading="lazy" width="160" height="120"></button>`).join('')}</div>` : ''}
+  </div>`;
+};
+const listCard = (title, icon, items, cls) => `<div class="pd-list ${cls}"><h2>${ui(icon)}${esc(title)}</h2><ul>${items.map(x => `<li>${ui('check')}<span>${esc(x)}</span></li>`).join('')}</ul></div>`;
+
 V.p = pid => {
   const p = P[pid]; if (!p) return V.notfound();
   const c = CAT[p.category];
   const specs = Object.entries(p.specs || {});
   const rel = photoFirst(catProducts(c).filter(x => x.id !== pid)).slice(0, 4);
+  const rich = !!(p.images && p.images.length);
+  const desc = p.description && p.description.length ? p.description : null;
+  const feats = p.optionalFeatures || [], apps = p.applications || [];
   track('product_view', { product: pid });
   return `<section class="phead slim"><div class="wrap">${crumbs([['#home', 'Home'], ['#products', 'Products'], ['#c-' + c.id, c.name], ['', p.name]])}</div></section>
   <section class="wrap pd">
-    <div class="pd-media"><div class="pd-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" width="640" height="480">` : ph(c.icon, true)}</div>${p.ai ? '<p class="pd-note">Representative image. The actual machine may differ.</p>' : ''}</div>
+    <div class="pd-media">${rich ? gallery(p) : `<div class="pd-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" width="640" height="480">` : ph(c.icon, true)}</div>`}${p.ai ? '<p class="pd-note">Representative image. The actual machine may differ.</p>' : ''}</div>
     <div class="pd-t">
       <a class="eyebrow" href="#c-${esc(c.id)}">${ui(c.icon)}${esc(c.name)}</a>
-      <h1>${esc(p.name)}</h1>
-      <p class="pd-about">${esc(p.about || c.intro)}</p>
+      <h1>${esc(p.name)}</h1>${p.model ? `<span class="pd-model">Model: <b>${esc(p.model)}</b></span>` : ''}
+      ${desc ? `<div class="pd-desc">${desc.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : `<p class="pd-about">${esc(p.about || c.intro)}</p>`}
       <p class="pd-price">${ui('chat')}<span><b>Price on request.</b> Quoted for your product and pack size.</span></p>
       <div class="pd-acts"><button class="btn btn-pri lg enq" type="button" data-product="${esc(p.id)}">Get Best Quote</button><a class="btn btn-wa lg" href="${esc(waFor(p.name))}" target="_blank" rel="noopener">${waIcon()} WhatsApp</a><a class="btn btn-line lg" href="${TEL}">${ui('phone')} Call</a></div>
       <ul class="pd-pts"><li>${ui('tune')}Set up for your product and pack size</li><li>${ui('wrench')}Repair and maintenance support</li><li>${ui('globe')}Supplied across India and exported</li></ul>
     </div>
   </section>
   <section class="sec tint pd-more"><div class="wrap pd-grid">
-    <div class="pd-spec"><h2>Key specifications</h2>
+    <div class="pd-spec"><h2>${rich ? 'Technical details' : 'Key specifications'}</h2>
       ${specs.length ? `<table class="spec"><tbody>${specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table><p class="note">Specifications as listed by Global Pack Machinery. Options can change with your requirement.</p>`
         : `<div class="ask"><span class="ai">${ui('chat')}</span><div><b>Specifications on request</b><p>The team shares the full specifications for this model, matched to your product and output.</p><a class="btn btn-wa sm" href="${esc(waText(`Hi, please share the specifications of the ${p.name}.`))}" target="_blank" rel="noopener">${waIcon()} Ask on WhatsApp</a></div></div>`}
     </div>
     ${formHTML(p.id, 'Enquire about this machine')}
   </div></section>
-  ${rel.length ? `<section class="sec"><div class="wrap">${head('Same category', 'Related machines')}<div class="pgrid four">${rel.map(card).join('')}</div></div></section>` : ''}`;
+  ${feats.length || apps.length ? `<section class="sec pd-extra"><div class="wrap pd-lists${feats.length && apps.length ? '' : ' one'}">
+    ${feats.length ? listCard('Optional features', 'plus', feats, 'feat') : ''}${apps.length ? listCard('Applications', 'layers', apps, 'apps') : ''}</div></section>` : ''}
+  ${rel.length ? `<section class="sec${feats.length || apps.length ? ' tint' : ''}"><div class="wrap">${head('Same category', 'Related machines')}<div class="pgrid four">${rel.map(card).join('')}</div></div></section>` : ''}`;
 };
+
+/* ---------- product gallery and lightbox ----------
+   One lightbox for the whole site, built once. The gallery uses delegated listeners on document,
+   so re-rendering on hashchange adds no new listeners. */
+const lb = document.createElement('div');
+lb.className = 'lb'; lb.id = 'lb'; lb.hidden = true;
+lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo viewer');
+lb.innerHTML = `<button type="button" class="lb-x" aria-label="Close photo viewer">${ui('close')}</button>
+  <button type="button" class="lb-nav prev" data-d="-1" aria-label="Previous photo">${ui('left')}</button>
+  <figure class="lb-fig"><span class="lb-frame"><img class="lb-img" alt="">${wmark('lb-wm')}</span><figcaption class="lb-cap" aria-live="polite"></figcaption></figure>
+  <button type="button" class="lb-nav next" data-d="1" aria-label="Next photo">${ui('right')}</button>`;
+document.body.appendChild(lb);
+const lbImg = $('.lb-img', lb), lbCap = $('.lb-cap', lb);
+const LB = { p: null, i: 0 };
+const galOf = el => el && el.closest('[data-gal]');
+function galShow(g, i) {
+  const p = P[g.dataset.gal], imgs = pImages(p), n = imgs.length;
+  i = (i + n) % n; g.dataset.i = i;
+  const m = $('.pd-main', g); m.src = imgs[i]; m.alt = photoAlt(p, i, n);
+  $('.pd-open', g).setAttribute('aria-label', 'Enlarge photo: ' + photoAlt(p, i, n));
+  $$('.pd-th', g).forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-current', String(k === i)); });
+}
+function lbShow(i) {
+  const imgs = pImages(LB.p), n = imgs.length;
+  LB.i = (i + n) % n;
+  lbImg.src = imgs[LB.i]; lbImg.alt = photoAlt(LB.p, LB.i, n);
+  lbCap.textContent = n > 1 ? `${LB.p.name} \u00b7 ${LB.i + 1} / ${n}` : LB.p.name;
+  lb.classList.toggle('single', n < 2);
+}
+function lbOpen(g) {
+  LB.p = P[g.dataset.gal]; LB.g = g;
+  lbShow(+(g.dataset.i || 0));
+  lb.hidden = false; document.body.classList.add('lock');
+  $('.lb-x', lb).focus();
+  track('photo_zoom', { product: LB.p.id });
+}
+function lbClose(refocus = true) {
+  if (lb.hidden) return;
+  lb.hidden = true; document.body.classList.remove('lock');
+  const g = LB.g; LB.g = null;
+  if (g && document.contains(g)) { galShow(g, LB.i); if (refocus) $('.pd-open', g).focus(); }
+}
+let swiped = false;
+document.addEventListener('click', e => {
+  const th = e.target.closest('.pd-th');
+  if (th) { galShow(galOf(th), +th.dataset.i); return; }
+  const o = e.target.closest('.pd-open');
+  if (o) { if (swiped) { swiped = false; return; } lbOpen(galOf(o)); }
+});
+lb.addEventListener('click', e => {
+  const nv = e.target.closest('.lb-nav');
+  if (nv) { lbShow(LB.i + +nv.dataset.d); return; }
+  if (e.target.closest('.lb-x') || !e.target.closest('.lb-frame')) lbClose();
+});
+document.addEventListener('keydown', e => {
+  if (lb.hidden) return;
+  if (e.key === 'Escape') { e.stopImmediatePropagation(); lbClose(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); lbShow(LB.i - 1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); lbShow(LB.i + 1); }
+  else if (e.key === 'Tab') { /* keep focus inside the viewer */
+    const f = $$('button', lb).filter(b => b.offsetParent !== null), k = f.indexOf(document.activeElement);
+    e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
+}, true);
+/* swipe: in the lightbox it changes photo; on the main image it swaps the photo too */
+let tx = null, ty = null;
+const tStart = e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; };
+const tEnd = (e, go) => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1); };
+lb.addEventListener('touchstart', tStart, { passive: true });
+lb.addEventListener('touchend', e => tEnd(e, d => lbShow(LB.i + d)), { passive: true });
+document.addEventListener('touchstart', e => { swiped = false; if (e.target.closest('.pd-open')) tStart(e); }, { passive: true });
+document.addEventListener('touchend', e => { const o = e.target.closest('.pd-open'); if (o) tEnd(e, d => { const g = galOf(o); if (pImages(P[g.dataset.gal]).length > 1) { swiped = true; galShow(g, +(g.dataset.i || 0) + d); } }); }, { passive: true });
 
 V.industries = () => pageHead('Industries We Serve', 'Pick your industry to see the machine categories that fit what you pack.', [['#home', 'Home'], ['', 'Industries']]) +
   `<section class="sec"><div class="wrap ilist">${INDUSTRIES.map(([i, t, d, cats]) => `<div class="irow"><div class="ir-h"><span class="ic">${ui(i)}</span><div><h2>${esc(t)}</h2><p>${esc(d)}</p></div></div>
@@ -463,10 +562,11 @@ function route() {
     if (c) setMeta(`${c.name} | Global Pack Machinery, Vasai`, c.intro, bc([['#home', 'Home'], ['#products', 'Products'], ['#c-' + c.id, c.name]]));
   } else if (h.startsWith('p-')) {
     nav = 'products'; html = V.p(h.slice(2)); const p = P[h.slice(2)];
-    if (p) { const c = CAT[p.category]; setMeta(`${p.name} | Global Pack Machinery`, (p.about || c.intro) + ' Price on request.',
-      [{ '@context': 'https://schema.org', '@type': 'Product', name: p.name, category: c.name, description: p.about || c.intro, brand: { '@type': 'Brand', name: 'Global Pack Machinery' }, ...(p.image ? { image: BASE + p.image } : {}) },
+    if (p) { const c = CAT[p.category], imgs = pImages(p); setMeta(`${p.name}${p.model ? ' ' + p.model : ''} | Global Pack Machinery`, pSummary(p) + ' Price on request.',
+      [{ '@context': 'https://schema.org', '@type': 'Product', name: p.name, category: c.name, description: p.description ? p.description.join(' ') : (p.about || c.intro), brand: { '@type': 'Brand', name: 'Global Pack Machinery' }, ...(p.model ? { model: p.model, mpn: p.model } : {}), ...(imgs.length ? { image: imgs.length > 1 ? imgs.map(x => BASE + x) : BASE + imgs[0] } : {}) },
        bc([['#home', 'Home'], ['#products', 'Products'], ['#c-' + c.id, c.name], ['#p-' + p.id, p.name]])]); }
   } else html = V.notfound();
+  lbClose(false);
   main.innerHTML = html;
   $$('.nav [data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
   $$('.dd > button').forEach(a => a.classList.toggle('on', nav === 'products'));
