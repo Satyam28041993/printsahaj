@@ -374,27 +374,37 @@ window.CATALOGUE = {
   {
    "id": "multi-head-vfs-machine",
    "category": "automatic-pouch-packaging-machine",
-   "name": "Multi Head VFS Machine"
+   "name": "Multi Head VFS Machine",
+   "image": "assets/img/ai/multi-head-vfs-machine.webp",
+   "ai": true
   },
   {
    "id": "automatic-powder-filling-machine",
    "category": "automatic-pouch-packaging-machine",
-   "name": "Automatic Powder Filling Machine"
+   "name": "Automatic Powder Filling Machine",
+   "image": "assets/img/ai/automatic-powder-filling-machine.webp",
+   "ai": true
   },
   {
    "id": "automatic-flow-wrap-machine",
    "category": "automatic-pouch-packaging-machine",
-   "name": "Automatic Flow Wrap Machine"
+   "name": "Automatic Flow Wrap Machine",
+   "image": "assets/img/ai/automatic-flow-wrap-machine.webp",
+   "ai": true
   },
   {
    "id": "automatic-sleeve-applicator-machine",
    "category": "automatic-pouch-packaging-machine",
-   "name": "Automatic Sleeve Applicator Machine"
+   "name": "Automatic Sleeve Applicator Machine",
+   "image": "assets/img/ai/automatic-sleeve-applicator-machine.webp",
+   "ai": true
   },
   {
    "id": "economy-ffs-machine",
    "category": "automatic-pouch-packaging-machine",
-   "name": "Economy FFS Machine"
+   "name": "Economy FFS Machine",
+   "image": "assets/img/ai/economy-ffs-machine.webp",
+   "ai": true
   },
   {
    "id": "automatic-pouch-packing-machine",
@@ -430,7 +440,9 @@ window.CATALOGUE = {
   {
    "id": "auto-sachet-packing-machine",
    "category": "automatic-pouch-packaging-machine",
-   "name": "Auto Sachet Packing Machine"
+   "name": "Auto Sachet Packing Machine",
+   "image": "assets/img/ai/auto-sachet-packing-machine.webp",
+   "ai": true
   },
   {
    "id": "automatic-l-sealer-with-shrink-tunnel-machine",
@@ -495,7 +507,9 @@ window.CATALOGUE = {
   {
    "id": "automatic-bottle-group-packaging",
    "category": "shrink-wrapping-machine",
-   "name": "Automatic Bottle Group Packaging"
+   "name": "Automatic Bottle Group Packaging",
+   "image": "assets/img/ai/automatic-bottle-group-packaging.webp",
+   "ai": true
   },
   {
    "id": "semi-automatic-web-sealer-machine",
@@ -596,7 +610,9 @@ window.CATALOGUE = {
   {
    "id": "heavy-duty-horizontal-band-sealer-machine",
    "category": "continuous-band-sealer-machine",
-   "name": "Heavy Duty Horizontal Band Sealer Machine"
+   "name": "Heavy Duty Horizontal Band Sealer Machine",
+   "image": "assets/img/ai/heavy-duty-horizontal-band-sealer-machine.webp",
+   "ai": true
   },
   {
    "id": "ss-heavy-duty-band-sealer-machine",
@@ -652,7 +668,9 @@ window.CATALOGUE = {
   {
    "id": "maxi-model-band-sealer-machine",
    "category": "continuous-band-sealer-machine",
-   "name": "Maxi Model Band Sealer Machine"
+   "name": "Maxi Model Band Sealer Machine",
+   "image": "assets/img/ai/maxi-model-band-sealer-machine.webp",
+   "ai": true
   },
   {
    "id": "nitrogen-band-sealer-machine",
@@ -674,7 +692,9 @@ window.CATALOGUE = {
   {
    "id": "2-in-1-band-sealer-machine",
    "category": "continuous-band-sealer-machine",
-   "name": "2 in 1 Band Sealer Machine"
+   "name": "2 in 1 Band Sealer Machine",
+   "image": "assets/img/ai/2-in-1-band-sealer-machine.webp",
+   "ai": true
   },
   {
    "id": "pneumatic-impulse-sealer-machine",
@@ -694,22 +714,30 @@ window.CATALOGUE = {
   {
    "id": "pneumatic-dh-sealing-machine",
    "category": "pneumatic-sealing-machine",
-   "name": "Pneumatic DH Sealing Machine"
+   "name": "Pneumatic DH Sealing Machine",
+   "image": "assets/img/ai/pneumatic-dh-sealing-machine.webp",
+   "ai": true
   },
   {
    "id": "pneumatic-flameproof-sealing-machine",
    "category": "pneumatic-sealing-machine",
-   "name": "Pneumatic Flameproof Sealing Machine"
+   "name": "Pneumatic Flameproof Sealing Machine",
+   "image": "assets/img/ai/pneumatic-flameproof-sealing-machine.webp",
+   "ai": true
   },
   {
    "id": "pneumatic-vertical-pouch-sealer-machine",
    "category": "pneumatic-sealing-machine",
-   "name": "Pneumatic Vertical Pouch Sealer Machine"
+   "name": "Pneumatic Vertical Pouch Sealer Machine",
+   "image": "assets/img/ai/pneumatic-vertical-pouch-sealer-machine.webp",
+   "ai": true
   },
   {
    "id": "portable-vacuum-packaging-machine",
    "category": "vacuum-packaging-machine",
-   "name": "Portable Vacuum Packaging Machine"
+   "name": "Portable Vacuum Packaging Machine",
+   "image": "assets/img/ai/portable-vacuum-packaging-machine.webp",
+   "ai": true
   },
   {
    "id": "vacuum-packaging-machine",
@@ -731,32 +759,44 @@ window.CATALOGUE = {
   {
    "id": "dual-chamber-vacuum-packaging-machine",
    "category": "vacuum-packaging-machine",
-   "name": "Dual Chamber Vacuum Packaging Machine"
+   "name": "Dual Chamber Vacuum Packaging Machine",
+   "image": "assets/img/ai/dual-chamber-vacuum-packaging-machine.webp",
+   "ai": true
   },
   {
    "id": "external-vacuum-packaging-machine",
    "category": "vacuum-packaging-machine",
-   "name": "External Vacuum Packaging Machine"
+   "name": "External Vacuum Packaging Machine",
+   "image": "assets/img/ai/external-vacuum-packaging-machine.webp",
+   "ai": true
   },
   {
    "id": "vacuum-with-nitrogen-packaging-machine",
    "category": "vacuum-packaging-machine",
-   "name": "Vacuum With Nitrogen Packaging Machine"
+   "name": "Vacuum With Nitrogen Packaging Machine",
+   "image": "assets/img/ai/vacuum-with-nitrogen-packaging-machine.webp",
+   "ai": true
   },
   {
    "id": "manual-induction-sealing-machine",
    "category": "induction-sealer-machine",
-   "name": "Manual Induction Sealing Machine"
+   "name": "Manual Induction Sealing Machine",
+   "image": "assets/img/ai/manual-induction-sealing-machine.webp",
+   "ai": true
   },
   {
    "id": "auto-induction-sealing-machine",
    "category": "induction-sealer-machine",
-   "name": "Auto Induction Sealing Machine"
+   "name": "Auto Induction Sealing Machine",
+   "image": "assets/img/ai/auto-induction-sealing-machine.webp",
+   "ai": true
   },
   {
    "id": "heavy-duty-induction-sealing-machine",
    "category": "induction-sealer-machine",
-   "name": "Heavy Duty Induction Sealing Machine"
+   "name": "Heavy Duty Induction Sealing Machine",
+   "image": "assets/img/ai/heavy-duty-induction-sealing-machine.webp",
+   "ai": true
   },
   {
    "id": "volumetric-liquid-filling-machine",
@@ -806,87 +846,121 @@ window.CATALOGUE = {
   {
    "id": "pneumatic-paste-filling-machine",
    "category": "liquid-filling-machine",
-   "name": "Pneumatic Paste Filling Machine"
+   "name": "Pneumatic Paste Filling Machine",
+   "image": "assets/img/ai/pneumatic-paste-filling-machine.webp",
+   "ai": true
   },
   {
    "id": "servo-based-liquid-filling-machine",
    "category": "liquid-filling-machine",
-   "name": "Servo Based Liquid Filling Machine"
+   "name": "Servo Based Liquid Filling Machine",
+   "image": "assets/img/ai/servo-based-liquid-filling-machine.webp",
+   "ai": true
   },
   {
    "id": "digital-liquid-filling-machine",
    "category": "liquid-filling-machine",
-   "name": "Digital Liquid Filling Machine"
+   "name": "Digital Liquid Filling Machine",
+   "image": "assets/img/ai/digital-liquid-filling-machine.webp",
+   "ai": true
   },
   {
    "id": "drum-filling-machine-250-ltr",
    "category": "liquid-filling-machine",
-   "name": "Drum Filling Machine 250 ltr"
+   "name": "Drum Filling Machine 250 ltr",
+   "image": "assets/img/ai/drum-filling-machine-250-ltr.webp",
+   "ai": true
   },
   {
    "id": "automatic-paste-filling-machine",
    "category": "paste-filling-machine",
-   "name": "Automatic Paste Filling Machine"
+   "name": "Automatic Paste Filling Machine",
+   "image": "assets/img/ai/automatic-paste-filling-machine.webp",
+   "ai": true
   },
   {
    "id": "semi-automatic-paste-filling-machine",
    "category": "paste-filling-machine",
-   "name": "Semi-Automatic Paste Filling Machine"
+   "name": "Semi-Automatic Paste Filling Machine",
+   "image": "assets/img/ai/semi-automatic-paste-filling-machine.webp",
+   "ai": true
   },
   {
    "id": "dual-head-paste-filling-machine",
    "category": "paste-filling-machine",
-   "name": "Dual Head Paste Filling Machine"
+   "name": "Dual Head Paste Filling Machine",
+   "image": "assets/img/ai/dual-head-paste-filling-machine.webp",
+   "ai": true
   },
   {
    "id": "gel-filling-machine",
    "category": "paste-filling-machine",
-   "name": "Gel Filling Machine"
+   "name": "Gel Filling Machine",
+   "image": "assets/img/ai/gel-filling-machine.webp",
+   "ai": true
   },
   {
    "id": "grease-filling-machine",
    "category": "paste-filling-machine",
-   "name": "Grease Filling Machine"
+   "name": "Grease Filling Machine",
+   "image": "assets/img/ai/grease-filling-machine.webp",
+   "ai": true
   },
   {
    "id": "semi-automatic-auger-filler-machine",
    "category": "powder-filling-machine",
-   "name": "Semi-Automatic Auger Filler Machine"
+   "name": "Semi-Automatic Auger Filler Machine",
+   "image": "assets/img/ai/semi-automatic-auger-filler-machine.webp",
+   "ai": true
   },
   {
    "id": "automatic-auger-filler-machine",
    "category": "powder-filling-machine",
-   "name": "Automatic Auger Filler Machine"
+   "name": "Automatic Auger Filler Machine",
+   "image": "assets/img/ai/automatic-auger-filler-machine.webp",
+   "ai": true
   },
   {
    "id": "servo-auger-filler-machine",
    "category": "powder-filling-machine",
-   "name": "Servo Auger Filler Machine"
+   "name": "Servo Auger Filler Machine",
+   "image": "assets/img/ai/servo-auger-filler-machine.webp",
+   "ai": true
   },
   {
    "id": "high-speed-powder-filler-machine",
    "category": "powder-filling-machine",
-   "name": "High Speed Powder Filler Machine"
+   "name": "High Speed Powder Filler Machine",
+   "image": "assets/img/ai/high-speed-powder-filler-machine.webp",
+   "ai": true
   },
   {
    "id": "manual-tray-sealer-machine",
    "category": "tray-sealer-machine",
-   "name": "Manual Tray Sealer Machine"
+   "name": "Manual Tray Sealer Machine",
+   "image": "assets/img/ai/manual-tray-sealer-machine.webp",
+   "ai": true
   },
   {
    "id": "semi-automatic-tray-sealer-machine",
    "category": "tray-sealer-machine",
-   "name": "Semi-Automatic Tray Sealer Machine"
+   "name": "Semi-Automatic Tray Sealer Machine",
+   "image": "assets/img/ai/semi-automatic-tray-sealer-machine.webp",
+   "ai": true
   },
   {
    "id": "automatic-tray-sealer-machine",
    "category": "tray-sealer-machine",
-   "name": "Automatic Tray Sealer Machine"
+   "name": "Automatic Tray Sealer Machine",
+   "image": "assets/img/ai/automatic-tray-sealer-machine.webp",
+   "ai": true
   },
   {
    "id": "map-automatic-tray-sealer-machine",
    "category": "tray-sealer-machine",
-   "name": "MAP Automatic Tray Sealer Machine"
+   "name": "MAP Automatic Tray Sealer Machine",
+   "image": "assets/img/ai/map-automatic-tray-sealer-machine.webp",
+   "ai": true
   },
   {
    "id": "automatic-cup-sealing-machine",
@@ -905,22 +979,30 @@ window.CATALOGUE = {
   {
    "id": "manual-cup-sealing-machine",
    "category": "cup-sealing-machine",
-   "name": "Manual Cup Sealing Machine"
+   "name": "Manual Cup Sealing Machine",
+   "image": "assets/img/ai/manual-cup-sealing-machine.webp",
+   "ai": true
   },
   {
    "id": "pneumatic-cup-sealing-machine",
    "category": "cup-sealing-machine",
-   "name": "Pneumatic Cup Sealing Machine"
+   "name": "Pneumatic Cup Sealing Machine",
+   "image": "assets/img/ai/pneumatic-cup-sealing-machine.webp",
+   "ai": true
   },
   {
    "id": "matka-sealing-machine",
    "category": "cup-sealing-machine",
-   "name": "Matka Sealing Machine"
+   "name": "Matka Sealing Machine",
+   "image": "assets/img/ai/matka-sealing-machine.webp",
+   "ai": true
   },
   {
    "id": "automatic-tube-sealing-machine",
    "category": "tube-sealing-machine",
-   "name": "Automatic Tube Sealing Machine"
+   "name": "Automatic Tube Sealing Machine",
+   "image": "assets/img/ai/automatic-tube-sealing-machine.webp",
+   "ai": true
   },
   {
    "id": "pneumatic-tube-sealing-machine",
@@ -955,7 +1037,9 @@ window.CATALOGUE = {
   {
    "id": "carton-taping-machine",
    "category": "box-strapping-machine",
-   "name": "Carton Taping Machine"
+   "name": "Carton Taping Machine",
+   "image": "assets/img/ai/carton-taping-machine.webp",
+   "ai": true
   },
   {
    "id": "box-strapping-machine",
@@ -975,27 +1059,37 @@ window.CATALOGUE = {
   {
    "id": "auto-box-strapping-machine",
    "category": "box-strapping-machine",
-   "name": "Auto Box Strapping Machine"
+   "name": "Auto Box Strapping Machine",
+   "image": "assets/img/ai/auto-box-strapping-machine.webp",
+   "ai": true
   },
   {
    "id": "automatic-pallet-wrapping-machine",
    "category": "pallet-wrapping-machine",
-   "name": "Automatic Pallet Wrapping Machine"
+   "name": "Automatic Pallet Wrapping Machine",
+   "image": "assets/img/ai/automatic-pallet-wrapping-machine.webp",
+   "ai": true
   },
   {
    "id": "pneumatic-pallet-wrapping-machine",
    "category": "pallet-wrapping-machine",
-   "name": "Pneumatic Pallet Wrapping Machine"
+   "name": "Pneumatic Pallet Wrapping Machine",
+   "image": "assets/img/ai/pneumatic-pallet-wrapping-machine.webp",
+   "ai": true
   },
   {
    "id": "manual-pallet-wrapping-machine",
    "category": "pallet-wrapping-machine",
-   "name": "Manual Pallet Wrapping Machine"
+   "name": "Manual Pallet Wrapping Machine",
+   "image": "assets/img/ai/manual-pallet-wrapping-machine.webp",
+   "ai": true
   },
   {
    "id": "automatic-labelling-machine",
    "category": "labelling-machine",
-   "name": "Automatic Labelling Machine"
+   "name": "Automatic Labelling Machine",
+   "image": "assets/img/ai/automatic-labelling-machine.webp",
+   "ai": true
   },
   {
    "id": "semi-automatic-bottle-labelling-machine",
@@ -1015,7 +1109,9 @@ window.CATALOGUE = {
   {
    "id": "manual-labelling-machine",
    "category": "labelling-machine",
-   "name": "Manual Labelling Machine"
+   "name": "Manual Labelling Machine",
+   "image": "assets/img/ai/manual-labelling-machine.webp",
+   "ai": true
   },
   {
    "id": "round-bottle-labelling-machine",
@@ -1035,22 +1131,30 @@ window.CATALOGUE = {
   {
    "id": "square-bottle-labelling-machine",
    "category": "labelling-machine",
-   "name": "Square Bottle Labelling Machine"
+   "name": "Square Bottle Labelling Machine",
+   "image": "assets/img/ai/square-bottle-labelling-machine.webp",
+   "ai": true
   },
   {
    "id": "manual-capping-machine",
    "category": "bottle-capping-machine",
-   "name": "Manual Capping Machine"
+   "name": "Manual Capping Machine",
+   "image": "assets/img/ai/manual-capping-machine.webp",
+   "ai": true
   },
   {
    "id": "automatic-capping-machine",
    "category": "bottle-capping-machine",
-   "name": "Automatic Capping Machine"
+   "name": "Automatic Capping Machine",
+   "image": "assets/img/ai/automatic-capping-machine.webp",
+   "ai": true
   },
   {
    "id": "screw-type-capping-machine",
    "category": "bottle-capping-machine",
-   "name": "Screw Type Capping Machine"
+   "name": "Screw Type Capping Machine",
+   "image": "assets/img/ai/screw-type-capping-machine.webp",
+   "ai": true
   },
   {
    "id": "online-conveyor-machine",
@@ -1070,12 +1174,16 @@ window.CATALOGUE = {
   {
    "id": "inclined-conveyor-machine",
    "category": "online-conveyor",
-   "name": "Inclined Conveyor Machine"
+   "name": "Inclined Conveyor Machine",
+   "image": "assets/img/ai/inclined-conveyor-machine.webp",
+   "ai": true
   },
   {
    "id": "roller-conveyor-machine",
    "category": "online-conveyor",
-   "name": "Roller Conveyor Machine"
+   "name": "Roller Conveyor Machine",
+   "image": "assets/img/ai/roller-conveyor-machine.webp",
+   "ai": true
   },
   {
    "id": "ss-online-conveyor",
@@ -1095,7 +1203,9 @@ window.CATALOGUE = {
   {
    "id": "batch-coding-machine",
    "category": "batch-coding-machine",
-   "name": "Batch Coding Machine"
+   "name": "Batch Coding Machine",
+   "image": "assets/img/ai/batch-coding-machine.webp",
+   "ai": true
   },
   {
    "id": "hand-coder-machine",
@@ -1142,17 +1252,23 @@ window.CATALOGUE = {
   {
    "id": "foot-dh-sealing-machine",
    "category": "foot-sealing-machine",
-   "name": "Foot DH Sealing Machine"
+   "name": "Foot DH Sealing Machine",
+   "image": "assets/img/ai/foot-dh-sealing-machine.webp",
+   "ai": true
   },
   {
    "id": "pouch-feeder-machine",
    "category": "pouch-feeder-machine",
-   "name": "Pouch Feeder Machine"
+   "name": "Pouch Feeder Machine",
+   "image": "assets/img/ai/pouch-feeder-machine.webp",
+   "ai": true
   },
   {
    "id": "vacuum-pouch-feeder-machine",
    "category": "pouch-feeder-machine",
-   "name": "Vacuum Pouch Feeder Machine"
+   "name": "Vacuum Pouch Feeder Machine",
+   "image": "assets/img/ai/vacuum-pouch-feeder-machine.webp",
+   "ai": true
   }
  ]
 };

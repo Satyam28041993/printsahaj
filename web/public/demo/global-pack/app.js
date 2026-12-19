@@ -9,7 +9,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const CAT = Object.fromEntries(C.categories.map(c => [c.id, c]));
 const P = Object.fromEntries(C.products.map(p => [p.id, p]));
 const catProducts = c => c.products.map(id => P[id]).filter(Boolean);
-const catImg = c => (catProducts(c).find(p => p.image) || {}).image;
+const catImg = c => (catProducts(c).find(p => p.image && !p.ai) || catProducts(c).find(p => p.image) || {}).image;
 const photoFirst = list => [...list].sort((a, b) => (b.image ? 1 : 0) - (a.image ? 1 : 0));
 const FEAT_CATS = C.categories.filter(c => c.featured);
 const PHONE_TXT = CO.phoneText;
@@ -80,10 +80,12 @@ const LOGO = `<span class="gpm-logo" aria-hidden="true"><b>Gl<i></i>bal</b><span
 
 /* ---------- picks (all from the client's own catalogue and listings) ---------- */
 const SLIDES = [
-  { img:'assets/img/hero/s1.webp', label:'Sealing and band sealers', cat:'continuous-band-sealer-machine' },
-  { img:'assets/img/hero/s2.webp', label:'Filling and pouch packing', cat:'liquid-filling-machine' },
-  { img:'assets/img/hero/s3.webp', label:'Shrink, vacuum and strapping', cat:'shrink-wrapping-machine' }
+  { img:'assets/img/hero/m1.webp', th:'assets/img/hero/t1.webp', label:'Band sealers', title:'Continuous band sealers', cat:'continuous-band-sealer-machine', w:760, h:682 },
+  { img:'assets/img/hero/m2.webp', th:'assets/img/hero/t2.webp', label:'Liquid filling', title:'Liquid filling machines', cat:'liquid-filling-machine', w:760, h:526 },
+  { img:'assets/img/hero/m3.webp', th:'assets/img/hero/t3.webp', label:'Pouch packing', title:'Pouch packaging machines', cat:'automatic-pouch-packaging-machine', w:381, h:760 },
+  { img:'assets/img/hero/m4.webp', th:'assets/img/hero/t4.webp', label:'Shrink wrapping', title:'Shrink wrapping machines', cat:'shrink-wrapping-machine', w:760, h:541 }
 ];
+const HOME_CATS = ['automatic-pouch-packaging-machine', 'continuous-band-sealer-machine', 'shrink-wrapping-machine', 'liquid-filling-machine', 'vacuum-packaging-machine', 'cup-sealing-machine', 'box-strapping-machine', 'batch-coding-machine'];
 const FEATURED = ['vertical-band-sealer-machine', 'automatic-l-sealer-with-shrink-tunnel-machine', 'automatic-liquid-filling-machine', 'vffs-cup-filler-machine', 'vacuum-packaging-machine', 'automatic-cup-sealing-machine', 'semi-automatic-bottle-labelling-machine', 'hand-coder-machine'];
 const WHY = [
   ['tune', 'Built to your specification', 'Each machine is set up for your product, pack size and output.'],
@@ -276,42 +278,34 @@ V.home = () => `
       ${trustStrip()}
     </div>
     <div class="hero-v" id="heroV" aria-roledescription="carousel" aria-label="Machine highlights">
-      <div class="hv-stage">${SLIDES.map((s, i) => `<a class="hv-slide${i ? '' : ' on'}" href="#c-${s.cat}" aria-hidden="${i ? 'true' : 'false'}" tabindex="${i ? -1 : 0}"><img src="${s.img}" alt="${esc(s.label)} machines by Global Pack Machinery" width="990" height="600"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></a>`).join('')}</div>
-      <div class="hv-bar"><span class="hv-label" id="hvLabel">${esc(SLIDES[0].label)}</span>
-        <div class="hv-nav"><button type="button" class="hn" data-d="-1" aria-label="Previous">${ui('left')}</button>${SLIDES.map((s, i) => `<button type="button" class="dot${i ? '' : ' on'}" data-i="${i}" aria-label="${esc(s.label)}"></button>`).join('')}<button type="button" class="hn" data-d="1" aria-label="Next">${ui('right')}</button></div></div>
+      <div class="hv-stage">
+        <span class="hv-glow" aria-hidden="true"></span>
+        ${SLIDES.map((x, i) => `<a class="hv-slide${i ? '' : ' on'}" href="#c-${x.cat}" aria-hidden="${i ? 'true' : 'false'}" tabindex="${i ? -1 : 0}">
+          <span class="hv-cap"><small>Made in Vasai</small><b>${esc(x.title)}</b><span class="hv-go">View range ${ui('arrow')}</span></span>
+          <span class="hv-img"><img src="${x.img}" alt="${esc(x.title)} by Global Pack Machinery" width="${x.w}" height="${x.h}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></span></a>`).join('')}
+        <button type="button" class="hn prev" data-d="-1" aria-label="Previous">${ui('left')}</button><button type="button" class="hn next" data-d="1" aria-label="Next">${ui('right')}</button>
+      </div>
+      <div class="hv-tabs" role="tablist">${SLIDES.map((x, i) => `<button type="button" class="hv-tab${i ? '' : ' on'}" data-i="${i}" role="tab" aria-selected="${i ? 'false' : 'true'}"><img src="${x.th}" alt="" width="110" height="80"><span>${esc(x.label)}</span><i></i></button>`).join('')}</div>
     </div>
   </div></section>
 
   <section class="sec range"><div class="wrap">
-    ${head('Our product range', `${C.categories.length} categories, ${C.products.length} machines`, 'From a foot sealer for a small shop to a fully automatic filling line.')}
-    <div class="cgrid">${C.categories.map(catCard).join('')}</div>
-    <div class="center"><a class="btn btn-line" href="#products">Browse all machines ${ui('arrow')}</a></div></div></section>
+    ${head('Our product range', 'Popular machine categories', `${C.products.length} machines in ${C.categories.length} categories. Here are the ones buyers ask for most.`)}
+    <div class="cgrid home">${HOME_CATS.map(id => CAT[id]).filter(Boolean).map(catCard).join('')}</div>
+    <div class="center"><a class="btn btn-pri" href="#products">See all ${C.categories.length} categories ${ui('arrow')}</a></div></div></section>
 
   <section class="sec tint"><div class="wrap">
     ${head('Featured machines', 'Machines buyers ask for most')}
-    <div class="pgrid four">${FEATURED.map(id => P[id]).filter(Boolean).map(p => `<article class="pcard feat"><a class="pc-img" href="#p-${esc(p.id)}" tabindex="-1" aria-hidden="true">${pic(p)}</a>
-      <div class="pc-b"><small>${esc(CAT[p.category].name)}</small><h3><a href="#p-${esc(p.id)}">${esc(p.name)}</a></h3><p>${esc(p.about || CAT[p.category].intro)}</p>
+    <div class="pgrid four">${FEATURED.slice(0, 4).map(id => P[id]).filter(Boolean).map(p => `<article class="pcard feat"><a class="pc-img" href="#p-${esc(p.id)}" tabindex="-1" aria-hidden="true">${pic(p)}</a>
+      <div class="pc-b"><small>${esc(CAT[p.category].name)}</small><h3><a href="#p-${esc(p.id)}">${esc(p.name)}</a></h3>
       <div class="pc-acts"><a class="btn btn-line sm" href="#p-${esc(p.id)}">View Details</a><a class="btn btn-wa sm" href="${esc(waFor(p.name))}" target="_blank" rel="noopener">${waIcon()} WhatsApp</a></div></div></article>`).join('')}</div></div></section>
 
   <section class="sec who"><div class="wrap who-in">
     <div class="who-t">${head('Who we are', 'Packaging machines, made in Vasai since ' + CO.established, '', 'left')}
       <p class="lead">Global Pack Machinery is a manufacturer, trader, exporter and supplier of packaging machinery, run by its proprietor ${esc(CO.proprietor)} from Shivam Industrial Estate, Vasai East.</p>
-      <p>We build sealing, filling, pouch packing, shrink wrapping, strapping, coding and conveyor machines, and set each one up for the buyer's product and pack size. Buyers across India and in ${esc(CO.exports.join(', '))} run our machines today.</p>
       <a class="tlink" href="#about">More about us ${ui('arrow')}</a></div>
-    <div class="stats">
-      <div>${ui('calendar')}<b>${CO.established}</b><span>Since</span></div>
-      <div>${ui('grid')}<b>${C.categories.length}</b><span>Categories</span></div>
-      <div>${ui('layers')}<b>${C.products.length}+</b><span>Machines</span></div>
-      <div>${ui('globe')}<b>${CO.exports.length}</b><span>Export countries</span></div>
-    </div></div></section>
+    <div class="why why-sm">${WHY.map(([i, t, d]) => `<div><span class="wi">${ui(i)}</span><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div></div></section>
 
-  <section class="sec tint"><div class="wrap">${head('Why Global Pack', 'Why buyers choose Global Pack')}
-    <div class="why">${WHY.map(([i, t, d]) => `<div><span class="wi">${ui(i)}</span><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div></div></section>
-
-  <section class="sec"><div class="wrap">${head('Industries we serve', 'Machines for the products you pack')}
-    <div class="inds">${INDUSTRIES.map(([i, t, d], k) => `<a class="ind" href="#industries"><span class="ic">${ui(i)}</span><b>${esc(t)}</b><small>${esc(d)}</small></a>`).join('')}</div></div></section>
-
-  ${ratingsBand()}
   ${enquiryBand()}`;
 
 V.products = () => pageHead('All Packaging Machines', `${C.products.length} machines in ${C.categories.length} categories. Search by name, or pick a category.`, [['#home', 'Home'], ['', 'Products']]) +
@@ -354,7 +348,7 @@ V.p = pid => {
   track('product_view', { product: pid });
   return `<section class="phead slim"><div class="wrap">${crumbs([['#home', 'Home'], ['#products', 'Products'], ['#c-' + c.id, c.name], ['', p.name]])}</div></section>
   <section class="wrap pd">
-    <div class="pd-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" width="640" height="480">` : ph(c.icon, true)}</div>
+    <div class="pd-media"><div class="pd-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" width="640" height="480">` : ph(c.icon, true)}</div>${p.ai ? '<p class="pd-note">Representative image. The actual machine may differ.</p>' : ''}</div>
     <div class="pd-t">
       <a class="eyebrow" href="#c-${esc(c.id)}">${ui(c.icon)}${esc(c.name)}</a>
       <h1>${esc(p.name)}</h1>
@@ -416,14 +410,13 @@ $('#foot').innerHTML = `<div class="wrap ft">
   <div><h4>Contact</h4><p>${CO.address.map(esc).join('<br>')}</p><a href="${TEL}">${ui('phone')}${esc(PHONE_TXT)}</a><a href="${WA}" target="_blank" rel="noopener">${waIcon()}WhatsApp</a><a href="mailto:${esc(CO.email)}">${ui('mail')}${esc(CO.email)}</a><span>${ui('clock')}${esc(CO.hours)}</span></div>
 </div><div class="fbot"><div class="wrap"><span>&copy; 2026 Global Pack Machinery</span><span class="credit">Website by <a href="https://printsahaj.com/" target="_blank" rel="noopener">PrintSahaj</a></span></div></div>`;
 
-/* ---------- hero visual: 3 slides, 6s, pauses on hover, swipe on phones ---------- */
+/* ---------- hero visual: 4 slides, 6s, pauses on hover, swipe on phones ---------- */
 let timer = null, cur = 0;
 function showSlide(i) {
   const s = $$('.hv-slide'); if (!s.length) return;
   cur = (i + s.length) % s.length;
   s.forEach((x, k) => { x.classList.toggle('on', k === cur); x.setAttribute('aria-hidden', String(k !== cur)); x.tabIndex = k === cur ? 0 : -1; });
-  $$('.hv-nav .dot').forEach((d, k) => d.classList.toggle('on', k === cur));
-  $('#hvLabel').textContent = SLIDES[cur].label;
+  $$('.hv-tab').forEach((d, k) => { d.classList.toggle('on', k === cur); d.setAttribute('aria-selected', String(k === cur)); });
 }
 function startSlider() {
   clearInterval(timer);
@@ -432,7 +425,7 @@ function startSlider() {
   const run = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => showSlide(cur + 1), 6000); };
   v.addEventListener('mouseenter', () => clearInterval(timer));
   v.addEventListener('mouseleave', run);
-  v.addEventListener('click', e => { const d = e.target.closest('.hn'), t = e.target.closest('.dot'); if (d) showSlide(cur + +d.dataset.d); if (t) showSlide(+t.dataset.i); if (d || t) run(); });
+  v.addEventListener('click', e => { const d = e.target.closest('.hn'), t = e.target.closest('.hv-tab'); if (d) showSlide(cur + +d.dataset.d); if (t) showSlide(+t.dataset.i); if (d || t) run(); });
   let x0 = null;
   v.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   v.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { showSlide(cur + (dx < 0 ? 1 : -1)); run(); } x0 = null; });
