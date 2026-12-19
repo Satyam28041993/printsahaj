@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Preview check</title>
+<style>body{margin:0;background:#2b2f36;font:14px system-ui;color:#fff;padding:10px}.row{display:flex;gap:16px;align-items:flex-start}.col{flex:none}.rep{background:#111;padding:6px 8px;margin-bottom:6px;font:12px monospace;white-space:pre-wrap}iframe{border:0;background:#fff;display:block}</style></head>
+<body><div class="row" id="row"></div><script>
+const p=new URLSearchParams(location.search), W=+(p.get('w')||390), routes=(p.get('r')||'home,products,c-liquid-filling-machine,p-vertical-band-sealer-machine,contact').split(',');
+const row=document.getElementById('row');
+routes.forEach(r=>{const c=document.createElement('div');c.className='col';c.style.width=W+'px';const rep=document.createElement('div');rep.className='rep';rep.textContent=r+': loading';const f=document.createElement('iframe');f.style.width=W+'px';f.style.height='900px';f.src='../global-pack/index.html#'+r;c.append(rep,f);row.append(c);
+ f.addEventListener('load',()=>{const w=f.contentWindow;let errs=[];w.addEventListener('error',e=>errs.push(e.message||'resource'),true);
+  setTimeout(()=>{const d=w.document;f.style.height=d.documentElement.scrollHeight+'px';
+   setTimeout(()=>{const imgs=[...d.images];const broken=imgs.filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.getAttribute('src'));
+    const over=d.documentElement.scrollWidth-d.documentElement.clientWidth;
+    const wide=[...d.querySelectorAll('main *, header *, footer *')].filter(e=>{const b=e.getBoundingClientRect();return b.right>d.documentElement.clientWidth+1&&getComputedStyle(e).position!=='fixed'&&!e.closest('.chips,.drawer,.menu,.hv-stage')}).slice(0,3).map(e=>e.tagName+'.'+e.className);
+    const h1=d.querySelectorAll('h1').length, main=d.getElementById('main').children.length;
+    rep.textContent=`${r}\nimgs ${imgs.length}, broken ${broken.length} ${broken.join(' ')}\noverflow ${over}px ${wide.join(' ')}\nh1 ${h1}, main ${main}, errors ${errs.length} ${errs.join('|')}\ntitle ${d.title}`;},2500);},800);});});
+</script></body></html>
