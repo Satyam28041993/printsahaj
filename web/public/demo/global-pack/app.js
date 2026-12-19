@@ -84,7 +84,7 @@ const SLIDES = [
   { img:'assets/img/hero/s2.webp', label:'Filling and pouch packing', cat:'liquid-filling-machine' },
   { img:'assets/img/hero/s3.webp', label:'Shrink, vacuum and strapping', cat:'shrink-wrapping-machine' }
 ];
-const FEATURED = ['vertical-band-sealer-machine', 'automatic-l-sealer-with-shrink-tunnel-machine', 'automatic-liquid-filling-machine', 'vffs-cup-filler-machine', 'vacuum-packaging-machine', 'automatic-cup-sealing-machine', 'pneumatic-tube-sealing-machine', 'hand-coder-machine'];
+const FEATURED = ['vertical-band-sealer-machine', 'automatic-l-sealer-with-shrink-tunnel-machine', 'automatic-liquid-filling-machine', 'vffs-cup-filler-machine', 'vacuum-packaging-machine', 'automatic-cup-sealing-machine', 'semi-automatic-bottle-labelling-machine', 'hand-coder-machine'];
 const WHY = [
   ['tune', 'Built to your specification', 'Each machine is set up for your product, pack size and output.'],
   ['wrench', 'Repair and maintenance support', 'Help with servicing and repairs after your machine is installed.'],
@@ -129,8 +129,6 @@ const starRow = score => `<span class="stars5" style="--w:${(parseFloat(score) /
 const [gR, iR] = CO.ratings;
 
 const contactList = () => `<ul class="clist">
-  <li><span class="ci">${ui('phone')}</span><span><b>Call</b><a href="${TEL}">${esc(PHONE_TXT)}</a></span></li>
-  <li><span class="ci wa">${waIcon()}</span><span><b>WhatsApp</b><a href="${WA}" target="_blank" rel="noopener">Chat on WhatsApp</a></span></li>
   <li><span class="ci">${ui('mail')}</span><span><b>Email</b><a href="mailto:${esc(CO.email)}">${esc(CO.email)}</a></span></li>
   <li><span class="ci">${ui('pin')}</span><span><b>Factory and office</b>${CO.address.map(esc).join(', ')}<a href="${DIRECTIONS}" target="_blank" rel="noopener" class="sub">Get directions</a></span></li>
   <li><span class="ci">${ui('clock')}</span><span><b>Working hours</b>${esc(CO.hours)}</span></li></ul>`;
@@ -264,7 +262,7 @@ const ratingsBand = () => `<section class="sec ratings"><div class="wrap">
 
 const enquiryBand = (pid = '') => `<section class="sec enq-band" id="enquire"><div class="wrap eb-in">
   ${formHTML(pid, 'Get a quote')}
-  <div class="eb-r">${head("Let's talk", 'Tell us what you pack', 'Share your product, pack size and output. The team will suggest the right machine and send a quote.')}
+  <div class="eb-r">${head("Let's talk", 'Tell us what you pack', 'Share your product, pack size and output. The team will suggest the right machine and send a quote.', 'left')}
     <div class="eb-acts"><a class="btn btn-pri" href="${TEL}">${ui('phone')} ${esc(PHONE_TXT)}</a><a class="btn btn-wa" href="${esc(waText('Hi, I would like a quote for a packaging machine.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp us</a></div>
     ${contactList()}</div></div></section>`;
 
@@ -296,7 +294,7 @@ V.home = () => `
       <div class="pc-acts"><a class="btn btn-line sm" href="#p-${esc(p.id)}">View Details</a><a class="btn btn-wa sm" href="${esc(waFor(p.name))}" target="_blank" rel="noopener">${waIcon()} WhatsApp</a></div></div></article>`).join('')}</div></div></section>
 
   <section class="sec who"><div class="wrap who-in">
-    <div class="who-t">${head('Who we are', 'Packaging machines, made in Vasai since ' + CO.established)}
+    <div class="who-t">${head('Who we are', 'Packaging machines, made in Vasai since ' + CO.established, '', 'left')}
       <p class="lead">Global Pack Machinery is a manufacturer, trader, exporter and supplier of packaging machinery, run by its proprietor ${esc(CO.proprietor)} from Shivam Industrial Estate, Vasai East.</p>
       <p>We build sealing, filling, pouch packing, shrink wrapping, strapping, coding and conveyor machines, and set each one up for the buyer's product and pack size. Buyers across India and in ${esc(CO.exports.join(', '))} run our machines today.</p>
       <a class="tlink" href="#about">More about us ${ui('arrow')}</a></div>
@@ -385,7 +383,7 @@ V.about = () => {
   const pics = ['vertical-band-sealer-machine', 'automatic-liquid-filling-machine', 'automatic-cup-sealing-machine', 'vffs-cup-filler-machine'].map(id => P[id]).filter(Boolean);
   return pageHead('About Global Pack Machinery', 'Packaging machines built in Vasai East since ' + CO.established + '.', [['#home', 'Home'], ['', 'About Us']]) +
   `<section class="sec"><div class="wrap ab">
-    <div>${head('Company profile', 'Built in Vasai, working across India')}
+    <div>${head('Company profile', 'Built in Vasai, working across India', '', 'left')}
       <p class="lead">Global Pack Machinery is run by its proprietor, ${esc(CO.proprietor)}, from its works at Shivam Industrial Estate, Vasai East.</p>
       <p>The range covers ${C.categories.length} categories and ${C.products.length} machines: band sealers and pneumatic sealers, shrink wrapping, liquid, paste and powder filling, pouch packing, vacuum packing, tray, cup and tube sealing, strapping and pallet wrapping, labelling, capping, coding and conveyors.</p>
       <p>Each machine is set up for the buyer's product and pack size, and the team supports buyers with repairs and maintenance after installation.</p>
