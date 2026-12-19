@@ -568,6 +568,7 @@ function route() {
   } else html = V.notfound();
   lbClose(false);
   main.innerHTML = html;
+  document.body.classList.toggle('pg-p', h.startsWith('p-'));
   $$('.nav [data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
   $$('.dd > button').forEach(a => a.classList.toggle('on', nav === 'products'));
   closeDrawer(); setDD(false);

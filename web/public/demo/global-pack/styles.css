@@ -573,3 +573,5 @@ html{overflow-x:hidden}
   .lb-img{max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px)}
   .lb img.lb-wm{inset:auto 8px 8px auto;width:clamp(64px,24%,110px)}
 }
+/* product pages already show inline WhatsApp and Call buttons, so the floating pill is hidden there */
+body.pg-p .wa-float{display:none}
