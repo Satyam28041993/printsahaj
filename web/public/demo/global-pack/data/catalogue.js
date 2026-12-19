@@ -1,6 +1,6 @@
-/* Global Pack Machinery: site data.
-   This one file feeds the whole site. Later it can be filled from the CRM catalogue (Firebase)
-   instead of being written by hand: keep the same shape (groups, categories, products). */
+/* Global Pack Machinery: site data (v6).
+   Catalogue = the client's website.xlsx list: 20 categories, 91 machines.
+   Later it can be filled from the CRM catalogue (Firebase) in the same shape. */
 window.COMPANY = {
  "name": "Global Pack Machinery",
  "short": "GPM",
@@ -46,14 +46,1113 @@ window.COMPANY = {
  "email": "info@globalpack.in",
  "hours": "9:00 am to 6:00 pm",
  "instagram": "globalpackmachinerymumbai",
- "lat": 19.4129683, "lng": 72.8520715,
+ "lat": 19.4129683,
+ "lng": 72.8520715,
  "ratingsAsOf": "December 2026",
  "ratings": [
-  {"score": "4.9", "where": "Google rating", "count": "14 reviews on Google Maps"},
-  {"score": "4.1", "where": "IndiaMART rating", "count": "45 buyer ratings on IndiaMART"}
+  {
+   "score": "4.9",
+   "where": "Google rating",
+   "count": "14 reviews on Google Maps"
+  },
+  {
+   "score": "4.1",
+   "where": "IndiaMART rating",
+   "count": "45 buyer ratings on IndiaMART"
+  }
  ],
- "buyerCities": ["Mumbai", "Navi Mumbai", "Pune", "Nashik", "Aurangabad", "Pusad", "Valsad", "Indore", "Ghaziabad", "New Delhi", "Gorakhpur", "Pantnagar", "Gokak", "Tanuku", "Bihar"],
+ "buyerCities": [
+  "Mumbai",
+  "Navi Mumbai",
+  "Pune",
+  "Nashik",
+  "Aurangabad",
+  "Pusad",
+  "Valsad",
+  "Indore",
+  "Ghaziabad",
+  "New Delhi",
+  "Gorakhpur",
+  "Pantnagar",
+  "Gokak",
+  "Tanuku",
+  "Bihar"
+ ],
  "video": "https://www.globalpackmachinery.co.in/corporate-video.html",
  "oldSite": "https://www.globalpackmachinery.co.in"
 };
-window.CATALOGUE = {"groups":[{"id":"sealing","name":"Sealing Machines","desc":"Band sealers, impulse sealers and cup, can, tray and induction sealers.","categories":["band-sealer-machine","heavy-duty-band-sealer-machine","foot-impulse-sealer-machine","pneumatic-impulse-sealer-machine","pouch-sealing-machines","cup-sealing-machine","tray-sealers","tin-can-sealing-machine","induction-sealing-machine","bag-sealer","sealer-belt"]},{"id":"shrink","name":"Shrink Wrapping","desc":"L sealers, shrink tunnels, shrink chambers and web sealers.","categories":["shrink-tunnel-with-l-sealer-machine","shrink-wrapping-machine","web-sealer-with-shrink-tunnel","manual-l-sealer-machine","auto-l-sealer-with-shrink-tunnel","shrink-chamber-machine","sleeve-applicator-machine"]},{"id":"filling","name":"Filling Machines","desc":"Liquid, paste, oil, powder, tube and cup filling machines.","categories":["liquid-filling-machine","tube-filling-and-sealing-machine","paste-filling-machine","oil-filling-machine","auger-filler-machine","weigh-filler-machine","cup-filling-and-sealing-machine"]},{"id":"pouch","name":"Pouch Packing & FFS","desc":"Form fill seal, pouch, snacks, powder, granule and liquid pouch packing.","categories":["pouch-packaging-machine","form-fill-seal-machine","vertical-form-fill-seal-machines","snacks-packing-machine","liquid-pouch-packing-machine","powder-packaging-machine","flow-wrap-machine","blister-packaging-machine","stacker-machine"]},{"id":"vacuum","name":"Vacuum Packaging","desc":"Single and dual chamber vacuum packing machines.","categories":["vacuum-packaging-machine","vacuum-packing-machine"]},{"id":"strapping","name":"Strapping & Stretch Wrapping","desc":"Box strapping and stretch wrapping machines.","categories":["box-strapping-machine","automatic-box-strapping-machine","stretch-wrapping-machine"]},{"id":"coding","name":"Labelling, Coding & Printing","desc":"Labellers, batch coders, inkjet printers, pad printers and cappers.","categories":["labelling-machines","ink-jet-printer","pad-printing-machine","bottle-labeling-machine","capping-machine"]},{"id":"conveyor","name":"Conveyors","desc":"Online, belt, bucket and truck loading conveyors.","categories":["online-conveyor-machine","conveyor-system","belt-conveyor-system"]}],"categories":[{"id":"band-sealer-machine","group":"sealing","name":"Band Sealer Machine","intro":"Continuous band sealers for pouches and bags, with adjustable speed, temperature and sealing width. Used in food, pharma, chemical and industrial packing.","products":["farsan-packing-machine","horizontal-sealer-machine","continuous-sealing-machine-gpm1001v","nitrogen-band-sealer-machine","mini-band-sealer-machine"]},{"id":"heavy-duty-band-sealer-machine","group":"sealing","name":"Heavy Duty Band Sealer","intro":"Heavy duty, continuous and stainless steel band sealers for medium to high-volume bag sealing, such as cement, fertilizer, grain, food and chemical packs.","products":["heavy-duty-band-sealing-machine","jumbo-25-kg-continuous-band-sealer-machine","continuous-sealing-machine-gpbsm900","ss-band-sealer-machine","heavy-duty-bag-sealing-machine"]},{"id":"foot-impulse-sealer-machine","group":"sealing","name":"Foot Impulse Sealer","intro":"Foot-operated impulse, direct heat and hand sealing machines for poly bags and pouches.","products":["impulse-sealer-machine","pneumatic-impulse-sealer","impulse-foot-sealing-machine","bag-sealing-machine"]},{"id":"pneumatic-impulse-sealer-machine","group":"sealing","name":"Pneumatic Impulse Sealer","intro":null,"products":["plastic-bag-sealing-machine","pneumatic-pouch-sealer-machine","pneumatic-sealing-machine","flameproof-bag-sealing-machine"]},{"id":"pouch-sealing-machines","group":"sealing","name":"Pouch Sealing Machines","intro":null,"products":["foot-operated-direct-heat-sealer","ss-pouch-sealing-machine"]},{"id":"cup-sealing-machine","group":"sealing","name":"Cup Sealing Machine","intro":"Semi-automatic and automatic cup sealers for dairy and food cups.","products":["semi-automatic-cup-sealing-machine","automatic-cup-sealing-machine"]},{"id":"tray-sealers","group":"sealing","name":"Tray Sealers","intro":null,"products":["tray-seal-machine","tray-sealing-machine","semi-auto-tray-sealer","map-tray-sealer","meal-tray-sealing-machine"]},{"id":"tin-can-sealing-machine","group":"sealing","name":"Tin Can Sealing Machine","intro":null,"products":["pet-can-sealer-machine"]},{"id":"induction-sealing-machine","group":"sealing","name":"Induction Sealing Machine","intro":null,"products":["auto-induction-cap-sealer-with-conveyor","automatic-induction-sealer-machine","continuous-induction-sealing-machine"]},{"id":"bag-sealer","group":"sealing","name":"Bag Sealer","intro":null,"products":["external-heavy-duty-vacuum-sealer-machine"]},{"id":"sealer-belt","group":"sealing","name":"Sealer Belt","intro":null,"products":["band-sealer-teflon-belt"]},{"id":"shrink-tunnel-with-l-sealer-machine","group":"shrink","name":"Shrink Tunnel With L Sealer","intro":"Shrink tunnel and L sealer combinations for FMCG, pharma, food and industrial shrink wrapping.","products":["shrink-tunnel-with-l-sealer","dual-l-sealer-with-shrink-tunnel","automatic-l-sealing-machine","heavy-duty-shrink-tunnel-semi-automatic-l-sealer"]},{"id":"shrink-wrapping-machine","group":"shrink","name":"Shrink Wrapping Machine","intro":"Shrink chamber, shrink tunnel, flow wrap and web-sealer machines for tight, protective film packing.","products":["tunnel-shrink-wrapping-machine","shrink-tunnel-machine","portable-shrink-tunnel-machine","heavy-duty-shrink-tunnel-machine"]},{"id":"web-sealer-with-shrink-tunnel","group":"shrink","name":"Web Sealer With Shrink Tunnel","intro":"Web sealer and shrink tunnel systems for wrapping products of different sizes and lengths.","products":["web-sealer-shrink-wrapping-machine","automatic-web-sealer-shrink-tunnel-machine","automatic-shrink-wrapping-machine"]},{"id":"manual-l-sealer-machine","group":"shrink","name":"Manual L Sealer Machine","intro":"Online, semi-automatic, tabletop and manual L sealers, plus shrink chamber machines.","products":["online-l-sealer-machine","semi-automatic-l-sealer","shrink-chamber-machine","manual-l-sealer-machine"]},{"id":"auto-l-sealer-with-shrink-tunnel","group":"shrink","name":"Auto L Sealer With Shrink Tunnel","intro":null,"products":["automatic-l-sealer-with-shrink-tunnel","auto-l-sealer","automatic-l-sealer-machine"]},{"id":"shrink-chamber-machine","group":"shrink","name":"Shrink Chamber Machine","intro":null,"products":["chamber-shrink-wrapping-machine"]},{"id":"sleeve-applicator-machine","group":"shrink","name":"Sleeve Applicator Machine","intro":null,"products":["sleeve-label-shrink-wrapping-machine"]},{"id":"liquid-filling-machine","group":"filling","name":"Liquid Filling Machine","intro":"Automatic and semi-automatic liquid filling machines for bottles, cans and jars.","products":["automatic-liquid-filling-machine-4-head","automatic-liquid-filling-machine-5-l","semi-automatic-liquid-filling-machine-2-head","foot-operated-liquid-filling-machine","bottle-filling-machine"]},{"id":"tube-filling-and-sealing-machine","group":"filling","name":"Tube Filling and Sealing","intro":"Tube filling and tube sealing machines for paste, cream and gel products.","products":["automatic-tube-filling-machine","tube-filling-machine","semi-automatic-tube-sealing-machine","pneumatic-tube-sealing-machine","foot-operated-tube-sealing-machine"]},{"id":"paste-filling-machine","group":"filling","name":"Paste Filling Machine","intro":null,"products":["pneumatic-paste-liquid-filling-machine","paste-filling-sealing-machine","paste-filling-machine","stainless-steel-pneumatic-paste-filling-machine","cream-filling-machine"]},{"id":"oil-filling-machine","group":"filling","name":"Oil Filling Machine","intro":null,"products":["oil-filling-machine","oil-drum-filling-machine"]},{"id":"auger-filler-machine","group":"filling","name":"Auger Filler Machine","intro":null,"products":["auger-filler-machine","powder-filler-machine","servo-based-auger-filler-machine"]},{"id":"weigh-filler-machine","group":"filling","name":"Weigh Filler Machine","intro":null,"products":["weigh-filler-machine","volumetric-filling-machine"]},{"id":"cup-filling-and-sealing-machine","group":"filling","name":"Cup Filling And Sealing","intro":null,"products":["cup-filling-machine"]},{"id":"pouch-packaging-machine","group":"pouch","name":"Pouch Packaging Machine","intro":"Automatic pouch packaging machines: vertical FFS, spice packing and collar type.","products":["automatic-pouch-packaging-machine","automatic-spice-packing-machine","collar-type-packing-machine"]},{"id":"form-fill-seal-machine","group":"pouch","name":"Form Fill Seal Machine","intro":"Automatic form fill seal and granule filling machines.","products":["automatic-form-fill-seal-machine","automatic-granule-filling-machine"]},{"id":"vertical-form-fill-seal-machines","group":"pouch","name":"Vertical Form Fill Seal","intro":null,"products":["vertical-form-fill-seal-machine","automatic-pouch-packing-machines"]},{"id":"snacks-packing-machine","group":"pouch","name":"Snacks Packing Machine","intro":null,"products":["snacks-namkeen-packaging-machine","snacks-pouch-packaging-machine","namkeen-packing-machine"]},{"id":"liquid-pouch-packing-machine","group":"pouch","name":"Liquid Pouch Packing","intro":null,"products":["liquid-pouch-packing-machine","pneumatic-automatic-ffs-paste"]},{"id":"powder-packaging-machine","group":"pouch","name":"Powder & Granule Packing","intro":null,"products":["auger-filler-machine-2","granules-packaging-machine"]},{"id":"flow-wrap-machine","group":"pouch","name":"Flow Wrap Machine","intro":null,"products":["horizontal-flow-wrap-machine","flow-wrap-machine"]},{"id":"blister-packaging-machine","group":"pouch","name":"Blister Packaging Machine","intro":null,"products":["blister-packing-machine"]},{"id":"stacker-machine","group":"pouch","name":"Stacker Machine","intro":null,"products":["pouch-stacker-machine"]},{"id":"vacuum-packaging-machine","group":"vacuum","name":"Vacuum Packaging Machine","intro":"Vacuum packaging and commercial vacuum packing machines that remove air to keep products fresh for longer.","products":["vacuum-packing-machine","pharmaceutical-vacuum-packaging-machine","external-vacuum-packing-machine"]},{"id":"vacuum-packing-machine","group":"vacuum","name":"Vacuum Packing Machine","intro":null,"products":["dual-chamber-vacuum-packaging-machines","vacuum-packing-machine-with-nitrogen-flushing","vacuum-seal-machine","commercial-vacuum-packing-machine"]},{"id":"box-strapping-machine","group":"strapping","name":"Box Strapping Machine","intro":"Semi-automatic box strapping machines for PP and PET straps.","products":["semi-automatic-strapping-machine","box-strapping-machine","pet-box-strapping-machine"]},{"id":"automatic-box-strapping-machine","group":"strapping","name":"Automatic Box Strapping","intro":null,"products":["automatic-box-strapping-machine","semi-automatic-box-strapping-machine"]},{"id":"stretch-wrapping-machine","group":"strapping","name":"Stretch Wrapping Machine","intro":null,"products":["pallet-wrapping-machine","semi-automatic-stretch-wrapping-machine","box-stretch-wrapping-machine","automatic-stretch-wrapping-machine","web-sealer-sleeve-wrapper-machine","automatic-flow-wrapping-machines"]},{"id":"labelling-machines","group":"coding","name":"Labelling Machines","intro":"Semi-automatic bottle labelling machines for round bottles and containers.","products":["semi-automatic-bottle-labeling-machine","round-bottle-labeling-machine"]},{"id":"ink-jet-printer","group":"coding","name":"Ink Jet Printer & Batch Coding","intro":"Inkjet printers and batch coding machines for packing lines.","products":["inkjet-printer-conveyor","hand-inkjet-batch-coding-machine","handheld-inkjet-printer"]},{"id":"pad-printing-machine","group":"coding","name":"Pad Printing Machine","intro":"Pad printing machines for logos and fixed text on bottles, cosmetics, tins, toys and switches.","products":["logo-printing-machine","electric-pad-printing-machine","semi-auto-pad-printing-machine"]},{"id":"bottle-labeling-machine","group":"coding","name":"Bottle Labeling Machine","intro":null,"products":["semi-auto-sticker-labeling-machine","automatic-front-back-labeling-machine","automatic-top-labeling-machine","automatic-bottle-labeling-machine"]},{"id":"capping-machine","group":"coding","name":"Capping Machine","intro":null,"products":["semi-automatic-capping-machine","bottle-cap-sealing-machine"]},{"id":"online-conveyor-machine","group":"conveyor","name":"Online Conveyor Machine","intro":"Industrial conveyors: roller, truck loader, flat, belt and bucket types.","products":["truck-loader-conveyor","online-conveyor-goods-forwarding-machine","bucket-conveyor-machine","heavy-duty-online-conveyor"]},{"id":"conveyor-system","group":"conveyor","name":"Conveyor System","intro":null,"products":["manual-conveyor-200mm","truck-loading-unloading-conveyor","conveyor-machine"]},{"id":"belt-conveyor-system","group":"conveyor","name":"Belt Conveyor System","intro":null,"products":["inclined-belt-conveyor"]}],"products":[{"id":"farsan-packing-machine","category":"band-sealer-machine","name":"Farsan Packing Machine","price":"Rs 28,000 / Piece","specs":{"Production Capacity":"25 kg/hr","Bowl Capacity":"5 kg","Automation Grade":"Semi-Automatic","Body Material":"Mild Steel","Voltage":"230 V","Power":"0.5 hp","Capacity":"500 Pouch/Hour","Phase":"Single Phase"},"about":"Continuous sealer for pouches and bags with a heated band and conveyor, with adjustable speed, temperature and sealing width.","image":"assets/img/farsan-packing-machine.jpg","detailed":true},{"id":"horizontal-sealer-machine","category":"band-sealer-machine","name":"Horizontal Sealer Machine","price":"Rs 45,000 / Unit","specs":{"Mounting Type":"Horizontal","Automation Grade":"Semi-Automatic","Max. Pouch Load":"Up to 1 kg","Material":"Mild Steel","Conveyor Speed":"0 to 10 m/min","Temperature Range":"0 to 300 C","Sealing Width":"3-8 mm","Power Input":"220 Volt AC 50 Hz"},"about":"Continuous pouch sealing with adjustable speed and temperature, usable in horizontal position.","image":"assets/img/horizontal-sealer-machine.jpg","detailed":true},{"id":"continuous-sealing-machine-gpm1001v","category":"band-sealer-machine","name":"Continuous Sealing Machine GPM1001V","price":"Rs 45,000 / Piece","specs":{"Model":"GPM1001V","Mounting Type":"Vertical","Capacity":"50 gm to 1 kg","Sealing Width":"12 mm","Sealing Speed":"10 m/min","Body Material":"Mild Steel","Power Supply":"Single phase 230 V","Max. Conveyor Load":"2 kg"},"about":"Vertical continuous band sealer for all types of pouches. Delivery in 10-15 days, packed in corrugated or wooden box.","image":"assets/img/continuous-sealing-machine-gpm1001v.jpg","detailed":true},{"id":"nitrogen-band-sealer-machine","category":"band-sealer-machine","name":"Nitrogen Band Sealer Machine","price":"Rs 50,000 / Unit","specs":{"Mounting Type":"Vertical","Max. Pouch Load":"1 kg","Capacity":"500 pouches/hr","Automation Grade":"Semi-Automatic","Sealing Width":"12 mm","Sealing Speed":"10 m/min","Voltage":"110V-220V","Dimension":"71 x 36.5 x 20 cm"},"about":"Band sealer with nitrogen flushing for plastic packets and pouches.","image":"assets/img/nitrogen-band-sealer-machine.jpg","detailed":true},{"id":"mini-band-sealer-machine","category":"band-sealer-machine","name":"Mini Band Sealer Machine","price":"Rs 12,500 / Piece","specs":{"Mounting Type":"Horizontal","Max. Pouch Load":"Up to 1 kg","Automation Grade":"Automatic","Sealing Width":"12 mm","Conveyor Speed":"0 to 10 m/min","Temperature Range":"0 to 300 C","Body Material":"Mild Steel"},"about":"Compact horizontal band sealer for small pouches and counters.","image":"assets/img/mini-band-sealer-machine.jpg","detailed":true},{"id":"heavy-duty-band-sealing-machine","category":"heavy-duty-band-sealer-machine","name":"Heavy Duty Band Sealing Machine","price":"Rs 1,25,000 / Piece","specs":{"Model":"GPMV1000","Sealing Type":"Band Sealing","Max Seal Length":"500 mm","Max Seal Thickness":"1-2 mm","Automation Grade":"Semi Automatic","Film Material":"HDPE, Multiwall Bag, Laminated Sack","Mounting Type":"Pillar Mounted","Capacity":"1 kg to 10 kg"},"about":"Semi-automatic band sealer that seals the mouths of filled bags continuously with heated bands on a conveyor.","image":"assets/img/heavy-duty-band-sealing-machine.jpg","detailed":true},{"id":"jumbo-25-kg-continuous-band-sealer-machine","category":"heavy-duty-band-sealer-machine","name":"Jumbo 25 KG Continuous Band Sealer Machine","price":"Rs 1,75,000 / Unit","specs":{"Mounting Type":"Vertical","Automation Grade":"Semi-Automatic","Max. Pouch Load":"Above 10 kg","Sealing Width":"12 mm","Conveyor Speed":"0 to 10 m/min","Temperature Range":"0 to 300 C","Material":"MS with powder coating","Power":"4-12 kW"},"about":"Vertical continuous band sealer built for heavy bags above 10 kg.","image":"assets/img/jumbo-25-kg-continuous-band-sealer-machine.jpg","detailed":true},{"id":"continuous-sealing-machine-gpbsm900","category":"heavy-duty-band-sealer-machine","name":"Continuous Sealing Machine GPBSM900","price":"Rs 1,05,000 / Piece","specs":{"Model":"GPBSM900","Automation Grade":"Semi-Automatic","Weight":"25 kg","Voltage":"220 V","Frequency":"50-60 Hz","Sealing Width":"12 mm","Sealing Speed":"12 m/min"},"about":"Continuous heat sealing of plastic bags and pouches at up to 12 metres per minute.","image":"assets/img/continuous-sealing-machine-gpbsm900.jpg","detailed":true},{"id":"ss-band-sealer-machine","category":"heavy-duty-band-sealer-machine","name":"SS Band Sealer Machine","price":"Rs 2,75,000 / Piece","specs":{"Mounting Type":"Vertical","Automation Grade":"Semi-Automatic","Max. Pouch Load":"5 to 10 kg","Capacity":"500 pouch/hr","Material":"Stainless Steel","Conveyor Speed":"0 to 10 m/min","Temperature Range":"0 to 300 C","Sealing Width":"08-10 mm"},"about":"Stainless steel vertical band sealer for pouches up to 10 kg.","image":"assets/img/ss-band-sealer-machine.jpg","detailed":true},{"id":"heavy-duty-bag-sealing-machine","category":"heavy-duty-band-sealer-machine","name":"Heavy Duty Bag Sealing Machine","price":"Rs 2,10,000 / Piece","specs":{"Sealing Type":"Continuous Sealing","Max Seal Length":"800 mm","Sealing Length":"300 mm (12 inch)","Automation Grade":"Automatic","Capacity":"500 pouch/hour","Orientation":"Vertical","Sealing Width":"12 mm","Film Material":"Laminated Sack, HDPE, Multiwall Bag"},"about":"Automatic vertical band sealer for heavy laminated, HDPE and multiwall bags.","image":"assets/img/heavy-duty-bag-sealing-machine.jpg","detailed":true},{"id":"impulse-sealer-machine","category":"foot-impulse-sealer-machine","name":"Impulse Sealer Machine","price":"Rs 16,000 / Piece","specs":{"Sealer Type":"Foot Sealer","Max Seal Length":"300 mm","Sealing Width":"3 mm","Max Film Thickness":"60 micron","Automation Grade":"Manual","Power":"200 W"},"about":"Paddle-operated sealer for LD, PP, PVC and other pouches.","image":"assets/img/impulse-sealer-machine.jpg","detailed":true},{"id":"pneumatic-impulse-sealer","category":"foot-impulse-sealer-machine","name":"Pneumatic Impulse Sealer","price":"Rs 25,000 / Piece","specs":{"Sealer Type":"Foot Sealer","Max Seal Length":"200 mm","Sealing Width":"5 mm","Capacity":"500 pouch/hour","Max Film Thickness":"80 micron","Automation Grade":"Semi Automatic"},"about":"Pneumatic-cylinder sealer for top and bottom sealing of snack and tea packs.","image":"assets/img/pneumatic-impulse-sealer.jpg","detailed":true},{"id":"impulse-foot-sealing-machine","category":"foot-impulse-sealer-machine","name":"Impulse Foot Sealing Machine","price":"Rs 14,000 / Piece","specs":{"Sealer Type":"Foot Sealer","Max Seal Length":"400 mm","Sealing Width":"5 mm","Max Film Thickness":"80 micron","Power":"200 W","Automation Grade":"Manual"},"about":"Manual foot sealer for poly bags; low maintenance and corrosion resistant.","image":"assets/img/impulse-foot-sealing-machine.jpg","detailed":true},{"id":"bag-sealing-machine","category":"foot-impulse-sealer-machine","name":"Bag Sealing Machine","price":"Rs 35,000 / Unit","specs":{"Sealing Speed":"0 to 12 m/min","Voltage":"220 V","Driven Type":"Electric","Grade":"Automatic"},"about":"Electric bag sealer with adjustable speed up to 12 m/min.","image":"assets/img/bag-sealing-machine.jpg","detailed":true},{"id":"plastic-bag-sealing-machine","category":"pneumatic-impulse-sealer-machine","name":"Plastic Bag Sealing Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"pneumatic-pouch-sealer-machine","category":"pneumatic-impulse-sealer-machine","name":"Pneumatic Pouch Sealer Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"pneumatic-sealing-machine","category":"pneumatic-impulse-sealer-machine","name":"Pneumatic Sealing Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"flameproof-bag-sealing-machine","category":"pneumatic-impulse-sealer-machine","name":"Flameproof Bag Sealing Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"foot-operated-direct-heat-sealer","category":"pouch-sealing-machines","name":"Foot Operated Direct Heat Sealer","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"ss-pouch-sealing-machine","category":"pouch-sealing-machines","name":"SS Pouch Sealing Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"semi-automatic-cup-sealing-machine","category":"cup-sealing-machine","name":"Semi Automatic Cup Sealing Machine","price":"Rs 95,000 / Piece","specs":{"Cup Diameter":"60-80 mm","Automation Grade":"Semi Automatic","Sealing Speed":"300-600 cups/hr","Sealing Diameter":"90 mm","Cup Material":"PP, Plastic"},"about":"Even heating cup sealer for milk, curd and juice cups.","image":"assets/img/semi-automatic-cup-sealing-machine.jpg","detailed":true},{"id":"automatic-cup-sealing-machine","category":"cup-sealing-machine","name":"Automatic Cup Sealing Machine","price":"Rs 5,50,000 / Set","specs":{"Capacity":"1,400 to 12,000 cups/hr (50 or 100 ml)","Automation Grade":"Automatic","Control":"PLC","Power":"415 V 3-Phase 50 Hz","Heater":"600 W"},"about":"PLC-controlled cup filling and sealing line, including ice cream filling.","image":"assets/img/automatic-cup-sealing-machine.jpg","detailed":true},{"id":"tray-seal-machine","category":"tray-sealers","name":"Tray Seal Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"tray-sealing-machine","category":"tray-sealers","name":"Tray Sealing Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"semi-auto-tray-sealer","category":"tray-sealers","name":"Semi-Auto Tray Sealer","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"map-tray-sealer","category":"tray-sealers","name":"MAP Tray Sealer","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"meal-tray-sealing-machine","category":"tray-sealers","name":"Meal Tray Sealing Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"pet-can-sealer-machine","category":"tin-can-sealing-machine","name":"Pet Can Sealer Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"auto-induction-cap-sealer-with-conveyor","category":"induction-sealing-machine","name":"Auto Induction Cap Sealer With Conveyor","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"automatic-induction-sealer-machine","category":"induction-sealing-machine","name":"Automatic Induction Sealer Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"continuous-induction-sealing-machine","category":"induction-sealing-machine","name":"Continuous Induction Sealing Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"external-heavy-duty-vacuum-sealer-machine","category":"bag-sealer","name":"External Heavy Duty Vacuum Sealer Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"band-sealer-teflon-belt","category":"sealer-belt","name":"Band Sealer Teflon Belt","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"shrink-tunnel-with-l-sealer","category":"shrink-tunnel-with-l-sealer-machine","name":"Shrink Tunnel With L Sealer","price":"Rs 1,45,000 / Piece","specs":{"Tunnel Size":"300x200 mm","Heating Type":"Electric","Sealing Type":"Semi Auto L Sealer","Film Material":"PVC, PE, POF","Automation Grade":"Semi-Automatic","Conveyor Speed":"0-10 m/min","Power Rating":"9 kW"},"about":"Seals and cuts film around the product, then shrinks it tight in a heated tunnel.","image":"assets/img/shrink-tunnel-with-l-sealer.jpg","detailed":true},{"id":"dual-l-sealer-with-shrink-tunnel","category":"shrink-tunnel-with-l-sealer-machine","name":"Dual L Sealer With Shrink Tunnel","price":"Rs 1,80,000 / Piece","specs":{"Max Seal Area":"400x300 mm","Sealing Type":"Semi Auto L Sealer","Film Material":"POF, PE, PVC","Sealing Speed":"10-20 packs/min","Max Film Width":"450 mm","Power Consumption":"1.5 kW","Mounting Type":"Floor Model","Body Material":"MS Powder Coated"},"about":"Floor-model L sealer and shrink tunnel combination.","image":"assets/img/dual-l-sealer-with-shrink-tunnel.jpg","detailed":true},{"id":"automatic-l-sealing-machine","category":"shrink-tunnel-with-l-sealer-machine","name":"Automatic L Sealing Machine","price":"Rs 1,25,000 / Piece","specs":{"Model":"GPSWM1212","Automation Grade":"Automatic","Sealing Length":"450 mm","Usage/Application":"Shrink Wrapping","Sealing Width":"5 mm","Conveyor Speed":"Up to 12 m/min"},"about":"L-type sealer for shrink wrapping with 450 mm sealing length.","image":"assets/img/automatic-l-sealing-machine.jpg","detailed":true},{"id":"heavy-duty-shrink-tunnel-semi-automatic-l-sealer","category":"shrink-tunnel-with-l-sealer-machine","name":"Heavy Duty Shrink Tunnel & Semi-Automatic L-Sealer","price":"Rs 1,05,000 / Unit","specs":{"Max Seal Area":"400x300 mm","Capacity":"15 piece/min","Sealing Type":"Semi Auto L Sealer","Film":"POF, LDPE","Sealing Speed":"10-20 packs/min","Max Film Width":"450 mm"},"about":"Indian model heavy-duty shrink tunnel with semi-automatic L sealer.","image":"assets/img/heavy-duty-shrink-tunnel-semi-automatic-l-sealer.jpg","detailed":true},{"id":"tunnel-shrink-wrapping-machine","category":"shrink-wrapping-machine","name":"Tunnel Shrink Wrapping Machine","price":"Rs 75,000 / Unit","specs":{"Machine Type":"Sleeve Wrapper","Capacity":"55 piece/min","Automation Grade":"Semi-Automatic","Tunnel Size":"300x200 mm","Film":"PVC, POF","Conveyor Speed":"0-10 m/min","Power Rating":"6 kW","Weight":"120 kg"},"about":"Wraps, seals and shrinks film tightly around each item in a heat tunnel.","image":"assets/img/tunnel-shrink-wrapping-machine.jpg","detailed":true},{"id":"shrink-tunnel-machine","category":"shrink-wrapping-machine","name":"Shrink Tunnel Machine","price":"Rs 90,000 / Unit","specs":{"Tunnel Size":"400x200 mm","Capacity":"20 piece/min","Heating Type":"Electric","Conveyor Speed":"0-5 m/min","Material":"Mild Steel","Power Rating":"9 kW","Voltage":"415 V","Conveyor Type":"Roller"},"about":"Hot-air tunnel that tightens heat-shrink film around wrapped products.","image":"assets/img/shrink-tunnel-machine.jpg","detailed":true},{"id":"portable-shrink-tunnel-machine","category":"shrink-wrapping-machine","name":"Portable Shrink Tunnel Machine","price":"Rs 45,000 / Unit","specs":{"Model":"GPMSWM","Tunnel Size":"300x200 mm","Packaging Speed":"50 piece/min","Heating Type":"Electric","Conveyor Speed":"0-5 m/min","Material":"Mild Steel Powder Coated","Power Rating":"9 kW"},"about":"Compact electric shrink tunnel for up to 50 pieces per minute.","image":"assets/img/portable-shrink-tunnel-machine.jpg","detailed":true},{"id":"heavy-duty-shrink-tunnel-machine","category":"shrink-wrapping-machine","name":"Heavy Duty Shrink Tunnel Machine","price":"Rs 2,60,000 / Piece","specs":{"Model":"GPSWM3612","Tunnel Size":"400x200 mm","Capacity":"30 piece/min","Heating Type":"Electric","Power Rating":"9 kW","Material":"Mild Steel Powder Coated","Conveyor Speed":"0-10 m/min","Film Compatibility":"POF"},"about":"Robust shrink tunnel for continuous industrial use, with adjustable temperature and speed.","image":"assets/img/heavy-duty-shrink-tunnel-machine.jpg","detailed":true},{"id":"web-sealer-shrink-wrapping-machine","category":"web-sealer-with-shrink-tunnel","name":"Web Sealer Shrink Wrapping Machine","price":"Rs 7,50,000 / Unit","specs":{"Automation Grade":"Automatic","Machine Type":"L-Sealer with Tunnel","Packaging Speed":"Up to 10 packs/min","Film":"LD, PVC, POF, PP, PE","Tunnel Size":"450x250 mm (WxH)","Power":"15-18 kW, 3 phase"},"about":"Continuous system that wraps, side-seals and shrinks film, suited to long or irregular items.","image":"assets/img/web-sealer-shrink-wrapping-machine.jpg","detailed":true},{"id":"automatic-web-sealer-shrink-tunnel-machine","category":"web-sealer-with-shrink-tunnel","name":"Automatic Web Sealer Shrink Tunnel Machine","price":"Rs 4,50,000 / Unit","specs":{"Web Width":"200-400 mm","Sealing Type":"Center Seal","Line Speed":"10-50 m/min","Film Material":"LDPE","Sealing Temperature":"220-280 C","Running Power":"8-10 kW"},"about":"Centre-seal shrink wrapping system for LDPE film.","image":"assets/img/automatic-web-sealer-shrink-tunnel-machine.jpg","detailed":true},{"id":"automatic-shrink-wrapping-machine","category":"web-sealer-with-shrink-tunnel","name":"Automatic Shrink Wrapping Machine","price":"Rs 8,40,000 / Unit","specs":{"Packaging Speed":"Up to 18 pcs/min","Application":"Bottles","Tunnel Size":"380 x 500 x 150 mm","Sealing Dimension":"380 x 500 mm","Power":"10 kW approx","Voltage":"AC 440 V"},"about":"Side-sealing shrink tunnel unit for products of varying sizes.","image":"assets/img/automatic-shrink-wrapping-machine.jpg","detailed":true},{"id":"online-l-sealer-machine","category":"manual-l-sealer-machine","name":"Online L Sealer Machine","price":"Rs 30,000 / Unit","specs":{"Max Seal Area":"300x200 mm","Sealing Type":"Manual L Sealer","Automation Grade":"Semi Automatic","Film Material":"POF","Sealing Speed":"5-10 packs/min","Max Film Width":"350 mm"},"about":"L-shaped sealing arm seals and cuts film in one step; can pair with a shrink tunnel.","image":"assets/img/online-l-sealer-machine.jpg","detailed":true},{"id":"semi-automatic-l-sealer","category":"manual-l-sealer-machine","name":"Semi-Automatic L Sealer","price":"Rs 40,000 / Unit","specs":{"Model":"GPM1520","Max Seal Area":"300x200 mm","Film Material":"POF","Usage/Application":"Shrink Wrapping","Sealing Speed":"10-20 packs/min","Max Film Width":"350 mm"},"about":"Compact L sealer for PVC and POF films.","image":"assets/img/semi-automatic-l-sealer.jpg","detailed":true},{"id":"shrink-chamber-machine","category":"manual-l-sealer-machine","name":"Shrink Chamber Machine","price":"Rs 45,000 / Unit","specs":{"Max Seal Area":"400x300 mm","Sealing Type":"Semi Auto L Sealer","Film Material":"POF","Sealing Speed":"10-20 packs/min","Max Film Width":"450 mm","Power Consumption":"1.5 kW"},"about":"Seal and shrink in one chamber for small batches.","image":"assets/img/shrink-chamber-machine.jpg","detailed":true},{"id":"manual-l-sealer-machine","category":"manual-l-sealer-machine","name":"Manual L Sealer Machine","price":"Rs 45,000 / Piece","specs":{"Max Seal Area":"500x400 mm","Sealing Type":"Manual L Sealer","Film Material":"POF","Sealing Speed":"10-20 packs/min","Max Film Width":"450 mm","Power Consumption":"1.5 kW"},"about":"Large-area manual L sealer for shrink packs.","image":"assets/img/manual-l-sealer-machine.jpg","detailed":true},{"id":"automatic-l-sealer-with-shrink-tunnel","category":"auto-l-sealer-with-shrink-tunnel","name":"Automatic L Sealer With Shrink Tunnel","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"auto-l-sealer","category":"auto-l-sealer-with-shrink-tunnel","name":"Auto L Sealer","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"automatic-l-sealer-machine","category":"auto-l-sealer-with-shrink-tunnel","name":"Automatic L Sealer Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"chamber-shrink-wrapping-machine","category":"shrink-chamber-machine","name":"Chamber Shrink Wrapping Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"sleeve-label-shrink-wrapping-machine","category":"sleeve-applicator-machine","name":"Sleeve Label Shrink Wrapping Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"automatic-liquid-filling-machine-4-head","category":"liquid-filling-machine","name":"Automatic Liquid Filling Machine (4 Head)","price":"Rs 5,00,000 / Unit","specs":{"Filling Range":"100 ml to 1000 ml","No. of Heads":"4 Head","Filling Speed":"40 to 60 bpm","Container Type":"Bottle","Conveyor Type":"Belt Conveyor","Driven Type":"Electric"},"about":"4-head electric bottle filler with belt conveyor for 100 ml to 1000 ml fills.","image":"assets/img/automatic-liquid-filling-machine-4-head.jpg","detailed":true},{"id":"automatic-liquid-filling-machine-5-l","category":"liquid-filling-machine","name":"Automatic Liquid Filling Machine (5 L)","price":"Rs 5,50,000 / Unit","specs":{"Filling Range":"500 ml to 5000 ml","No. of Heads":"4 Head","Filling Speed":"40 to 60 bpm","Automation Grade":"Fully Automatic","Container Type":"Bottle","Material":"Stainless Steel","Filling Accuracy":"+/- 0.5-2 %"},"about":"Heavy-duty stainless steel piston filler for juices, lube oils, coolants and similar liquids.","image":"assets/img/automatic-liquid-filling-machine-5-l.jpg","detailed":true},{"id":"semi-automatic-liquid-filling-machine-2-head","category":"liquid-filling-machine","name":"Semi Automatic Liquid Filling Machine (2 Head)","price":"Rs 1,10,000 / Unit","specs":{"Filling Range":"100 ml to 1000 ml","No. of Heads":"2 Head","Filling Speed":"10 to 20 bpm","Warranty":"1 Year","Container Type":"Bottle, Can, Jar","Automation Grade":"Semi-Automatic"},"about":"Volumetric filler for free-flowing liquids with two SS304 syringes and non-return valves.","image":"assets/img/semi-automatic-liquid-filling-machine-2-head.jpg","detailed":true},{"id":"foot-operated-liquid-filling-machine","category":"liquid-filling-machine","name":"Foot Operated Liquid Filling Machine","price":"Rs 25,000 / Piece","specs":{"Filling Range":"100 ml to 1000 ml","No. of Heads":"1 Head","Filling Speed":"Up to 10 bpm","Operation Type":"Foot Operated","Suitable For":"Juice, Syrup, Milk, Water, Oil","Body Material":"SS304","Air Pressure":"4 bar"},"about":"Stainless steel filler for accurate, low-waste filling in small to medium production lines.","image":null,"detailed":true},{"id":"bottle-filling-machine","category":"liquid-filling-machine","name":"Bottle Filling Machine","price":"Rs 1,10,000 / Piece","specs":{"No. of Heads":"2 Head","Filling Speed":"10 to 20 bpm","Filling Range":"100 ml - 1000 ml","Warranty":"1 year","Operation Type":"Pneumatic","Suitable For":"Milk, Shampoo, Oil, Water, Syrup, Juice"},"about":"Pneumatic 2-head filler for 100 ml to 1000 ml bottles.","image":"assets/img/bottle-filling-machine.jpg","detailed":true},{"id":"automatic-tube-filling-machine","category":"tube-filling-and-sealing-machine","name":"Automatic Tube Filling Machine","price":"Rs 10,50,000 / Unit","specs":{"Tube Material":"Plastic Tube, Laminated Tube","Production Speed":"40-60 TPM","Sealing Type":"Impulse Sealing","Suitable For":"Toothpaste, Gel, Cream","Tube Diameter":"12-25 mm","Filling Material":"Paste"},"about":"Automatic paste filler for toothpaste, gel and cream tubes.","image":"assets/img/automatic-tube-filling-machine.jpg","detailed":true},{"id":"tube-filling-machine","category":"tube-filling-and-sealing-machine","name":"Tube Filling Machine","price":"Rs 7,50,000 / Unit","specs":{"Capacity":"50 TPM","Tube Material":"Laminated Tube, Plastic Tube","Filling Range":"20-100 ml","Application":"Pharmaceutical Industry","Sealing Type":"Hot Air Sealing","Production Speed":"20-40 TPM"},"about":"Paste filler with hot air sealing, aimed at pharmaceutical use.","image":"assets/img/tube-filling-machine.jpg","detailed":true},{"id":"semi-automatic-tube-sealing-machine","category":"tube-filling-and-sealing-machine","name":"Semi-Automatic Tube Sealing Machine","price":"Rs 1,60,000 / Unit","specs":{"Tube Diameter":"25-35 mm","Tube Material":"Plastic, Laminated","Sealing Output":"10-20 tubes/min","Automation Grade":"Semi Automatic","Sealing Type":"Impulse","Filling Range":"50-300 ml"},"about":"Table-top unit that codes, seals and trims tubes for lab, R&D and light cosmetic production.","image":"assets/img/semi-automatic-tube-sealing-machine.jpg","detailed":true},{"id":"pneumatic-tube-sealing-machine","category":"tube-filling-and-sealing-machine","name":"Pneumatic Tube Sealing Machine","price":"Rs 95,000 / Unit","specs":{"Tube Diameter":"25-35 mm","Tube Length":"250-300 mm","Sealing Output":"20-40 tubes/min","Tube Material":"Laminated, Plastic","Sealing Type":"Impulse","Automation Grade":"Semi-Automatic"},"about":"Pneumatic table-top sealer that codes, seals and trims filled tubes.","image":"assets/img/pneumatic-tube-sealing-machine.jpg","detailed":true},{"id":"foot-operated-tube-sealing-machine","category":"tube-filling-and-sealing-machine","name":"Foot Operated Tube Sealing Machine","price":"Rs 32,000 / Unit","specs":{"Tube Diameter":"35-50 mm","Tube Material":"Plastic, Laminated","Sealing Output":"20-40 tubes/min","Automation Grade":"Manual","Sealing Type":"Hot Air","Filling Range":"50-300 ml"},"about":"Foot-operated hot-air tube sealer with digital temperature controller.","image":"assets/img/foot-operated-tube-sealing-machine.jpg","detailed":true},{"id":"pneumatic-paste-liquid-filling-machine","category":"paste-filling-machine","name":"Pneumatic Paste Liquid Filling Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"paste-filling-sealing-machine","category":"paste-filling-machine","name":"Paste Filling Sealing Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"paste-filling-machine","category":"paste-filling-machine","name":"Paste Filling Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"stainless-steel-pneumatic-paste-filling-machine","category":"paste-filling-machine","name":"Stainless Steel Pneumatic Paste Filling Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"cream-filling-machine","category":"paste-filling-machine","name":"Cream Filling Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"oil-filling-machine","category":"oil-filling-machine","name":"Oil Filling Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"oil-drum-filling-machine","category":"oil-filling-machine","name":"Oil Drum Filling Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"auger-filler-machine","category":"auger-filler-machine","name":"Auger Filler Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"powder-filler-machine","category":"auger-filler-machine","name":"Powder Filler Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"servo-based-auger-filler-machine","category":"auger-filler-machine","name":"Servo Based Auger Filler Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"weigh-filler-machine","category":"weigh-filler-machine","name":"Weigh Filler Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"volumetric-filling-machine","category":"weigh-filler-machine","name":"Volumetric Filling Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"cup-filling-machine","category":"cup-filling-and-sealing-machine","name":"Cup Filling Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"automatic-pouch-packaging-machine","category":"pouch-packaging-machine","name":"Automatic Pouch Packaging Machine","price":"Rs 2,50,000 / Unit","specs":{"Automation Grade":"Fully Automatic","Machine Type":"Vertical FFS","Filling System":"Cup Filler","Pouch Sealing":"Center","Hopper Capacity":"10 liters","Film Width":"76 mm"},"about":"Vertical form-fill-seal pouch machine with cup filler.","image":"assets/img/automatic-pouch-packaging-machine.jpg","detailed":true},{"id":"automatic-spice-packing-machine","category":"pouch-packaging-machine","name":"Automatic Spice Packing Machine","price":"Rs 5,50,000 / Unit","specs":{"Product Form":"Granules","Machine Type":"Vertical FFS","Filling System":"Weigh Filler","Control System":"PLC","Filling Accuracy":"+/- 1% Max","Sealer":"Hermetic Sealing"},"about":"PLC-controlled machine for granular products with precise quantities.","image":null,"detailed":true},{"id":"collar-type-packing-machine","category":"pouch-packaging-machine","name":"Collar Type Packing Machine","price":"Rs 5,50,000 / Unit","specs":{"Packing Speed":"40-60 pouch/min","Filling Range":"10-100 g","Product Type":"Sugar, Namkeen, Rice, Pulses, Snacks","Pouch Type":"Center Seal","Film Material":"Laminated Film","Roll Width (Max)":"450 mm"},"about":"Collar-type pouch packer with weigh filler for granules and snacks.","image":"assets/img/collar-type-packing-machine.jpg","detailed":true},{"id":"automatic-form-fill-seal-machine","category":"form-fill-seal-machine","name":"Automatic Form Fill Seal Machine","price":"Rs 1,25,000 / Piece","specs":{"Sealing Type":"Center Seal","Automation Level":"Automatic","Filling Heads":"1","Machine Alignment":"Vertical","Power":"0.5 hp","Production Speed":"20 pouches/min","Finish":"Stainless Steel"},"about":"Forms, fills and seals pouches in one continuous process.","image":"assets/img/automatic-form-fill-seal-machine.jpg","detailed":true},{"id":"automatic-granule-filling-machine","category":"form-fill-seal-machine","name":"Automatic Granule Filling Machine","price":"Rs 12,50,000 / Piece","specs":{"Filling Capacity":"5-50 g","Number of Heads":"1 Head","Packing Speed":"10-20 fills/min","Filling Technology":"Weigh Filler","Application":"Food Grains","Structure Material":"Stainless Steel"},"about":"Fills granular products with adjustable, precise fill weights.","image":"assets/img/automatic-granule-filling-machine.jpg","detailed":true},{"id":"vertical-form-fill-seal-machine","category":"vertical-form-fill-seal-machines","name":"Vertical Form Fill Seal Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"automatic-pouch-packing-machines","category":"vertical-form-fill-seal-machines","name":"Automatic Pouch Packing Machines","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"snacks-namkeen-packaging-machine","category":"snacks-packing-machine","name":"Snacks & Namkeen Packaging Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"snacks-pouch-packaging-machine","category":"snacks-packing-machine","name":"Snacks Pouch Packaging Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"namkeen-packing-machine","category":"snacks-packing-machine","name":"Namkeen Packing Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"liquid-pouch-packing-machine","category":"liquid-pouch-packing-machine","name":"Liquid Pouch Packing Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"pneumatic-automatic-ffs-paste","category":"liquid-pouch-packing-machine","name":"Pneumatic Automatic FFS Paste","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"auger-filler-machine-2","category":"powder-packaging-machine","name":"Auger Filler Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"granules-packaging-machine","category":"powder-packaging-machine","name":"Granules Packaging Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"horizontal-flow-wrap-machine","category":"flow-wrap-machine","name":"Horizontal Flow Wrap Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"flow-wrap-machine","category":"flow-wrap-machine","name":"Flow Wrap Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"blister-packing-machine","category":"blister-packaging-machine","name":"Blister Packing Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"pouch-stacker-machine","category":"stacker-machine","name":"Pouch Stacker Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"vacuum-packing-machine","category":"vacuum-packaging-machine","name":"Vacuum Packing Machine","price":"Rs 95,000 / Piece","specs":{"Chamber Type":"Single","Sealing Length":"500 mm","Seal Width":"260 mm","Pump Capacity":"20 m3/h","Phase":"Single Phase","Body Material":"SS 304","Gas Flushing":"Single gas","Automation Grade":"Semi-Automatic"},"about":"Removes air from packages to keep products fresh and extend shelf life.","image":"assets/img/vacuum-packing-machine.jpg","detailed":true},{"id":"pharmaceutical-vacuum-packaging-machine","category":"vacuum-packaging-machine","name":"Pharmaceutical Vacuum Packaging Machine","price":"Rs 95,000 / Unit","specs":{"Chamber Type":"Single chamber","Seal Width":"400 mm","Operation Mode":"Semi Automatic","Pump Capacity":"10 m3/h","Body Material":"SS 304","Chamber Size":"400x400x120 mm","Application":"Food, Dry fruits, Electronics, Meat, Pharma"},"about":"Single-chamber vacuum packer for pouches in food, pharma and electronics.","image":"assets/img/pharmaceutical-vacuum-packaging-machine.jpg","detailed":true},{"id":"external-vacuum-packing-machine","category":"vacuum-packaging-machine","name":"External Vacuum Packing Machine","price":"Rs 95,400 / Piece","specs":{"Seal Width":"500 mm","Chamber Size":"400x400x100 mm","Pump Capacity":"20 m3/h","Body Material":"SS 304","Phase":"Single Phase","Automation Grade":"Semi-Automatic"},"about":"Vacuum-packs products inside external bags or pouches, with adjustable sealing settings.","image":null,"detailed":true},{"id":"dual-chamber-vacuum-packaging-machines","category":"vacuum-packing-machine","name":"Dual Chamber Vacuum Packaging Machines","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"vacuum-packing-machine-with-nitrogen-flushing","category":"vacuum-packing-machine","name":"Vacuum Packing Machine With Nitrogen Flushing","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"vacuum-seal-machine","category":"vacuum-packing-machine","name":"Vacuum Seal Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"commercial-vacuum-packing-machine","category":"vacuum-packing-machine","name":"Commercial Vacuum Packing Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"semi-automatic-strapping-machine","category":"box-strapping-machine","name":"Semi Automatic Strapping Machine","price":"Rs 45,000 / Unit","specs":{"Machine Type":"Low Table","Strap Material":"PP","Strap Width":"15 mm","Strapping Speed":"3 sec","Tension Range":"10-70 kg","Power Supply":"230 V Single Phase"},"about":"Low-table strapping machine for cartons and boxes.","image":"assets/img/semi-automatic-strapping-machine.jpg","detailed":true},{"id":"box-strapping-machine","category":"box-strapping-machine","name":"Box Strapping Machine","price":"Rs 45,000 / Piece","specs":{"Automation Grade":"Semi-Automatic","Strap Material":"PP","Strap Width":"15 mm","Strapping Speed":"1.5 sec/strap","Machine Type":"Low Table","Power Supply":"220 V"},"about":"Low-maintenance strapping unit with lift-type top cover; 7-day delivery.","image":"assets/img/box-strapping-machine.jpg","detailed":true},{"id":"pet-box-strapping-machine","category":"box-strapping-machine","name":"PET Box Strapping Machine","price":"Rs 45,000 / Unit","specs":{"Operation":"Semi Automatic","Strap Material":"PET","Strap Width":"12 mm","Capacity":"5 SPM","Machine Type":"Low Table","Power Supply":"230 V Single Phase"},"about":"Low-table strapping machine for PET straps.","image":"assets/img/pet-box-strapping-machine.jpg","detailed":true},{"id":"automatic-box-strapping-machine","category":"automatic-box-strapping-machine","name":"Automatic Box Strapping Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"semi-automatic-box-strapping-machine","category":"automatic-box-strapping-machine","name":"Semi Automatic Box Strapping Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"pallet-wrapping-machine","category":"stretch-wrapping-machine","name":"Pallet Wrapping Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"semi-automatic-stretch-wrapping-machine","category":"stretch-wrapping-machine","name":"Semi Automatic Stretch Wrapping Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"box-stretch-wrapping-machine","category":"stretch-wrapping-machine","name":"Box Stretch Wrapping Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"automatic-stretch-wrapping-machine","category":"stretch-wrapping-machine","name":"Automatic Stretch Wrapping Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"web-sealer-sleeve-wrapper-machine","category":"stretch-wrapping-machine","name":"Web Sealer Sleeve Wrapper Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"automatic-flow-wrapping-machines","category":"stretch-wrapping-machine","name":"Automatic Flow Wrapping Machines","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"semi-automatic-bottle-labeling-machine","category":"labelling-machines","name":"Semi Automatic Bottle Labeling Machine","price":"Rs 45,000 / Piece","specs":{"Bottle Type":"Round","Production Capacity":"1000-1500 bottles/hour","Labelling Speed":"50 bpm","Bottle Size":"50 to 1000 ml","Voltage":"220 V","Material":"Stainless Steel 304"},"about":"Applies labels to bottles with little manual effort, for small to medium units.","image":"assets/img/semi-automatic-bottle-labeling-machine.jpg","detailed":true},{"id":"round-bottle-labeling-machine","category":"labelling-machines","name":"Round Bottle Labeling Machine","price":"Rs 42,999 / Piece","specs":{"Bottle Type":"Round","Capacity":"40 BPM","Labelling Speed":"50 bpm","Bottle Size":"100 to 500 ml","Voltage":"230 V","Material":"Stainless Steel 304"},"about":"Round bottle labeller for pharma, food, beverage and cosmetic packs.","image":"assets/img/round-bottle-labeling-machine.jpg","detailed":true},{"id":"inkjet-printer-conveyor","category":"ink-jet-printer","name":"Inkjet Printer Conveyor","price":"Rs 35,000 / Unit","specs":{"Application":"Packing Line","Automation Level":"Automatic","Working Voltage":"110-220 V","Weight":"220 kg"},"about":"Low-maintenance conveyor for coding on food, pharma and chemical lines.","image":"assets/img/inkjet-printer-conveyor.jpg","detailed":true},{"id":"hand-inkjet-batch-coding-machine","category":"ink-jet-printer","name":"Hand Inkjet Batch Coding Machine","price":"Rs 25,000 / Piece","specs":{"Mounting":"Online and Offline","Ink Type":"Solvent Based","Max Print Lines":"4 Lines","Supported Surface":"Paper, Carton, Plastic, Metal, Wood, Pouch Film","Interface":"Touch Screen"},"about":"Handheld touchscreen coder for batch codes on many materials.","image":"assets/img/hand-inkjet-batch-coding-machine.jpg","detailed":true},{"id":"handheld-inkjet-printer","category":"ink-jet-printer","name":"Handheld Inkjet Printer","price":"Rs 25,000 / Unit","specs":{"Type":"Hand Operated","Output":"One colour at a time","Display":"Digital touchscreen","Power":"Battery"},"about":"Battery-powered non-contact printer for codes, dates and logos.","image":"assets/img/handheld-inkjet-printer.jpg","detailed":true},{"id":"logo-printing-machine","category":"pad-printing-machine","name":"Logo Printing Machine","price":"Rs 24,999 / Piece","specs":{"Operation Mode":"Electric","Automation Level":"Semi-Automatic","Printing Area":"50 x 50 mm","Max Print Diameter":"90 mm","Plate Size":"100 x 100 mm","Production Capacity":"Up to 1000 pcs/hr"},"about":"Single-colour pad printer for logos on cosmetics, bottles, switches and toys.","image":"assets/img/logo-printing-machine.jpg","detailed":true},{"id":"electric-pad-printing-machine","category":"pad-printing-machine","name":"Electric Pad Printing Machine","price":"Rs 25,000 / Unit","specs":{"Operation Mode":"Electric","Number of Colors":"1 Color","Printing Area":"50 x 50 mm","Ink Cup Type":"Closed Cup","Plate Size":"100 x 100 mm","Production Capacity":"Up to 1000 pcs/hr"},"about":"Electric pad printer for small jars, glass, tins and curved bottles.","image":"assets/img/electric-pad-printing-machine.jpg","detailed":true},{"id":"semi-auto-pad-printing-machine","category":"pad-printing-machine","name":"Semi-Auto Pad Printing Machine","price":"Rs 25,000 / Unit","specs":{"Printing Process":"Pad Printing","Colors":"Mono","Capacity":"500 piece/hr","Printing Speed":"2500 Impressions/Hour","Automation Grade":"Semi Automatic","Substrate Type":"Metal, Plastic, Fabric, Paper"},"about":"Mono pad printer for metal, plastic, fabric and paper.","image":"assets/img/semi-auto-pad-printing-machine.jpg","detailed":true},{"id":"semi-auto-sticker-labeling-machine","category":"bottle-labeling-machine","name":"Semi-Auto Sticker Labeling Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"automatic-front-back-labeling-machine","category":"bottle-labeling-machine","name":"Automatic Front Back Labeling Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"automatic-top-labeling-machine","category":"bottle-labeling-machine","name":"Automatic Top Labeling Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"automatic-bottle-labeling-machine","category":"bottle-labeling-machine","name":"Automatic Bottle Labeling Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"semi-automatic-capping-machine","category":"capping-machine","name":"Semi Automatic Capping Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"bottle-cap-sealing-machine","category":"capping-machine","name":"Bottle Cap Sealing Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"truck-loader-conveyor","category":"online-conveyor-machine","name":"Truck Loader Conveyor","price":"Rs 1,50,000 / Unit","specs":{"Conveyor Type":"Chain","Capacity":"100 kg/feet","Suitable Load":"Cartons, Boxes, Parcels, Bags","Conveyor Length":"8 m","Height Adjustment":"Manual Winch","Mobility":"Wheel Mounted"},"about":"Double-boom conveyor for loading and stacking closed bags.","image":"assets/img/truck-loader-conveyor.jpg","detailed":true},{"id":"online-conveyor-goods-forwarding-machine","category":"online-conveyor-machine","name":"Online Conveyor Goods Forwarding Machine","price":"Rs 95,000 / Unit","specs":{"System Type":"Belt Conveyor","Automation Level":"Automatic","Material Grade":"SS 304","Industry":"Pharma, E-commerce, Food, Logistics","Control System":"PLC Control","Length":"1-10 feet"},"about":"Stainless steel belt conveyor for bulk or light packed goods; low noise.","image":"assets/img/online-conveyor-goods-forwarding-machine.jpg","detailed":true},{"id":"bucket-conveyor-machine","category":"online-conveyor-machine","name":"Bucket Conveyor Machine","price":"Rs 2,50,000 / Unit","specs":{"Design":"Inclined","Bucket Volume":"2 L","Capacity":"1 ton/hour","Bucket Material":"MS","Structure Material":"MS powder coated","Discharge Height":"3 m","Power":"1.2-11 kW"},"about":"Inclined bucket elevator for granules and free-flowing material.","image":"assets/img/bucket-conveyor-machine.jpg","detailed":true},{"id":"heavy-duty-online-conveyor","category":"online-conveyor-machine","name":"Heavy Duty Online Conveyor","price":"Rs 45,000 / Unit","specs":{"Belt Width":"650 mm","System Type":"Belt Conveyor","Capacity":"50 kg/feet","Belt Type":"Fabric Belt","Automation Level":"Semi Automatic","Industry":"Automotive, Logistics, Food, Pharma"},"about":"Fabric belt conveyor for material handling.","image":"assets/img/heavy-duty-online-conveyor.jpg","detailed":true},{"id":"manual-conveyor-200mm","category":"conveyor-system","name":"Manual Conveyor 200mm","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"truck-loading-unloading-conveyor","category":"conveyor-system","name":"Truck Loading Unloading Conveyor","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"conveyor-machine","category":"conveyor-system","name":"Conveyor Machine","price":null,"specs":{},"about":null,"image":null,"detailed":false},{"id":"inclined-belt-conveyor","category":"belt-conveyor-system","name":"Inclined Belt Conveyor","price":null,"specs":{},"about":null,"image":null,"detailed":false}]};
+window.CATALOGUE = {
+ "categories": [
+  {
+   "id": "automatic-pouch-packaging-machine",
+   "name": "Automatic Pouch Packaging Machine",
+   "featured": true,
+   "icon": "pouch",
+   "intro": "Form, fill and seal machines that make pouches from a film roll, fill them by cup, weigher or auger, and seal them in one run.",
+   "products": [
+    "vffs-cup-filler-machine",
+    "multi-head-vfs-machine",
+    "automatic-powder-filling-machine",
+    "automatic-flow-wrap-machine",
+    "automatic-sleeve-applicator-machine",
+    "economy-ffs-machine",
+    "automatic-pouch-packing-machine",
+    "automatic-weigh-filler-machine",
+    "auto-sachet-packing-machine"
+   ]
+  },
+  {
+   "id": "shrink-wrapping-machine",
+   "name": "Shrink Wrapping Machine",
+   "featured": true,
+   "icon": "shrink",
+   "intro": "L sealers, side sealers, web sealers and shrink tunnels that wrap boxes, bottles and groups of packs in a tight film.",
+   "products": [
+    "automatic-l-sealer-with-shrink-tunnel-machine",
+    "automatic-side-sealer-with-tunnel-machine",
+    "automatic-web-sealer-with-shrink-wrapping-machine",
+    "semi-auto-l-sealer-with-shrink-tunnel-machine",
+    "automatic-bottle-group-packaging",
+    "semi-automatic-web-sealer-machine",
+    "shrink-tunnel-machine",
+    "shrink-chamber-machine",
+    "manual-l-sealer-machine"
+   ]
+  },
+  {
+   "id": "continuous-band-sealer-machine",
+   "name": "Continuous Band Sealer Machine",
+   "featured": true,
+   "icon": "sealing",
+   "intro": "Band sealers that seal pouches and bags continuously on a moving conveyor, in vertical, horizontal and heavy duty models.",
+   "products": [
+    "jumbo-band-sealer-machine",
+    "heavy-duty-band-sealer-machine",
+    "heavy-duty-horizontal-band-sealer-machine",
+    "ss-heavy-duty-band-sealer-machine",
+    "horizontal-band-sealer-machine",
+    "vertical-band-sealer-machine",
+    "maxi-model-band-sealer-machine",
+    "nitrogen-band-sealer-machine",
+    "2-in-1-band-sealer-machine"
+   ]
+  },
+  {
+   "id": "vacuum-packaging-machine",
+   "name": "Vacuum Packaging Machine",
+   "featured": true,
+   "icon": "vacuum",
+   "intro": "Vacuum packers that take the air out of the pack before sealing, with gas flushing on some models, to keep products fresh for longer.",
+   "products": [
+    "portable-vacuum-packaging-machine",
+    "vacuum-packaging-machine",
+    "dual-chamber-vacuum-packaging-machine",
+    "external-vacuum-packaging-machine",
+    "vacuum-with-nitrogen-packaging-machine"
+   ]
+  },
+  {
+   "id": "liquid-filling-machine",
+   "name": "Liquid Filling Machine",
+   "featured": true,
+   "icon": "filling",
+   "intro": "Volumetric, pneumatic, servo and digital fillers for bottles, cans and jars, from small bottles up to 250 litre drums.",
+   "products": [
+    "volumetric-liquid-filling-machine",
+    "pneumatic-liquid-filling-machine",
+    "automatic-liquid-filling-machine",
+    "pneumatic-paste-filling-machine",
+    "servo-based-liquid-filling-machine",
+    "digital-liquid-filling-machine",
+    "drum-filling-machine-250-ltr"
+   ]
+  },
+  {
+   "id": "paste-filling-machine",
+   "name": "Paste Filling Machine",
+   "featured": true,
+   "icon": "filling",
+   "intro": "Fillers for thick products such as pastes, creams, gels and grease, in single and dual head models.",
+   "products": [
+    "automatic-paste-filling-machine",
+    "semi-automatic-paste-filling-machine",
+    "dual-head-paste-filling-machine",
+    "gel-filling-machine",
+    "grease-filling-machine"
+   ]
+  },
+  {
+   "id": "powder-filling-machine",
+   "name": "Powder Filling Machine",
+   "featured": true,
+   "icon": "filling",
+   "intro": "Auger fillers that dose powders by weight or volume into pouches, jars and containers.",
+   "products": [
+    "semi-automatic-auger-filler-machine",
+    "automatic-auger-filler-machine",
+    "servo-auger-filler-machine",
+    "high-speed-powder-filler-machine"
+   ]
+  },
+  {
+   "id": "tray-sealer-machine",
+   "name": "Tray Sealer Machine",
+   "featured": true,
+   "icon": "cup",
+   "intro": "Tray sealers that seal a lidding film on food trays, from manual units to automatic and MAP models.",
+   "products": [
+    "manual-tray-sealer-machine",
+    "semi-automatic-tray-sealer-machine",
+    "automatic-tray-sealer-machine",
+    "map-automatic-tray-sealer-machine"
+   ]
+  },
+  {
+   "id": "cup-sealing-machine",
+   "name": "Cup Sealing Machine",
+   "featured": true,
+   "icon": "cup",
+   "intro": "Cup sealers for curd, milk, juice and dessert cups, including matka sealing.",
+   "products": [
+    "automatic-cup-sealing-machine",
+    "manual-cup-sealing-machine",
+    "pneumatic-cup-sealing-machine",
+    "matka-sealing-machine"
+   ]
+  },
+  {
+   "id": "tube-sealing-machine",
+   "name": "Tube Sealing Machine",
+   "featured": true,
+   "icon": "filling",
+   "intro": "Tube sealers for plastic and laminated tubes used for creams, gels and ointments.",
+   "products": [
+    "automatic-tube-sealing-machine",
+    "pneumatic-tube-sealing-machine",
+    "manual-tube-sealing-machine"
+   ]
+  },
+  {
+   "id": "box-strapping-machine",
+   "name": "Box Strapping Machine",
+   "featured": true,
+   "icon": "strapping",
+   "intro": "Strapping and carton taping machines that close and secure boxes for dispatch.",
+   "products": [
+    "carton-taping-machine",
+    "box-strapping-machine",
+    "auto-box-strapping-machine"
+   ]
+  },
+  {
+   "id": "labelling-machine",
+   "name": "Labelling Machine",
+   "featured": true,
+   "icon": "coding",
+   "intro": "Labellers for round and square bottles and containers, from manual to automatic.",
+   "products": [
+    "automatic-labelling-machine",
+    "semi-automatic-bottle-labelling-machine",
+    "manual-labelling-machine",
+    "round-bottle-labelling-machine",
+    "square-bottle-labelling-machine"
+   ]
+  },
+  {
+   "id": "online-conveyor",
+   "name": "Online Conveyor",
+   "featured": true,
+   "icon": "conveyor",
+   "intro": "Belt, roller and inclined conveyors that move products along a packing line or to dispatch.",
+   "products": [
+    "online-conveyor-machine",
+    "inclined-conveyor-machine",
+    "roller-conveyor-machine",
+    "ss-online-conveyor"
+   ]
+  },
+  {
+   "id": "batch-coding-machine",
+   "name": "Batch Coding Machine",
+   "featured": true,
+   "icon": "coding",
+   "intro": "Coders and inkjet printers that print batch numbers, dates and prices on packs.",
+   "products": [
+    "batch-coding-machine",
+    "hand-coder-machine",
+    "auto-inkjet-printer-machine"
+   ]
+  },
+  {
+   "id": "pneumatic-sealing-machine",
+   "name": "Pneumatic Sealing Machine",
+   "featured": false,
+   "icon": "sealing",
+   "intro": "Air-operated sealers that give an even seal on every stroke, for pouches, bags and laminated film.",
+   "products": [
+    "pneumatic-impulse-sealer-machine",
+    "pneumatic-dh-sealing-machine",
+    "pneumatic-flameproof-sealing-machine",
+    "pneumatic-vertical-pouch-sealer-machine"
+   ]
+  },
+  {
+   "id": "induction-sealer-machine",
+   "name": "Induction Sealer Machine",
+   "featured": false,
+   "icon": "sealing",
+   "intro": "Induction sealers that bond a foil liner to the mouth of bottles and jars for a leak-proof, tamper-evident seal.",
+   "products": [
+    "manual-induction-sealing-machine",
+    "auto-induction-sealing-machine",
+    "heavy-duty-induction-sealing-machine"
+   ]
+  },
+  {
+   "id": "pallet-wrapping-machine",
+   "name": "Pallet Wrapping Machine",
+   "featured": false,
+   "icon": "strapping",
+   "intro": "Stretch wrapping machines that wrap loaded pallets in film so goods stay together in transit.",
+   "products": [
+    "automatic-pallet-wrapping-machine",
+    "pneumatic-pallet-wrapping-machine",
+    "manual-pallet-wrapping-machine"
+   ]
+  },
+  {
+   "id": "bottle-capping-machine",
+   "name": "Bottle Capping Machine",
+   "featured": false,
+   "icon": "filling",
+   "intro": "Cappers that screw caps onto bottles and jars evenly, by hand or automatically.",
+   "products": [
+    "manual-capping-machine",
+    "automatic-capping-machine",
+    "screw-type-capping-machine"
+   ]
+  },
+  {
+   "id": "foot-sealing-machine",
+   "name": "Foot Sealing Machine",
+   "featured": false,
+   "icon": "sealing",
+   "intro": "Foot-operated sealers that keep both hands free for placing the bag, for heavy and wide pouches.",
+   "products": [
+    "foot-impulse-sealing-machine",
+    "foot-dh-sealing-machine"
+   ]
+  },
+  {
+   "id": "pouch-feeder-machine",
+   "name": "Pouch Feeder Machine",
+   "featured": false,
+   "icon": "pouch",
+   "intro": "Pouch feeders that hand ready-made pouches to the next machine on the line, including a vacuum model.",
+   "products": [
+    "pouch-feeder-machine",
+    "vacuum-pouch-feeder-machine"
+   ]
+  }
+ ],
+ "products": [
+  {
+   "id": "vffs-cup-filler-machine",
+   "category": "automatic-pouch-packaging-machine",
+   "name": "VFFS Cup Filler Machine",
+   "image": "assets/img/p/automatic-pouch-packaging-machine.webp",
+   "about": "Vertical form-fill-seal pouch machine with cup filler.",
+   "specs": {
+    "Automation Grade": "Fully Automatic",
+    "Machine Type": "Vertical FFS",
+    "Filling System": "Cup Filler",
+    "Pouch Sealing": "Center",
+    "Hopper Capacity": "10 liters",
+    "Film Width": "76 mm"
+   }
+  },
+  {
+   "id": "multi-head-vfs-machine",
+   "category": "automatic-pouch-packaging-machine",
+   "name": "Multi Head VFS Machine"
+  },
+  {
+   "id": "automatic-powder-filling-machine",
+   "category": "automatic-pouch-packaging-machine",
+   "name": "Automatic Powder Filling Machine"
+  },
+  {
+   "id": "automatic-flow-wrap-machine",
+   "category": "automatic-pouch-packaging-machine",
+   "name": "Automatic Flow Wrap Machine"
+  },
+  {
+   "id": "automatic-sleeve-applicator-machine",
+   "category": "automatic-pouch-packaging-machine",
+   "name": "Automatic Sleeve Applicator Machine"
+  },
+  {
+   "id": "economy-ffs-machine",
+   "category": "automatic-pouch-packaging-machine",
+   "name": "Economy FFS Machine"
+  },
+  {
+   "id": "automatic-pouch-packing-machine",
+   "category": "automatic-pouch-packaging-machine",
+   "name": "Automatic Pouch Packing Machine",
+   "image": "assets/img/p/automatic-form-fill-seal-machine.webp",
+   "about": "Forms, fills and seals pouches in one continuous process.",
+   "specs": {
+    "Sealing Type": "Center Seal",
+    "Automation Level": "Automatic",
+    "Filling Heads": "1",
+    "Machine Alignment": "Vertical",
+    "Power": "0.5 hp",
+    "Production Speed": "20 pouches/min",
+    "Finish": "Stainless Steel"
+   }
+  },
+  {
+   "id": "automatic-weigh-filler-machine",
+   "category": "automatic-pouch-packaging-machine",
+   "name": "Automatic Weigh Filler Machine",
+   "image": "assets/img/p/collar-type-packing-machine.webp",
+   "about": "Collar-type pouch packer with weigh filler for granules and snacks.",
+   "specs": {
+    "Packing Speed": "40-60 pouch/min",
+    "Filling Range": "10-100 g",
+    "Product Type": "Sugar, Namkeen, Rice, Pulses, Snacks",
+    "Pouch Type": "Center Seal",
+    "Film Material": "Laminated Film",
+    "Roll Width (Max)": "450 mm"
+   }
+  },
+  {
+   "id": "auto-sachet-packing-machine",
+   "category": "automatic-pouch-packaging-machine",
+   "name": "Auto Sachet Packing Machine"
+  },
+  {
+   "id": "automatic-l-sealer-with-shrink-tunnel-machine",
+   "category": "shrink-wrapping-machine",
+   "name": "Automatic L-Sealer With Shrink Tunnel Machine",
+   "image": "assets/img/p/automatic-l-sealing-machine.webp",
+   "about": "L-type sealer for shrink wrapping with 450 mm sealing length.",
+   "specs": {
+    "Model": "GPSWM1212",
+    "Automation Grade": "Automatic",
+    "Sealing Length": "450 mm",
+    "Usage/Application": "Shrink Wrapping",
+    "Sealing Width": "5 mm",
+    "Conveyor Speed": "Up to 12 m/min"
+   }
+  },
+  {
+   "id": "automatic-side-sealer-with-tunnel-machine",
+   "category": "shrink-wrapping-machine",
+   "name": "Automatic Side Sealer with Tunnel Machine",
+   "image": "assets/img/p/automatic-shrink-wrapping-machine.webp",
+   "about": "Side-sealing shrink tunnel unit for products of varying sizes.",
+   "specs": {
+    "Packaging Speed": "Up to 18 pcs/min",
+    "Application": "Bottles",
+    "Tunnel Size": "380 x 500 x 150 mm",
+    "Sealing Dimension": "380 x 500 mm",
+    "Power": "10 kW approx",
+    "Voltage": "AC 440 V"
+   }
+  },
+  {
+   "id": "automatic-web-sealer-with-shrink-wrapping-machine",
+   "category": "shrink-wrapping-machine",
+   "name": "Automatic Web Sealer with Shrink Wrapping Machine",
+   "image": "assets/img/p/automatic-web-sealer-shrink-tunnel-machine.webp",
+   "about": "Centre-seal shrink wrapping system for LDPE film.",
+   "specs": {
+    "Web Width": "200-400 mm",
+    "Sealing Type": "Center Seal",
+    "Line Speed": "10-50 m/min",
+    "Film Material": "LDPE",
+    "Sealing Temperature": "220-280 C",
+    "Running Power": "8-10 kW"
+   }
+  },
+  {
+   "id": "semi-auto-l-sealer-with-shrink-tunnel-machine",
+   "category": "shrink-wrapping-machine",
+   "name": "Semi-Auto L-Sealer with Shrink Tunnel Machine",
+   "image": "assets/img/p/heavy-duty-shrink-tunnel-semi-automatic-l-sealer.webp",
+   "about": "Indian model heavy-duty shrink tunnel with semi-automatic L sealer.",
+   "specs": {
+    "Max Seal Area": "400x300 mm",
+    "Capacity": "15 piece/min",
+    "Sealing Type": "Semi Auto L Sealer",
+    "Film": "POF, LDPE",
+    "Sealing Speed": "10-20 packs/min",
+    "Max Film Width": "450 mm"
+   }
+  },
+  {
+   "id": "automatic-bottle-group-packaging",
+   "category": "shrink-wrapping-machine",
+   "name": "Automatic Bottle Group Packaging"
+  },
+  {
+   "id": "semi-automatic-web-sealer-machine",
+   "category": "shrink-wrapping-machine",
+   "name": "Semi Automatic Web Sealer Machine",
+   "image": "assets/img/p/web-sealer-shrink-wrapping-machine.webp",
+   "about": "Continuous system that wraps, side-seals and shrinks film, suited to long or irregular items.",
+   "specs": {
+    "Automation Grade": "Automatic",
+    "Machine Type": "L-Sealer with Tunnel",
+    "Packaging Speed": "Up to 10 packs/min",
+    "Film": "LD, PVC, POF, PP, PE",
+    "Tunnel Size": "450x250 mm (WxH)",
+    "Power": "15-18 kW, 3 phase"
+   }
+  },
+  {
+   "id": "shrink-tunnel-machine",
+   "category": "shrink-wrapping-machine",
+   "name": "Shrink Tunnel Machine",
+   "image": "assets/img/p/shrink-tunnel-machine.webp",
+   "about": "Hot-air tunnel that tightens heat-shrink film around wrapped products.",
+   "specs": {
+    "Tunnel Size": "400x200 mm",
+    "Capacity": "20 piece/min",
+    "Heating Type": "Electric",
+    "Conveyor Speed": "0-5 m/min",
+    "Material": "Mild Steel",
+    "Power Rating": "9 kW",
+    "Voltage": "415 V",
+    "Conveyor Type": "Roller"
+   }
+  },
+  {
+   "id": "shrink-chamber-machine",
+   "category": "shrink-wrapping-machine",
+   "name": "Shrink Chamber Machine",
+   "image": "assets/img/p/shrink-chamber-machine.webp",
+   "about": "Seal and shrink in one chamber for small batches.",
+   "specs": {
+    "Max Seal Area": "400x300 mm",
+    "Sealing Type": "Semi Auto L Sealer",
+    "Film Material": "POF",
+    "Sealing Speed": "10-20 packs/min",
+    "Max Film Width": "450 mm",
+    "Power Consumption": "1.5 kW"
+   }
+  },
+  {
+   "id": "manual-l-sealer-machine",
+   "category": "shrink-wrapping-machine",
+   "name": "Manual L-Sealer Machine",
+   "image": "assets/img/p/manual-l-sealer-machine.webp",
+   "about": "Large-area manual L sealer for shrink packs.",
+   "specs": {
+    "Max Seal Area": "500x400 mm",
+    "Sealing Type": "Manual L Sealer",
+    "Film Material": "POF",
+    "Sealing Speed": "10-20 packs/min",
+    "Max Film Width": "450 mm",
+    "Power Consumption": "1.5 kW"
+   }
+  },
+  {
+   "id": "jumbo-band-sealer-machine",
+   "category": "continuous-band-sealer-machine",
+   "name": "Jumbo Band Sealer Machine",
+   "image": "assets/img/p/jumbo-25-kg-continuous-band-sealer-machine.webp",
+   "about": "Vertical continuous band sealer built for heavy bags above 10 kg.",
+   "specs": {
+    "Mounting Type": "Vertical",
+    "Automation Grade": "Semi-Automatic",
+    "Max. Pouch Load": "Above 10 kg",
+    "Sealing Width": "12 mm",
+    "Conveyor Speed": "0 to 10 m/min",
+    "Temperature Range": "0 to 300 C",
+    "Material": "MS with powder coating",
+    "Power": "4-12 kW"
+   }
+  },
+  {
+   "id": "heavy-duty-band-sealer-machine",
+   "category": "continuous-band-sealer-machine",
+   "name": "Heavy Duty Band Sealer Machine",
+   "image": "assets/img/p/heavy-duty-band-sealing-machine.webp",
+   "about": "Semi-automatic band sealer that seals the mouths of filled bags continuously with heated bands on a conveyor.",
+   "specs": {
+    "Model": "GPMV1000",
+    "Sealing Type": "Band Sealing",
+    "Max Seal Length": "500 mm",
+    "Max Seal Thickness": "1-2 mm",
+    "Automation Grade": "Semi Automatic",
+    "Film Material": "HDPE, Multiwall Bag, Laminated Sack",
+    "Mounting Type": "Pillar Mounted",
+    "Capacity": "1 kg to 10 kg"
+   }
+  },
+  {
+   "id": "heavy-duty-horizontal-band-sealer-machine",
+   "category": "continuous-band-sealer-machine",
+   "name": "Heavy Duty Horizontal Band Sealer Machine"
+  },
+  {
+   "id": "ss-heavy-duty-band-sealer-machine",
+   "category": "continuous-band-sealer-machine",
+   "name": "SS Heavy Duty Band Sealer Machine",
+   "image": "assets/img/p/ss-band-sealer-machine.webp",
+   "about": "Stainless steel vertical band sealer for pouches up to 10 kg.",
+   "specs": {
+    "Mounting Type": "Vertical",
+    "Automation Grade": "Semi-Automatic",
+    "Max. Pouch Load": "5 to 10 kg",
+    "Capacity": "500 pouch/hr",
+    "Material": "Stainless Steel",
+    "Conveyor Speed": "0 to 10 m/min",
+    "Temperature Range": "0 to 300 C",
+    "Sealing Width": "08-10 mm"
+   }
+  },
+  {
+   "id": "horizontal-band-sealer-machine",
+   "category": "continuous-band-sealer-machine",
+   "name": "Horizontal Band Sealer Machine",
+   "image": "assets/img/p/horizontal-sealer-machine.webp",
+   "about": "Continuous pouch sealing with adjustable speed and temperature, usable in horizontal position.",
+   "specs": {
+    "Mounting Type": "Horizontal",
+    "Automation Grade": "Semi-Automatic",
+    "Max. Pouch Load": "Up to 1 kg",
+    "Material": "Mild Steel",
+    "Conveyor Speed": "0 to 10 m/min",
+    "Temperature Range": "0 to 300 C",
+    "Sealing Width": "3-8 mm",
+    "Power Input": "220 Volt AC 50 Hz"
+   }
+  },
+  {
+   "id": "vertical-band-sealer-machine",
+   "category": "continuous-band-sealer-machine",
+   "name": "Vertical Band Sealer Machine",
+   "image": "assets/img/p/continuous-sealing-machine-gpm1001v.webp",
+   "about": "Vertical continuous band sealer for all types of pouches. Delivery in 10-15 days, packed in corrugated or wooden box.",
+   "specs": {
+    "Model": "GPM1001V",
+    "Mounting Type": "Vertical",
+    "Capacity": "50 gm to 1 kg",
+    "Sealing Width": "12 mm",
+    "Sealing Speed": "10 m/min",
+    "Body Material": "Mild Steel",
+    "Power Supply": "Single phase 230 V",
+    "Max. Conveyor Load": "2 kg"
+   }
+  },
+  {
+   "id": "maxi-model-band-sealer-machine",
+   "category": "continuous-band-sealer-machine",
+   "name": "Maxi Model Band Sealer Machine"
+  },
+  {
+   "id": "nitrogen-band-sealer-machine",
+   "category": "continuous-band-sealer-machine",
+   "name": "Nitrogen Band Sealer Machine",
+   "image": "assets/img/p/nitrogen-band-sealer-machine.webp",
+   "about": "Band sealer with nitrogen flushing for plastic packets and pouches.",
+   "specs": {
+    "Mounting Type": "Vertical",
+    "Max. Pouch Load": "1 kg",
+    "Capacity": "500 pouches/hr",
+    "Automation Grade": "Semi-Automatic",
+    "Sealing Width": "12 mm",
+    "Sealing Speed": "10 m/min",
+    "Voltage": "110V-220V",
+    "Dimension": "71 x 36.5 x 20 cm"
+   }
+  },
+  {
+   "id": "2-in-1-band-sealer-machine",
+   "category": "continuous-band-sealer-machine",
+   "name": "2 in 1 Band Sealer Machine"
+  },
+  {
+   "id": "pneumatic-impulse-sealer-machine",
+   "category": "pneumatic-sealing-machine",
+   "name": "Pneumatic Impulse Sealer Machine",
+   "image": "assets/img/p/pneumatic-impulse-sealer.webp",
+   "about": "Pneumatic-cylinder sealer for top and bottom sealing of snack and tea packs.",
+   "specs": {
+    "Sealer Type": "Foot Sealer",
+    "Max Seal Length": "200 mm",
+    "Sealing Width": "5 mm",
+    "Capacity": "500 pouch/hour",
+    "Max Film Thickness": "80 micron",
+    "Automation Grade": "Semi Automatic"
+   }
+  },
+  {
+   "id": "pneumatic-dh-sealing-machine",
+   "category": "pneumatic-sealing-machine",
+   "name": "Pneumatic DH Sealing Machine"
+  },
+  {
+   "id": "pneumatic-flameproof-sealing-machine",
+   "category": "pneumatic-sealing-machine",
+   "name": "Pneumatic Flameproof Sealing Machine"
+  },
+  {
+   "id": "pneumatic-vertical-pouch-sealer-machine",
+   "category": "pneumatic-sealing-machine",
+   "name": "Pneumatic Vertical Pouch Sealer Machine"
+  },
+  {
+   "id": "portable-vacuum-packaging-machine",
+   "category": "vacuum-packaging-machine",
+   "name": "Portable Vacuum Packaging Machine"
+  },
+  {
+   "id": "vacuum-packaging-machine",
+   "category": "vacuum-packaging-machine",
+   "name": "Vacuum Packaging Machine",
+   "image": "assets/img/p/vacuum-packing-machine.webp",
+   "about": "Removes air from packages to keep products fresh and extend shelf life.",
+   "specs": {
+    "Chamber Type": "Single",
+    "Sealing Length": "500 mm",
+    "Seal Width": "260 mm",
+    "Pump Capacity": "20 m3/h",
+    "Phase": "Single Phase",
+    "Body Material": "SS 304",
+    "Gas Flushing": "Single gas",
+    "Automation Grade": "Semi-Automatic"
+   }
+  },
+  {
+   "id": "dual-chamber-vacuum-packaging-machine",
+   "category": "vacuum-packaging-machine",
+   "name": "Dual Chamber Vacuum Packaging Machine"
+  },
+  {
+   "id": "external-vacuum-packaging-machine",
+   "category": "vacuum-packaging-machine",
+   "name": "External Vacuum Packaging Machine"
+  },
+  {
+   "id": "vacuum-with-nitrogen-packaging-machine",
+   "category": "vacuum-packaging-machine",
+   "name": "Vacuum With Nitrogen Packaging Machine"
+  },
+  {
+   "id": "manual-induction-sealing-machine",
+   "category": "induction-sealer-machine",
+   "name": "Manual Induction Sealing Machine"
+  },
+  {
+   "id": "auto-induction-sealing-machine",
+   "category": "induction-sealer-machine",
+   "name": "Auto Induction Sealing Machine"
+  },
+  {
+   "id": "heavy-duty-induction-sealing-machine",
+   "category": "induction-sealer-machine",
+   "name": "Heavy Duty Induction Sealing Machine"
+  },
+  {
+   "id": "volumetric-liquid-filling-machine",
+   "category": "liquid-filling-machine",
+   "name": "Volumetric Liquid Filling Machine",
+   "image": "assets/img/p/semi-automatic-liquid-filling-machine-2-head.webp",
+   "about": "Volumetric filler for free-flowing liquids with two SS304 syringes and non-return valves.",
+   "specs": {
+    "Filling Range": "100 ml to 1000 ml",
+    "No. of Heads": "2 Head",
+    "Filling Speed": "10 to 20 bpm",
+    "Warranty": "1 Year",
+    "Container Type": "Bottle, Can, Jar",
+    "Automation Grade": "Semi-Automatic"
+   }
+  },
+  {
+   "id": "pneumatic-liquid-filling-machine",
+   "category": "liquid-filling-machine",
+   "name": "Pneumatic Liquid Filling Machine",
+   "image": "assets/img/p/bottle-filling-machine.webp",
+   "about": "Pneumatic 2-head filler for 100 ml to 1000 ml bottles.",
+   "specs": {
+    "No. of Heads": "2 Head",
+    "Filling Speed": "10 to 20 bpm",
+    "Filling Range": "100 ml - 1000 ml",
+    "Warranty": "1 year",
+    "Operation Type": "Pneumatic",
+    "Suitable For": "Milk, Shampoo, Oil, Water, Syrup, Juice"
+   }
+  },
+  {
+   "id": "automatic-liquid-filling-machine",
+   "category": "liquid-filling-machine",
+   "name": "Automatic Liquid Filling Machine",
+   "image": "assets/img/p/automatic-liquid-filling-machine-4-head.webp",
+   "about": "4-head electric bottle filler with belt conveyor for 100 ml to 1000 ml fills.",
+   "specs": {
+    "Filling Range": "100 ml to 1000 ml",
+    "No. of Heads": "4 Head",
+    "Filling Speed": "40 to 60 bpm",
+    "Container Type": "Bottle",
+    "Conveyor Type": "Belt Conveyor",
+    "Driven Type": "Electric"
+   }
+  },
+  {
+   "id": "pneumatic-paste-filling-machine",
+   "category": "liquid-filling-machine",
+   "name": "Pneumatic Paste Filling Machine"
+  },
+  {
+   "id": "servo-based-liquid-filling-machine",
+   "category": "liquid-filling-machine",
+   "name": "Servo Based Liquid Filling Machine"
+  },
+  {
+   "id": "digital-liquid-filling-machine",
+   "category": "liquid-filling-machine",
+   "name": "Digital Liquid Filling Machine"
+  },
+  {
+   "id": "drum-filling-machine-250-ltr",
+   "category": "liquid-filling-machine",
+   "name": "Drum Filling Machine 250 ltr"
+  },
+  {
+   "id": "automatic-paste-filling-machine",
+   "category": "paste-filling-machine",
+   "name": "Automatic Paste Filling Machine"
+  },
+  {
+   "id": "semi-automatic-paste-filling-machine",
+   "category": "paste-filling-machine",
+   "name": "Semi-Automatic Paste Filling Machine"
+  },
+  {
+   "id": "dual-head-paste-filling-machine",
+   "category": "paste-filling-machine",
+   "name": "Dual Head Paste Filling Machine"
+  },
+  {
+   "id": "gel-filling-machine",
+   "category": "paste-filling-machine",
+   "name": "Gel Filling Machine"
+  },
+  {
+   "id": "grease-filling-machine",
+   "category": "paste-filling-machine",
+   "name": "Grease Filling Machine"
+  },
+  {
+   "id": "semi-automatic-auger-filler-machine",
+   "category": "powder-filling-machine",
+   "name": "Semi-Automatic Auger Filler Machine"
+  },
+  {
+   "id": "automatic-auger-filler-machine",
+   "category": "powder-filling-machine",
+   "name": "Automatic Auger Filler Machine"
+  },
+  {
+   "id": "servo-auger-filler-machine",
+   "category": "powder-filling-machine",
+   "name": "Servo Auger Filler Machine"
+  },
+  {
+   "id": "high-speed-powder-filler-machine",
+   "category": "powder-filling-machine",
+   "name": "High Speed Powder Filler Machine"
+  },
+  {
+   "id": "manual-tray-sealer-machine",
+   "category": "tray-sealer-machine",
+   "name": "Manual Tray Sealer Machine"
+  },
+  {
+   "id": "semi-automatic-tray-sealer-machine",
+   "category": "tray-sealer-machine",
+   "name": "Semi-Automatic Tray Sealer Machine"
+  },
+  {
+   "id": "automatic-tray-sealer-machine",
+   "category": "tray-sealer-machine",
+   "name": "Automatic Tray Sealer Machine"
+  },
+  {
+   "id": "map-automatic-tray-sealer-machine",
+   "category": "tray-sealer-machine",
+   "name": "MAP Automatic Tray Sealer Machine"
+  },
+  {
+   "id": "automatic-cup-sealing-machine",
+   "category": "cup-sealing-machine",
+   "name": "Automatic Cup Sealing Machine",
+   "image": "assets/img/p/automatic-cup-sealing-machine.webp",
+   "about": "PLC-controlled cup filling and sealing line, including ice cream filling.",
+   "specs": {
+    "Capacity": "1,400 to 12,000 cups/hr (50 or 100 ml)",
+    "Automation Grade": "Automatic",
+    "Control": "PLC",
+    "Power": "415 V 3-Phase 50 Hz",
+    "Heater": "600 W"
+   }
+  },
+  {
+   "id": "manual-cup-sealing-machine",
+   "category": "cup-sealing-machine",
+   "name": "Manual Cup Sealing Machine"
+  },
+  {
+   "id": "pneumatic-cup-sealing-machine",
+   "category": "cup-sealing-machine",
+   "name": "Pneumatic Cup Sealing Machine"
+  },
+  {
+   "id": "matka-sealing-machine",
+   "category": "cup-sealing-machine",
+   "name": "Matka Sealing Machine"
+  },
+  {
+   "id": "automatic-tube-sealing-machine",
+   "category": "tube-sealing-machine",
+   "name": "Automatic Tube Sealing Machine"
+  },
+  {
+   "id": "pneumatic-tube-sealing-machine",
+   "category": "tube-sealing-machine",
+   "name": "Pneumatic Tube Sealing Machine",
+   "image": "assets/img/p/pneumatic-tube-sealing-machine.webp",
+   "about": "Pneumatic table-top sealer that codes, seals and trims filled tubes.",
+   "specs": {
+    "Tube Diameter": "25-35 mm",
+    "Tube Length": "250-300 mm",
+    "Sealing Output": "20-40 tubes/min",
+    "Tube Material": "Laminated, Plastic",
+    "Sealing Type": "Impulse",
+    "Automation Grade": "Semi-Automatic"
+   }
+  },
+  {
+   "id": "manual-tube-sealing-machine",
+   "category": "tube-sealing-machine",
+   "name": "Manual Tube Sealing Machine",
+   "image": "assets/img/p/foot-operated-tube-sealing-machine.webp",
+   "about": "Foot-operated hot-air tube sealer with digital temperature controller.",
+   "specs": {
+    "Tube Diameter": "35-50 mm",
+    "Tube Material": "Plastic, Laminated",
+    "Sealing Output": "20-40 tubes/min",
+    "Automation Grade": "Manual",
+    "Sealing Type": "Hot Air",
+    "Filling Range": "50-300 ml"
+   }
+  },
+  {
+   "id": "carton-taping-machine",
+   "category": "box-strapping-machine",
+   "name": "Carton Taping Machine"
+  },
+  {
+   "id": "box-strapping-machine",
+   "category": "box-strapping-machine",
+   "name": "Box Strapping Machine",
+   "image": "assets/img/p/semi-automatic-strapping-machine.webp",
+   "about": "Low-table strapping machine for cartons and boxes.",
+   "specs": {
+    "Machine Type": "Low Table",
+    "Strap Material": "PP",
+    "Strap Width": "15 mm",
+    "Strapping Speed": "3 sec",
+    "Tension Range": "10-70 kg",
+    "Power Supply": "230 V Single Phase"
+   }
+  },
+  {
+   "id": "auto-box-strapping-machine",
+   "category": "box-strapping-machine",
+   "name": "Auto Box Strapping Machine"
+  },
+  {
+   "id": "automatic-pallet-wrapping-machine",
+   "category": "pallet-wrapping-machine",
+   "name": "Automatic Pallet Wrapping Machine"
+  },
+  {
+   "id": "pneumatic-pallet-wrapping-machine",
+   "category": "pallet-wrapping-machine",
+   "name": "Pneumatic Pallet Wrapping Machine"
+  },
+  {
+   "id": "manual-pallet-wrapping-machine",
+   "category": "pallet-wrapping-machine",
+   "name": "Manual Pallet Wrapping Machine"
+  },
+  {
+   "id": "automatic-labelling-machine",
+   "category": "labelling-machine",
+   "name": "Automatic Labelling Machine"
+  },
+  {
+   "id": "semi-automatic-bottle-labelling-machine",
+   "category": "labelling-machine",
+   "name": "Semi Automatic Bottle Labelling Machine",
+   "image": "assets/img/p/semi-automatic-bottle-labeling-machine.webp",
+   "about": "Applies labels to bottles with little manual effort, for small to medium units.",
+   "specs": {
+    "Bottle Type": "Round",
+    "Production Capacity": "1000-1500 bottles/hour",
+    "Labelling Speed": "50 bpm",
+    "Bottle Size": "50 to 1000 ml",
+    "Voltage": "220 V",
+    "Material": "Stainless Steel 304"
+   }
+  },
+  {
+   "id": "manual-labelling-machine",
+   "category": "labelling-machine",
+   "name": "Manual Labelling Machine"
+  },
+  {
+   "id": "round-bottle-labelling-machine",
+   "category": "labelling-machine",
+   "name": "Round Bottle Labelling Machine",
+   "image": "assets/img/p/round-bottle-labeling-machine.webp",
+   "about": "Round bottle labeller for pharma, food, beverage and cosmetic packs.",
+   "specs": {
+    "Bottle Type": "Round",
+    "Capacity": "40 BPM",
+    "Labelling Speed": "50 bpm",
+    "Bottle Size": "100 to 500 ml",
+    "Voltage": "230 V",
+    "Material": "Stainless Steel 304"
+   }
+  },
+  {
+   "id": "square-bottle-labelling-machine",
+   "category": "labelling-machine",
+   "name": "Square Bottle Labelling Machine"
+  },
+  {
+   "id": "manual-capping-machine",
+   "category": "bottle-capping-machine",
+   "name": "Manual Capping Machine"
+  },
+  {
+   "id": "automatic-capping-machine",
+   "category": "bottle-capping-machine",
+   "name": "Automatic Capping Machine"
+  },
+  {
+   "id": "screw-type-capping-machine",
+   "category": "bottle-capping-machine",
+   "name": "Screw Type Capping Machine"
+  },
+  {
+   "id": "online-conveyor-machine",
+   "category": "online-conveyor",
+   "name": "Online Conveyor Machine",
+   "image": "assets/img/p/heavy-duty-online-conveyor.webp",
+   "about": "Fabric belt conveyor for material handling.",
+   "specs": {
+    "Belt Width": "650 mm",
+    "System Type": "Belt Conveyor",
+    "Capacity": "50 kg/feet",
+    "Belt Type": "Fabric Belt",
+    "Automation Level": "Semi Automatic",
+    "Industry": "Automotive, Logistics, Food, Pharma"
+   }
+  },
+  {
+   "id": "inclined-conveyor-machine",
+   "category": "online-conveyor",
+   "name": "Inclined Conveyor Machine"
+  },
+  {
+   "id": "roller-conveyor-machine",
+   "category": "online-conveyor",
+   "name": "Roller Conveyor Machine"
+  },
+  {
+   "id": "ss-online-conveyor",
+   "category": "online-conveyor",
+   "name": "SS Online Conveyor",
+   "image": "assets/img/p/online-conveyor-goods-forwarding-machine.webp",
+   "about": "Stainless steel belt conveyor for bulk or light packed goods; low noise.",
+   "specs": {
+    "System Type": "Belt Conveyor",
+    "Automation Level": "Automatic",
+    "Material Grade": "SS 304",
+    "Industry": "Pharma, E-commerce, Food, Logistics",
+    "Control System": "PLC Control",
+    "Length": "1-10 feet"
+   }
+  },
+  {
+   "id": "batch-coding-machine",
+   "category": "batch-coding-machine",
+   "name": "Batch Coding Machine"
+  },
+  {
+   "id": "hand-coder-machine",
+   "category": "batch-coding-machine",
+   "name": "Hand Coder Machine",
+   "image": "assets/img/p/hand-inkjet-batch-coding-machine.webp",
+   "about": "Handheld touchscreen coder for batch codes on many materials.",
+   "specs": {
+    "Mounting": "Online and Offline",
+    "Ink Type": "Solvent Based",
+    "Max Print Lines": "4 Lines",
+    "Supported Surface": "Paper, Carton, Plastic, Metal, Wood, Pouch Film",
+    "Interface": "Touch Screen"
+   }
+  },
+  {
+   "id": "auto-inkjet-printer-machine",
+   "category": "batch-coding-machine",
+   "name": "Auto Inkjet Printer Machine",
+   "image": "assets/img/p/inkjet-printer-conveyor.webp",
+   "about": "Low-maintenance conveyor for coding on food, pharma and chemical lines.",
+   "specs": {
+    "Application": "Packing Line",
+    "Automation Level": "Automatic",
+    "Working Voltage": "110-220 V",
+    "Weight": "220 kg"
+   }
+  },
+  {
+   "id": "foot-impulse-sealing-machine",
+   "category": "foot-sealing-machine",
+   "name": "Foot Impulse Sealing Machine",
+   "image": "assets/img/p/impulse-foot-sealing-machine.webp",
+   "about": "Manual foot sealer for poly bags; low maintenance and corrosion resistant.",
+   "specs": {
+    "Sealer Type": "Foot Sealer",
+    "Max Seal Length": "400 mm",
+    "Sealing Width": "5 mm",
+    "Max Film Thickness": "80 micron",
+    "Power": "200 W",
+    "Automation Grade": "Manual"
+   }
+  },
+  {
+   "id": "foot-dh-sealing-machine",
+   "category": "foot-sealing-machine",
+   "name": "Foot DH Sealing Machine"
+  },
+  {
+   "id": "pouch-feeder-machine",
+   "category": "pouch-feeder-machine",
+   "name": "Pouch Feeder Machine"
+  },
+  {
+   "id": "vacuum-pouch-feeder-machine",
+   "category": "pouch-feeder-machine",
+   "name": "Vacuum Pouch Feeder Machine"
+  }
+ ]
+};
