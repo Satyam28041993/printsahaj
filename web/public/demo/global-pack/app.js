@@ -80,11 +80,11 @@ const waIcon = (cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidde
 const LOGO = `<span class="gpm-logo" aria-hidden="true"><b>Gl<i></i>bal</b><span><em>Pack</em><em>Machinery</em></span></span>`;
 
 /* ---------- picks (all from the client's own catalogue and listings) ---------- */
-const BANNERS = [
-  { img: 'assets/img/hero/banner-1.webp', label: 'Band sealers' },
-  { img: 'assets/img/hero/banner-2.webp', label: 'Liquid filling' },
-  { img: 'assets/img/hero/banner-3.webp', label: 'Pouch packing' },
-  { img: 'assets/img/hero/banner-4.webp', label: 'Shrink wrapping' }
+const SLIDES = [
+  { img:'assets/img/hero/m1.webp', th:'assets/img/hero/t1.webp', label:'Band sealers', title:'Continuous band sealers', w:760, h:682 },
+  { img:'assets/img/hero/m2.webp', th:'assets/img/hero/t2.webp', label:'Liquid filling', title:'Liquid filling machines', w:760, h:526 },
+  { img:'assets/img/hero/m3.webp', th:'assets/img/hero/t3.webp', label:'Pouch packing', title:'Pouch packaging machines', w:381, h:760 },
+  { img:'assets/img/hero/m4.webp', th:'assets/img/hero/t4.webp', label:'Shrink wrapping', title:'Shrink wrapping machines', w:760, h:541 }
 ];
 const HOME_CATS = ['automatic-pouch-packaging-machine', 'continuous-band-sealer-machine', 'shrink-wrapping-machine', 'liquid-filling-machine', 'vacuum-packaging-machine', 'cup-sealing-machine', 'box-strapping-machine', 'batch-coding-machine'];
 const FEATURED = ['vertical-band-sealer-machine', 'automatic-l-sealer-with-shrink-tunnel-machine', 'automatic-liquid-filling-machine', 'vffs-cup-filler-machine', 'vacuum-packaging-machine', 'automatic-cup-sealing-machine', 'semi-automatic-bottle-labelling-machine', 'hand-coder-machine'];
@@ -291,15 +291,16 @@ function catOptions() {
 document.addEventListener('click', e => { const b = e.target.closest('[data-flip]') || e.target.closest('.op-flip .op-front'); if (!b) return; e.preventDefault(); const f = b.closest('.op-flip'); const on = !f.classList.contains('on'); $$('.op-flip.on').forEach(x => x.classList.remove('on')); f.classList.toggle('on', on); });
 
 V.home = () => `
-  <section class="hero hero-video hero-photos" aria-label="Global Pack Machinery">
-    <div class="hp-slides" aria-hidden="true">${BANNERS.map((b, i) => `<img class="hp-img${i ? '' : ' on'}" src="${b.img}" alt="" width="1920" height="900"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('')}</div>
-    <div class="hero-scrim" aria-hidden="true"></div>
+  <section class="hero hero-classic" aria-label="Global Pack Machinery">
+    <div class="hc-bg" aria-hidden="true"><span class="hc-glow"></span>${SLIDES.map((x, i) => `<img class="hc-img${i ? '' : ' on'}" src="${x.img}" alt="" width="${x.w}" height="${x.h}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('')}</div>
     <div class="wrap hero-in">
       <div class="hero-t">
-        <h1>Industrial Packaging Machines</h1>
-        <p class="sub">Sealing, filling, shrink wrapping &amp; packing lines built for your production floor.</p>
-        <div class="ctas"><a class="btn btn-pri" href="#enquire" data-scroll>Get a Quote ${ui('arrow')}</a><a class="btn btn-wa" href="${esc(waText('Hi, I would like details of your packaging machines.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp Us</a><a class="tlink" href="#products">View All Machines ${ui('arrow')}</a></div>
-        <div class="hp-dots">${BANNERS.map((b, i) => `<button type="button" class="hp-dot${i ? '' : ' on'}" data-i="${i}" aria-label="Show ${esc(b.label)}"><span>${esc(b.label)}</span></button>`).join('')}</div>
+        <span class="eyebrow">${ui('factory')}Packaging Machines Manufacturer in Vasai Since ${CO.established}</span>
+        <h1>Industrial Packaging Machines for <span>Sealing, Filling &amp; Packing</span> Lines</h1>
+        <p class="sub">Band sealers, pouch packing, liquid and powder fillers, shrink wrapping and conveyors, built to your product and pack size.</p>
+        <div class="ctas"><a class="btn btn-pri lg" href="#enquire" data-scroll>Get a Quote ${ui('arrow')}</a><a class="btn btn-wa lg" href="${esc(waText('Hi, I would like details of your packaging machines.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp Us</a><a class="tlink" href="#products">View All Machines ${ui('arrow')}</a></div>
+        ${trustStrip()}
+        <div class="hc-tabs">${SLIDES.map((x, i) => `<button type="button" class="hc-tab${i ? '' : ' on'}" data-i="${i}" aria-label="Show ${esc(x.title)}"><img src="${x.th}" alt="" width="60" height="44"><span>${esc(x.label)}</span></button>`).join('')}</div>
       </div>
     </div>
   </section>
@@ -523,7 +524,7 @@ $('#foot').innerHTML = `<div class="wrap ft">
 let timer = null;
 function startSlider() {
   clearInterval(timer);
-  const imgs = $$('.hp-img'), dots = $$('.hp-dot'); if (!imgs.length) return;
+  const imgs = $$('.hc-img'), dots = $$('.hc-tab'); if (!imgs.length) return;
   let cur = 0;
   const show = i => { cur = (i + imgs.length) % imgs.length; imgs.forEach((m, k) => m.classList.toggle('on', k === cur)); dots.forEach((d, k) => { d.classList.toggle('on', k === cur); d.setAttribute('aria-current', String(k === cur)); }); };
   const run = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(cur + 1), 6000); };
