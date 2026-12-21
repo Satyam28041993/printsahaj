@@ -121,6 +121,42 @@ const card = p => `<article class="pcard"><a class="pc-img" href="#p-${esc(p.id)
   <div class="pc-acts"><a class="btn btn-line sm" href="#p-${esc(p.id)}">View details</a><a class="btn btn-wa sm icon-only" href="${esc(waFor(p.name))}" target="_blank" rel="noopener" aria-label="WhatsApp about ${esc(p.name)}">${waIcon()}</a></div></div></article>`;
 const catCard = c => { const img = catImg(c); return `<a class="ccard" href="#c-${esc(c.id)}"><span class="cc-img">${img ? `<img src="${esc(img)}" alt="" loading="lazy" width="640" height="480">` : `<span class="ph sm">${ui(c.icon)}</span>`}</span>
   <span class="cc-b"><b>${esc(c.name)}</b><small>${c.products.length} machine${c.products.length > 1 ? 's' : ''}</small></span>${ui('arrow', 'cc-ar')}</a>`; };
+/* Featured machines: one spotlight card and three compact rows (Dec 2026) */
+const FEAT_KEYS = {
+  'vertical-band-sealer-machine': ['Capacity', 'Sealing Speed', 'Sealing Width'],
+  'automatic-l-sealer-with-shrink-tunnel-machine': ['Sealing Length', 'Conveyor Speed'],
+  'automatic-liquid-filling-machine': ['Filling Speed', 'Filling Range'],
+  'vffs-cup-filler-machine': ['Hopper Capacity', 'Film Width']
+};
+const featSpecs = (p, n) => {
+  const s = p.specs || {}, keys = (FEAT_KEYS[p.id] || Object.keys(s)).filter(k => k !== 'Model' && s[k]);
+  return keys.slice(0, n).map(k => [k.replace(/^No\. of /, ''), s[k]]);
+};
+const firstLine = t => (t || '').split(/(?<=\.)\s/)[0];
+function featured() {
+  const list = FEATURED.map(id => P[id]).filter(Boolean).slice(0, 4);
+  if (!list.length) return '';
+  const [m, ...rest] = list, model = (m.specs || {}).Model;
+  const main = `<article class="fm-main">
+      <a class="fm-media" href="#p-${esc(m.id)}" tabindex="-1" aria-hidden="true"><span class="fm-badge">Best seller</span>${pic(m)}${model ? `<span class="fm-model">Model <b>${esc(model)}</b></span>` : ''}</a>
+      <div class="fm-body">
+        <small class="fm-cat">${esc(CAT[m.category].name)}</small>
+        <h3><a href="#p-${esc(m.id)}">${esc(m.name)}</a></h3>
+        ${m.about ? `<p>${esc(firstLine(m.about))}</p>` : ''}
+        <dl class="fm-specs">${featSpecs(m, 3).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        <div class="fm-acts"><button class="btn fm-quote enq" type="button" data-product="${esc(m.id)}">Get a Quote ${ui('arrow')}</button><a class="btn btn-line" href="#p-${esc(m.id)}">View details</a><a class="btn btn-wa icon-only" href="${esc(waFor(m.name))}" target="_blank" rel="noopener" aria-label="WhatsApp about ${esc(m.name)}">${waIcon()}</a></div>
+      </div></article>`;
+  const rows = rest.map((p, i) => `<a class="fm-row" href="#p-${esc(p.id)}">
+      <span class="fm-thumb">${pic(p)}</span>
+      <span class="fm-info"><small><i>0${i + 2}</i>${esc(CAT[p.category].name)}</small><b>${esc(p.name)}</b>
+        <span class="fm-chips">${featSpecs(p, 2).map(([k, v]) => `<span><em>${esc(k)}</em> ${esc(v)}</span>`).join('')}</span></span>
+      <span class="fm-go" aria-hidden="true">${ui('arrow')}</span></a>`).join('');
+  return `<section class="sec fm-sec"><div class="wrap">
+    <div class="fm-head"><div><span class="fm-kick">Featured machines</span><h2>Machines buyers ask for most</h2></div>
+      <a class="fm-all" href="#products">View all ${C.products.length} machines ${ui('arrow')}</a></div>
+    <div class="fm-grid">${main}<div class="fm-side">${rows}</div></div>
+  </div></section>`;
+}
 const crumbs = list => `<nav class="crumb" aria-label="Breadcrumb">${list.map(([h, t]) => h ? `<a href="${h}">${esc(t)}</a>${ui('right')}` : `<span aria-current="page">${esc(t)}</span>`).join('')}</nav>`;
 const pageHead = (title, sub, list) => `<section class="phead"><div class="wrap">${crumbs(list)}<h1>${esc(title)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</div></section>`;
 const sideNav = active => `<aside class="side" aria-label="Product categories"><h4>${ui('grid')}Product categories</h4>
@@ -304,11 +340,7 @@ V.home = () => `
 
   ${catOptions()}
 
-  <section class="sec tint"><div class="wrap">
-    ${head('Featured machines', 'Machines buyers ask for most')}
-    <div class="pgrid four">${FEATURED.slice(0, 4).map(id => P[id]).filter(Boolean).map(p => `<article class="pcard feat"><a class="pc-img" href="#p-${esc(p.id)}" tabindex="-1" aria-hidden="true">${pic(p)}</a>
-      <div class="pc-b"><small>${esc(CAT[p.category].name)}</small><h3><a href="#p-${esc(p.id)}">${esc(p.name)}</a></h3>
-      <div class="pc-acts"><a class="btn btn-line sm" href="#p-${esc(p.id)}">View Details</a><a class="btn btn-wa sm" href="${esc(waFor(p.name))}" target="_blank" rel="noopener">${waIcon()} WhatsApp</a></div></div></article>`).join('')}</div></div></section>
+  ${featured()}
 
   <section class="sec who"><div class="wrap who-in">
     <div class="who-t">${head('Who we are', 'Packaging machines, made in Vasai since ' + CO.established, '', 'left')}
