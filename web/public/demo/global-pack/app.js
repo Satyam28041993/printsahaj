@@ -80,11 +80,11 @@ const waIcon = (cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidde
 const LOGO = `<span class="gpm-logo" aria-hidden="true"><b>Gl<i></i>bal</b><span><em>Pack</em><em>Machinery</em></span></span>`;
 
 /* ---------- picks (all from the client's own catalogue and listings) ---------- */
-const BANNERS = [
-  { img: 'assets/img/hero/banner-1.webp', label: 'Band sealers' },
-  { img: 'assets/img/hero/banner-2.webp', label: 'Liquid filling' },
-  { img: 'assets/img/hero/banner-3.webp', label: 'Pouch packing' },
-  { img: 'assets/img/hero/banner-4.webp', label: 'Shrink wrapping' }
+const SLIDES = [
+  { img:'assets/img/hero/m1.webp', th:'assets/img/hero/t1.webp', label:'Band sealers', type:'Band Sealing.', title:'Continuous band sealers', w:760, h:682 },
+  { img:'assets/img/hero/m2.webp', th:'assets/img/hero/t2.webp', label:'Liquid filling', type:'Liquid Filling.', title:'Liquid filling machines', w:760, h:526 },
+  { img:'assets/img/hero/m3.webp', th:'assets/img/hero/t3.webp', label:'Pouch packing', type:'Pouch Packing.', title:'Pouch packaging machines', w:381, h:760 },
+  { img:'assets/img/hero/m4.webp', th:'assets/img/hero/t4.webp', label:'Shrink wrapping', type:'Shrink Wrapping.', title:'Shrink wrapping machines', w:760, h:541 }
 ];
 const HOME_CATS = ['automatic-pouch-packaging-machine', 'continuous-band-sealer-machine', 'shrink-wrapping-machine', 'liquid-filling-machine', 'vacuum-packaging-machine', 'cup-sealing-machine', 'box-strapping-machine', 'batch-coding-machine'];
 const FEATURED = ['vertical-band-sealer-machine', 'automatic-l-sealer-with-shrink-tunnel-machine', 'automatic-liquid-filling-machine', 'vffs-cup-filler-machine', 'vacuum-packaging-machine', 'automatic-cup-sealing-machine', 'semi-automatic-bottle-labelling-machine', 'hand-coder-machine'];
@@ -121,6 +121,42 @@ const card = p => `<article class="pcard"><a class="pc-img" href="#p-${esc(p.id)
   <div class="pc-acts"><a class="btn btn-line sm" href="#p-${esc(p.id)}">View details</a><a class="btn btn-wa sm icon-only" href="${esc(waFor(p.name))}" target="_blank" rel="noopener" aria-label="WhatsApp about ${esc(p.name)}">${waIcon()}</a></div></div></article>`;
 const catCard = c => { const img = catImg(c); return `<a class="ccard" href="#c-${esc(c.id)}"><span class="cc-img">${img ? `<img src="${esc(img)}" alt="" loading="lazy" width="640" height="480">` : `<span class="ph sm">${ui(c.icon)}</span>`}</span>
   <span class="cc-b"><b>${esc(c.name)}</b><small>${c.products.length} machine${c.products.length > 1 ? 's' : ''}</small></span>${ui('arrow', 'cc-ar')}</a>`; };
+/* Featured machines: one spotlight card and three compact rows (Dec 2026) */
+const FEAT_KEYS = {
+  'vertical-band-sealer-machine': ['Capacity', 'Sealing Speed', 'Sealing Width'],
+  'automatic-l-sealer-with-shrink-tunnel-machine': ['Sealing Length', 'Conveyor Speed'],
+  'automatic-liquid-filling-machine': ['Filling Speed', 'Filling Range'],
+  'vffs-cup-filler-machine': ['Hopper Capacity', 'Film Width']
+};
+const featSpecs = (p, n) => {
+  const s = p.specs || {}, keys = (FEAT_KEYS[p.id] || Object.keys(s)).filter(k => k !== 'Model' && s[k]);
+  return keys.slice(0, n).map(k => [k.replace(/^No\. of /, ''), s[k]]);
+};
+const firstLine = t => (t || '').split(/(?<=\.)\s/)[0];
+function featured() {
+  const list = FEATURED.map(id => P[id]).filter(Boolean).slice(0, 4);
+  if (!list.length) return '';
+  const [m, ...rest] = list, model = (m.specs || {}).Model;
+  const main = `<article class="fm-main">
+      <a class="fm-media" href="#p-${esc(m.id)}" tabindex="-1" aria-hidden="true"><span class="fm-badge">Best seller</span>${pic(m)}${model ? `<span class="fm-model">Model <b>${esc(model)}</b></span>` : ''}</a>
+      <div class="fm-body">
+        <small class="fm-cat">${esc(CAT[m.category].name)}</small>
+        <h3><a href="#p-${esc(m.id)}">${esc(m.name)}</a></h3>
+        ${m.about ? `<p>${esc(firstLine(m.about))}</p>` : ''}
+        <dl class="fm-specs">${featSpecs(m, 3).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        <div class="fm-acts"><button class="btn fm-quote enq" type="button" data-product="${esc(m.id)}">Get a Quote ${ui('arrow')}</button><a class="btn btn-line" href="#p-${esc(m.id)}">View details</a><a class="btn btn-wa icon-only" href="${esc(waFor(m.name))}" target="_blank" rel="noopener" aria-label="WhatsApp about ${esc(m.name)}">${waIcon()}</a></div>
+      </div></article>`;
+  const rows = rest.map((p, i) => `<a class="fm-row" href="#p-${esc(p.id)}">
+      <span class="fm-thumb">${pic(p)}</span>
+      <span class="fm-info"><small><i>0${i + 2}</i>${esc(CAT[p.category].name)}</small><b>${esc(p.name)}</b>
+        <span class="fm-chips">${featSpecs(p, 2).map(([k, v]) => `<span><em>${esc(k)}</em> ${esc(v)}</span>`).join('')}</span></span>
+      <span class="fm-go" aria-hidden="true">${ui('arrow')}</span></a>`).join('');
+  return `<section class="sec fm-sec"><div class="wrap">
+    <div class="fm-head"><div><span class="fm-kick">Featured machines</span><h2>Machines buyers ask for most</h2></div>
+      <a class="fm-all" href="#products">View all ${C.products.length} machines ${ui('arrow')}</a></div>
+    <div class="fm-grid">${main}<div class="fm-side">${rows}</div></div>
+  </div></section>`;
+}
 const crumbs = list => `<nav class="crumb" aria-label="Breadcrumb">${list.map(([h, t]) => h ? `<a href="${h}">${esc(t)}</a>${ui('right')}` : `<span aria-current="page">${esc(t)}</span>`).join('')}</nav>`;
 const pageHead = (title, sub, list) => `<section class="phead"><div class="wrap">${crumbs(list)}<h1>${esc(title)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</div></section>`;
 const sideNav = active => `<aside class="side" aria-label="Product categories"><h4>${ui('grid')}Product categories</h4>
@@ -291,26 +327,20 @@ function catOptions() {
 document.addEventListener('click', e => { const b = e.target.closest('[data-flip]') || e.target.closest('.op-flip .op-front'); if (!b) return; e.preventDefault(); const f = b.closest('.op-flip'); const on = !f.classList.contains('on'); $$('.op-flip.on').forEach(x => x.classList.remove('on')); f.classList.toggle('on', on); });
 
 V.home = () => `
-  <section class="hero hero-video hero-photos" aria-label="Global Pack Machinery">
-    <div class="hp-slides" aria-hidden="true">${BANNERS.map((b, i) => `<img class="hp-img${i ? '' : ' on'}" src="${b.img}" alt="" width="1920" height="900"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('')}</div>
-    <div class="hero-scrim" aria-hidden="true"></div>
+  <section class="hero hero-classic" aria-label="Global Pack Machinery">
+    <div class="hc-bg" aria-hidden="true"><span class="hc-glow"></span>${SLIDES.map((x, i) => `<img class="hc-img${i ? '' : ' on'}" src="${x.img}" alt="" width="${x.w}" height="${x.h}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('')}<span class="hc-veil"></span></div>
     <div class="wrap hero-in">
       <div class="hero-t">
-        <h1>Industrial Packaging Machines</h1>
-        <p class="sub">Sealing, filling, shrink wrapping &amp; packing lines built for your production floor.</p>
-        <div class="ctas"><a class="btn btn-pri" href="#enquire" data-scroll>Get a Quote ${ui('arrow')}</a><a class="btn btn-wa" href="${esc(waText('Hi, I would like details of your packaging machines.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp Us</a><a class="tlink" href="#products">View All Machines ${ui('arrow')}</a></div>
-        <div class="hp-dots">${BANNERS.map((b, i) => `<button type="button" class="hp-dot${i ? '' : ' on'}" data-i="${i}" aria-label="Show ${esc(b.label)}"><span>${esc(b.label)}</span></button>`).join('')}</div>
+        <h1><span class="hc-sr">Packaging machines for band sealing, liquid filling, pouch packing and shrink wrapping</span><span class="hc-l1" aria-hidden="true">Packaging Machines for</span><span class="hc-type" aria-hidden="true"><b>${esc(SLIDES[0].type)}</b><i class="hc-caret"></i></span></h1>
+          <p class="hc-since">Made in Vasai since ${CO.established}, built to your product and pack size.</p>
+          <div class="ctas"><a class="btn btn-pri lg" href="#enquire" data-scroll>Get a Quote ${ui('arrow')}</a><a class="btn btn-wa lg" href="${esc(waText('Hi, I would like details of your packaging machines.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp Us</a></div>
       </div>
     </div>
   </section>
 
   ${catOptions()}
 
-  <section class="sec tint"><div class="wrap">
-    ${head('Featured machines', 'Machines buyers ask for most')}
-    <div class="pgrid four">${FEATURED.slice(0, 4).map(id => P[id]).filter(Boolean).map(p => `<article class="pcard feat"><a class="pc-img" href="#p-${esc(p.id)}" tabindex="-1" aria-hidden="true">${pic(p)}</a>
-      <div class="pc-b"><small>${esc(CAT[p.category].name)}</small><h3><a href="#p-${esc(p.id)}">${esc(p.name)}</a></h3>
-      <div class="pc-acts"><a class="btn btn-line sm" href="#p-${esc(p.id)}">View Details</a><a class="btn btn-wa sm" href="${esc(waFor(p.name))}" target="_blank" rel="noopener">${waIcon()} WhatsApp</a></div></div></article>`).join('')}</div></div></section>
+  ${featured()}
 
   <section class="sec who"><div class="wrap who-in">
     <div class="who-t">${head('Who we are', 'Packaging machines, made in Vasai since ' + CO.established, '', 'left')}
@@ -522,13 +552,22 @@ $('#foot').innerHTML = `<div class="wrap ft">
 
 let timer = null;
 function startSlider() {
-  clearInterval(timer);
-  const imgs = $$('.hp-img'), dots = $$('.hp-dot'); if (!imgs.length) return;
-  let cur = 0;
-  const show = i => { cur = (i + imgs.length) % imgs.length; imgs.forEach((m, k) => m.classList.toggle('on', k === cur)); dots.forEach((d, k) => { d.classList.toggle('on', k === cur); d.setAttribute('aria-current', String(k === cur)); }); };
-  const run = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(cur + 1), 6000); };
-  dots.forEach(d => d.addEventListener('click', () => { show(+d.dataset.i); run(); }));
-  show(0); run();
+  clearTimeout(timer);
+  const imgs = $$('.hc-img'), el = $('.hc-type b'); if (!imgs.length) return;
+  const words = SLIDES.map(x => x.type), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = k => imgs.forEach((m, j) => m.classList.toggle('on', j === k % imgs.length));
+  let i = 0, n = words[0].length, del = true;
+  if (el) el.textContent = words[0];
+  show(0);
+  const step = () => {
+    if (!el || still) { i = (i + 1) % words.length; if (el) el.textContent = words[i]; show(i); timer = setTimeout(step, 4500); return; }
+    const w = words[i];
+    if (!del && n < w.length) { n++; el.textContent = w.slice(0, n); timer = setTimeout(step, 80); return; }
+    if (!del) { del = true; timer = setTimeout(step, 2400); return; }
+    if (n > 0) { n--; el.textContent = w.slice(0, n); timer = setTimeout(step, 35); return; }
+    del = false; i = (i + 1) % words.length; show(i); timer = setTimeout(step, 300);
+  };
+  timer = setTimeout(step, still ? 4500 : 2600);
 }
 document.addEventListener('click', e => { const a = e.target.closest('[data-scroll]'); if (!a) return; e.preventDefault(); const t = $(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth' }); });
 
@@ -573,7 +612,7 @@ function route() {
   $$('.dd > button').forEach(a => a.classList.toggle('on', nav === 'products'));
   closeDrawer(); setDD(false);
   window.scrollTo(0, 0);
-  if (h === 'home') startSlider(); else clearInterval(timer);
+  if (h === 'home') startSlider(); else clearTimeout(timer);
 }
 window.addEventListener('hashchange', route);
 route();
