@@ -803,3 +803,19 @@ body.pg-p .wa-float{display:none}
   .fm-go{display:none}
 }
 @media (prefers-reduced-motion:reduce){.fm-row,.fm-media img,.fm-row::before{transition:none}.fm-row:hover{transform:none}.fm-main:hover .fm-media img{transform:none}}
+
+/* Banner: typed last line, like a typewriter (v19d) */
+.hc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero-classic h1{font-size:clamp(38px,4vw,54px);line-height:1.08;color:#0F1E4D}
+.hero-classic h1 .hc-l1,.hero-classic h1 .hc-type{display:block;margin:0;font-size:1em;font-weight:800;letter-spacing:inherit;line-height:inherit}
+.hero-classic h1 .hc-l1{color:#0F1E4D}
+.hero-classic h1 .hc-type{color:var(--red);white-space:nowrap;min-height:1.08em}
+.hc-type b{font-weight:inherit}
+.hc-caret{display:inline-block;width:.075em;height:.8em;margin-left:.06em;vertical-align:-.03em;border-radius:2px;background:var(--red);animation:hcBlink 1s steps(1) infinite}
+@keyframes hcBlink{50%{opacity:0}}
+.hc-since{font:700 18px/1.5 'Plus Jakarta Sans',var(--hf);color:var(--blue);letter-spacing:-.01em;max-width:480px;margin:0}
+@media (max-width:760px){
+  .hero-classic h1{font-size:clamp(30px,8.4vw,38px)}
+  .hc-since{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.hc-caret{animation:none}}

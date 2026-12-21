@@ -81,10 +81,10 @@ const LOGO = `<span class="gpm-logo" aria-hidden="true"><b>Gl<i></i>bal</b><span
 
 /* ---------- picks (all from the client's own catalogue and listings) ---------- */
 const SLIDES = [
-  { img:'assets/img/hero/m1.webp', th:'assets/img/hero/t1.webp', label:'Band sealers', title:'Continuous band sealers', w:760, h:682 },
-  { img:'assets/img/hero/m2.webp', th:'assets/img/hero/t2.webp', label:'Liquid filling', title:'Liquid filling machines', w:760, h:526 },
-  { img:'assets/img/hero/m3.webp', th:'assets/img/hero/t3.webp', label:'Pouch packing', title:'Pouch packaging machines', w:381, h:760 },
-  { img:'assets/img/hero/m4.webp', th:'assets/img/hero/t4.webp', label:'Shrink wrapping', title:'Shrink wrapping machines', w:760, h:541 }
+  { img:'assets/img/hero/m1.webp', th:'assets/img/hero/t1.webp', label:'Band sealers', type:'Band Sealing.', title:'Continuous band sealers', w:760, h:682 },
+  { img:'assets/img/hero/m2.webp', th:'assets/img/hero/t2.webp', label:'Liquid filling', type:'Liquid Filling.', title:'Liquid filling machines', w:760, h:526 },
+  { img:'assets/img/hero/m3.webp', th:'assets/img/hero/t3.webp', label:'Pouch packing', type:'Pouch Packing.', title:'Pouch packaging machines', w:381, h:760 },
+  { img:'assets/img/hero/m4.webp', th:'assets/img/hero/t4.webp', label:'Shrink wrapping', type:'Shrink Wrapping.', title:'Shrink wrapping machines', w:760, h:541 }
 ];
 const HOME_CATS = ['automatic-pouch-packaging-machine', 'continuous-band-sealer-machine', 'shrink-wrapping-machine', 'liquid-filling-machine', 'vacuum-packaging-machine', 'cup-sealing-machine', 'box-strapping-machine', 'batch-coding-machine'];
 const FEATURED = ['vertical-band-sealer-machine', 'automatic-l-sealer-with-shrink-tunnel-machine', 'automatic-liquid-filling-machine', 'vffs-cup-filler-machine', 'vacuum-packaging-machine', 'automatic-cup-sealing-machine', 'semi-automatic-bottle-labelling-machine', 'hand-coder-machine'];
@@ -331,9 +331,9 @@ V.home = () => `
     <div class="hc-bg" aria-hidden="true"><span class="hc-glow"></span>${SLIDES.map((x, i) => `<img class="hc-img${i ? '' : ' on'}" src="${x.img}" alt="" width="${x.w}" height="${x.h}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('')}</div>
     <div class="wrap hero-in">
       <div class="hero-t">
-        <h1>Industrial Packaging Machines <span>Made in Vasai since ${CO.established}</span></h1>
-        <p class="sub">Band sealers, pouch packing, filling and shrink wrapping machines, built to your product and pack size.</p>
-        <div class="ctas"><a class="btn btn-pri lg" href="#enquire" data-scroll>Get a Quote ${ui('arrow')}</a><a class="btn btn-wa lg" href="${esc(waText('Hi, I would like details of your packaging machines.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp Us</a></div>
+        <h1><span class="hc-sr">Packaging machines for band sealing, liquid filling, pouch packing and shrink wrapping</span><span class="hc-l1" aria-hidden="true">Packaging Machines for</span><span class="hc-type" aria-hidden="true"><b>${esc(SLIDES[0].type)}</b><i class="hc-caret"></i></span></h1>
+          <p class="hc-since">Made in Vasai since ${CO.established}, built to your product and pack size.</p>
+          <div class="ctas"><a class="btn btn-pri lg" href="#enquire" data-scroll>Get a Quote ${ui('arrow')}</a><a class="btn btn-wa lg" href="${esc(waText('Hi, I would like details of your packaging machines.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp Us</a></div>
       </div>
     </div>
   </section>
@@ -552,13 +552,22 @@ $('#foot').innerHTML = `<div class="wrap ft">
 
 let timer = null;
 function startSlider() {
-  clearInterval(timer);
-  const imgs = $$('.hc-img'), dots = $$('.hc-tab'); if (!imgs.length) return;
-  let cur = 0;
-  const show = i => { cur = (i + imgs.length) % imgs.length; imgs.forEach((m, k) => m.classList.toggle('on', k === cur)); dots.forEach((d, k) => { d.classList.toggle('on', k === cur); d.setAttribute('aria-current', String(k === cur)); }); };
-  const run = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(cur + 1), 6000); };
-  dots.forEach(d => d.addEventListener('click', () => { show(+d.dataset.i); run(); }));
-  show(0); run();
+  clearTimeout(timer);
+  const imgs = $$('.hc-img'), el = $('.hc-type b'); if (!imgs.length) return;
+  const words = SLIDES.map(x => x.type), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = k => imgs.forEach((m, j) => m.classList.toggle('on', j === k % imgs.length));
+  let i = 0, n = words[0].length, del = true;
+  if (el) el.textContent = words[0];
+  show(0);
+  const step = () => {
+    if (!el || still) { i = (i + 1) % words.length; if (el) el.textContent = words[i]; show(i); timer = setTimeout(step, 4500); return; }
+    const w = words[i];
+    if (!del && n < w.length) { n++; el.textContent = w.slice(0, n); timer = setTimeout(step, 80); return; }
+    if (!del) { del = true; timer = setTimeout(step, 2400); return; }
+    if (n > 0) { n--; el.textContent = w.slice(0, n); timer = setTimeout(step, 35); return; }
+    del = false; i = (i + 1) % words.length; show(i); timer = setTimeout(step, 300);
+  };
+  timer = setTimeout(step, still ? 4500 : 2600);
 }
 document.addEventListener('click', e => { const a = e.target.closest('[data-scroll]'); if (!a) return; e.preventDefault(); const t = $(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth' }); });
 
@@ -603,7 +612,7 @@ function route() {
   $$('.dd > button').forEach(a => a.classList.toggle('on', nav === 'products'));
   closeDrawer(); setDD(false);
   window.scrollTo(0, 0);
-  if (h === 'home') startSlider(); else clearInterval(timer);
+  if (h === 'home') startSlider(); else clearTimeout(timer);
 }
 window.addEventListener('hashchange', route);
 route();
