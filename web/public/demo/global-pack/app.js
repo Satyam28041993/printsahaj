@@ -269,6 +269,41 @@ const enquiryBand = (pid = '') => `<section class="sec enq-band" id="enquire"><d
     <div class="eb-acts"><a class="btn btn-pri" href="${TEL}">${ui('phone')} ${esc(PHONE_TXT)}</a><a class="btn btn-wa" href="${esc(waText('Hi, I would like a quote for a packaging machine.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp us</a></div>
     ${contactList()}</div></div></section>`;
 
+/* Popular categories: four design options shown one under another, for the client to pick one (Dec 2026). */
+const OPT_CATS = () => HOME_CATS.map(id => CAT[id]).filter(Boolean);
+const shortName = n => n.replace(/ Machine$/, '');
+const mCount = c => `${c.products.length} machine${c.products.length > 1 ? 's' : ''}`;
+const optHead = (n, name, about) => `<div class="op-tag"><span>Option ${n}</span><b>${esc(name)}</b><small>${esc(about)}</small></div>
+  <div class="op-head"><div><span class="kick">Our product range</span><h2>Popular machine categories</h2></div><a class="tlink" href="#products">See all ${C.categories.length} categories ${ui('arrow')}</a></div>`;
+const optBack = (c, k) => { const list = catProducts(c).slice(0, k), more = c.products.length - list.length;
+  return `<div class="op-face op-back"><button type="button" class="op-x" data-flip aria-label="Flip back">${ui('close')}</button>
+    <b class="op-bn">${esc(c.name)}</b><ul class="op-list${k > 4 ? ' two' : ''}">${list.map(p => `<li>${esc(shortName(p.name))}</li>`).join('')}</ul>
+    <small>${more > 0 ? `+ ${more} more machine${more > 1 ? 's' : ''}` : 'All machines listed'}</small>
+    <a class="btn op-view" href="#c-${esc(c.id)}">View range ${ui('arrow')}</a></div>`; };
+const optImg = (c, cls = '') => { const img = catImg(c); return img ? `<img class="${cls}" src="${esc(img)}" alt="${esc(c.name)}" loading="lazy" width="640" height="480">` : `<span class="ph sm">${ui(c.icon)}</span>`; };
+const tileSize = i => i === 0 ? ' big' : i === 1 ? ' wide' : '';
+function catOptions() {
+  const cats = OPT_CATS();
+  const o1 = cats.map((c, i) => `<div class="op-flip op-tile${tileSize(i)}"><div class="op-in">
+    <div class="op-face op-front"><div class="op-pic">${i === 0 ? '<span class="op-badge">Most popular</span>' : ''}${optImg(c)}
+      <button type="button" class="op-mbtn" data-flip aria-label="See ${esc(c.name)} models"><span>Machines</span>${ui('right')}</button></div>
+      <div class="op-txt"><b>${esc(c.name)}</b><small>${mCount(c)}</small></div></div>
+    ${optBack(c, i === 0 ? 6 : i === 1 ? 4 : 2)}</div></div>`).join('');
+  const o2 = cats.map((c, i) => `<a class="op-tile op-bt${tileSize(i)}" href="#c-${esc(c.id)}"><span class="op-pic">${i === 0 ? '<span class="op-badge">Most popular</span>' : ''}${optImg(c)}</span>
+    <span class="op-txt row"><span><b>${esc(c.name)}</b><small>${mCount(c)}</small></span><span class="op-pill"><span>View range</span>${ui('arrow')}</span></span></a>`).join('');
+  const o3 = cats.map(c => `<div class="op-flip op-card"><div class="op-in">
+    <div class="op-face op-front"><div class="op-pic white">${optImg(c)}</div>
+      <div class="op-txt"><b class="op-2l">${esc(c.name)}</b><small>${mCount(c)}</small><button type="button" class="btn btn-line sm op-see" data-flip>See machines</button></div></div>
+    ${optBack(c, 3)}</div></div>`).join('');
+  const o4 = cats.map(c => `<a class="op-fc" href="#c-${esc(c.id)}"><span class="op-pic sq">${optImg(c)}</span>
+    <span class="op-txt row"><span><b>${esc(c.name)}</b><small>${mCount(c)}</small></span>${ui('arrow', 'op-ar')}</span></a>`).join('');
+  return `<section class="sec op-sec"><div class="wrap">${optHead(1, 'Bento flip', 'Big bento tiles that flip over to show the machines in each category.')}<div class="op-bento">${o1}</div></div></section>
+  <section class="sec op-sec tint"><div class="wrap">${optHead(2, 'Clean bento', 'Bento tiles with a View range button that opens on hover.')}<div class="op-bento">${o2}</div></div></section>
+  <section class="sec op-sec"><div class="wrap">${optHead(3, 'Flip cards', 'Equal cards that flip over to show three machines from the range.')}<div class="op-grid">${o3}</div></div></section>
+  <section class="sec op-sec tint"><div class="wrap">${optHead(4, 'Focus cards', 'The card under the mouse stands out and the others soften.')}<div class="op-grid op-focus">${o4}</div></div></section>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-flip]'); if (!b) return; e.preventDefault(); b.closest('.op-flip').classList.toggle('on'); });
+
 V.home = () => `
   <section class="hero"><div class="wrap hero-in">
     <div class="hero-t">
@@ -290,10 +325,7 @@ V.home = () => `
     </div>
   </div></section>
 
-  <section class="sec range"><div class="wrap">
-    ${head('Our product range', 'Popular machine categories', `${C.products.length} machines in ${C.categories.length} categories. Here are the ones buyers ask for most.`)}
-    <div class="cgrid home">${HOME_CATS.map(id => CAT[id]).filter(Boolean).map(catCard).join('')}</div>
-    <div class="center"><a class="btn btn-pri" href="#products">See all ${C.categories.length} categories ${ui('arrow')}</a></div></div></section>
+  ${catOptions()}
 
   <section class="sec tint"><div class="wrap">
     ${head('Featured machines', 'Machines buyers ask for most')}
