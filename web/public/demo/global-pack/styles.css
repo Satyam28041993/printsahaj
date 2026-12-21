@@ -685,3 +685,17 @@ body.pg-p .wa-float{display:none}
 }
 @media (prefers-reduced-motion:reduce){.hp-img{transition:none;transform:none}}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.hero.hero-photos{background-image:none}}
+
+/* v18: Option 1 only. Photos on plain white at full colour; a fade in place of the 3D flip on phones and touch screens */
+.op-flip .op-pic{background:#fff;border:1px solid #EDF1F7}
+.op-flip .op-pic img{mix-blend-mode:normal;filter:none}
+.op-flip .op-front{cursor:pointer;-webkit-transform:rotateY(0deg);transform:rotateY(0deg)}
+.op-in{-webkit-transform-style:preserve-3d}
+@media (hover:none),(max-width:760px){
+  .op-flip .op-in,.op-flip.on .op-in,.op-flip:hover .op-in{-webkit-transform:none!important;transform:none!important;transition:none}
+  .op-flip .op-face{-webkit-backface-visibility:visible;backface-visibility:visible}
+  .op-flip .op-front{-webkit-transform:none;transform:none}
+  .op-flip .op-back{-webkit-transform:none;transform:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:2}
+  .op-flip.on .op-back{opacity:1;visibility:visible}
+}
+@media (prefers-reduced-motion:reduce){.op-flip .op-back{transition:none}}
