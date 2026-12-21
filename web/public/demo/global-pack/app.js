@@ -80,12 +80,6 @@ const waIcon = (cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidde
 const LOGO = `<span class="gpm-logo" aria-hidden="true"><b>Gl<i></i>bal</b><span><em>Pack</em><em>Machinery</em></span></span>`;
 
 /* ---------- picks (all from the client's own catalogue and listings) ---------- */
-const SLIDES = [
-  { img:'assets/img/hero/m1.webp', th:'assets/img/hero/t1.webp', label:'Band sealers', title:'Continuous band sealers', cat:'continuous-band-sealer-machine', w:760, h:682 },
-  { img:'assets/img/hero/m2.webp', th:'assets/img/hero/t2.webp', label:'Liquid filling', title:'Liquid filling machines', cat:'liquid-filling-machine', w:760, h:526 },
-  { img:'assets/img/hero/m3.webp', th:'assets/img/hero/t3.webp', label:'Pouch packing', title:'Pouch packaging machines', cat:'automatic-pouch-packaging-machine', w:381, h:760 },
-  { img:'assets/img/hero/m4.webp', th:'assets/img/hero/t4.webp', label:'Shrink wrapping', title:'Shrink wrapping machines', cat:'shrink-wrapping-machine', w:760, h:541 }
-];
 const HOME_CATS = ['automatic-pouch-packaging-machine', 'continuous-band-sealer-machine', 'shrink-wrapping-machine', 'liquid-filling-machine', 'vacuum-packaging-machine', 'cup-sealing-machine', 'box-strapping-machine', 'batch-coding-machine'];
 const FEATURED = ['vertical-band-sealer-machine', 'automatic-l-sealer-with-shrink-tunnel-machine', 'automatic-liquid-filling-machine', 'vffs-cup-filler-machine', 'vacuum-packaging-machine', 'automatic-cup-sealing-machine', 'semi-automatic-bottle-labelling-machine', 'hand-coder-machine'];
 const WHY = [
@@ -305,25 +299,19 @@ function catOptions() {
 document.addEventListener('click', e => { const b = e.target.closest('[data-flip]'); if (!b) return; e.preventDefault(); b.closest('.op-flip').classList.toggle('on'); });
 
 V.home = () => `
-  <section class="hero"><div class="wrap hero-in">
-    <div class="hero-t">
-      <span class="eyebrow">${ui('factory')}Packaging Machines Manufacturer in Vasai Since ${CO.established}</span>
-      <h1>Industrial Packaging Machines for <span>Sealing, Filling &amp; Packing</span> Lines</h1>
-      <p class="sub">Band sealers, pouch packing, liquid and powder fillers, shrink wrapping and conveyors, built to your product and pack size.</p>
-      <div class="ctas"><a class="btn btn-pri lg" href="#enquire" data-scroll>Get a Quote ${ui('arrow')}</a><a class="btn btn-wa lg" href="${esc(waText('Hi, I would like details of your packaging machines.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp Us</a><a class="tlink" href="#products">View All Machines ${ui('arrow')}</a></div>
-      ${trustStrip()}
-    </div>
-    <div class="hero-v" id="heroV" aria-roledescription="carousel" aria-label="Machine highlights">
-      <div class="hv-stage">
-        <span class="hv-glow" aria-hidden="true"></span>
-        ${SLIDES.map((x, i) => `<a class="hv-slide${i ? '' : ' on'}" href="#c-${x.cat}" aria-hidden="${i ? 'true' : 'false'}" tabindex="${i ? -1 : 0}">
-          <span class="hv-cap"><small>Made in Vasai</small><b>${esc(x.title)}</b><span class="hv-go">View range ${ui('arrow')}</span></span>
-          <span class="hv-img"><img src="${x.img}" alt="${esc(x.title)} by Global Pack Machinery" width="${x.w}" height="${x.h}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></span></a>`).join('')}
-        <button type="button" class="hn prev" data-d="-1" aria-label="Previous">${ui('left')}</button><button type="button" class="hn next" data-d="1" aria-label="Next">${ui('right')}</button>
+  <section class="hero hero-video" aria-label="Global Pack Machinery">
+    <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/img/hero/hero-banner-poster.webp" aria-hidden="true" tabindex="-1">
+      <source src="assets/img/hero/hero-banner.mp4" type="video/mp4">
+    </video>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="hero-t">
+        <h1>Industrial Packaging Machines</h1>
+        <p class="sub">Sealing, filling, shrink wrapping &amp; packing lines built for your production floor.</p>
+        <div class="ctas"><a class="btn btn-pri" href="#enquire" data-scroll>Get a Quote ${ui('arrow')}</a><a class="btn btn-wa" href="${esc(waText('Hi, I would like details of your packaging machines.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp Us</a><a class="tlink" href="#products">View All Machines ${ui('arrow')}</a></div>
       </div>
-      <div class="hv-tabs" role="tablist">${SLIDES.map((x, i) => `<button type="button" class="hv-tab${i ? '' : ' on'}" data-i="${i}" role="tab" aria-selected="${i ? 'false' : 'true'}"><img src="${x.th}" alt="" width="110" height="80"><span>${esc(x.label)}</span><i></i></button>`).join('')}</div>
     </div>
-  </div></section>
+  </section>
 
   ${catOptions()}
 
@@ -541,26 +529,13 @@ $('#foot').innerHTML = `<div class="wrap ft">
   <div><h4>Contact</h4><p>${CO.address.map(esc).join('<br>')}</p><a href="${TEL}">${ui('phone')}${esc(PHONE_TXT)}</a><a href="${WA}" target="_blank" rel="noopener">${waIcon()}WhatsApp</a><a href="mailto:${esc(CO.email)}">${ui('mail')}${esc(CO.email)}</a><span>${ui('clock')}${esc(CO.hours)}</span></div>
 </div><div class="fbot"><div class="wrap"><span>&copy; 2026 Global Pack Machinery</span><span class="credit">Website by <a href="https://printsahaj.com/" target="_blank" rel="noopener">PrintSahaj</a></span></div></div>`;
 
-/* ---------- hero visual: 4 slides, 6s, pauses on hover, swipe on phones ---------- */
-let timer = null, cur = 0;
-function showSlide(i) {
-  const s = $$('.hv-slide'); if (!s.length) return;
-  cur = (i + s.length) % s.length;
-  s.forEach((x, k) => { x.classList.toggle('on', k === cur); x.setAttribute('aria-hidden', String(k !== cur)); x.tabIndex = k === cur ? 0 : -1; });
-  $$('.hv-tab').forEach((d, k) => { d.classList.toggle('on', k === cur); d.setAttribute('aria-selected', String(k === cur)); });
-}
+let timer = null;
 function startSlider() {
   clearInterval(timer);
-  const v = $('#heroV'); if (!v) return;
-  cur = 0;
-  const run = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => showSlide(cur + 1), 6000); };
-  v.addEventListener('mouseenter', () => clearInterval(timer));
-  v.addEventListener('mouseleave', run);
-  v.addEventListener('click', e => { const d = e.target.closest('.hn'), t = e.target.closest('.hv-tab'); if (d) showSlide(cur + +d.dataset.d); if (t) showSlide(+t.dataset.i); if (d || t) run(); });
-  let x0 = null;
-  v.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  v.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { showSlide(cur + (dx < 0 ? 1 : -1)); run(); } x0 = null; });
-  run();
+  const v = $('.hero-bg'); if (!v) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.classList.add('rm'); return; }
+  v.muted = true;
+  const p = v.play(); if (p && p.catch) p.catch(() => {});
 }
 document.addEventListener('click', e => { const a = e.target.closest('[data-scroll]'); if (!a) return; e.preventDefault(); const t = $(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth' }); });
 
