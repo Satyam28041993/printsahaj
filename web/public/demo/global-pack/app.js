@@ -295,12 +295,9 @@ V.home = () => `
     <div class="hc-bg" aria-hidden="true"><span class="hc-glow"></span>${SLIDES.map((x, i) => `<img class="hc-img${i ? '' : ' on'}" src="${x.img}" alt="" width="${x.w}" height="${x.h}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('')}</div>
     <div class="wrap hero-in">
       <div class="hero-t">
-        <span class="eyebrow">${ui('factory')}Packaging Machines Manufacturer in Vasai Since ${CO.established}</span>
-        <h1>Industrial Packaging Machines for <span>Sealing, Filling &amp; Packing</span> Lines</h1>
-        <p class="sub">Band sealers, pouch packing, liquid and powder fillers, shrink wrapping and conveyors, built to your product and pack size.</p>
-        <div class="ctas"><a class="btn btn-pri lg" href="#enquire" data-scroll>Get a Quote ${ui('arrow')}</a><a class="btn btn-wa lg" href="${esc(waText('Hi, I would like details of your packaging machines.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp Us</a><a class="tlink" href="#products">View All Machines ${ui('arrow')}</a></div>
-        ${trustStrip()}
-        <div class="hc-tabs">${SLIDES.map((x, i) => `<button type="button" class="hc-tab${i ? '' : ' on'}" data-i="${i}" aria-label="Show ${esc(x.title)}"><img src="${x.th}" alt="" width="60" height="44"><span>${esc(x.label)}</span></button>`).join('')}</div>
+        <h1>Industrial Packaging Machines <span>Made in Vasai since ${CO.established}</span></h1>
+        <p class="sub">Band sealers, pouch packing, filling and shrink wrapping machines, built to your product and pack size.</p>
+        <div class="ctas"><a class="btn btn-pri lg" href="#enquire" data-scroll>Get a Quote ${ui('arrow')}</a><a class="btn btn-wa lg" href="${esc(waText('Hi, I would like details of your packaging machines.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp Us</a></div>
       </div>
     </div>
   </section>

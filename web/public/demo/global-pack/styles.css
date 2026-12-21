@@ -723,3 +723,15 @@ body.pg-p .wa-float{display:none}
 @media (prefers-reduced-motion:reduce){.hc-img{transition:none;transform:none}}
 /* v19: the Band Sealer (wide) tile's back fits on phones: its 4 machines in two short columns */
 @media (max-width:900px){.op-tile.wide .op-list{grid-template-columns:1fr 1fr;column-gap:14px}.op-tile.wide .op-list li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+
+/* v19b: a calmer banner: one heading, one line, two buttons, stronger type */
+.hero-classic .hero-t{max-width:560px}
+.hero-classic h1{font:800 clamp(40px,4.4vw,60px)/1.04 'Plus Jakarta Sans',var(--hf);letter-spacing:-.035em;color:var(--ink);margin:0 0 20px}
+.hero-classic h1 span{display:block;margin-top:10px;font-size:.52em;font-weight:700;letter-spacing:-.015em;line-height:1.2;color:var(--blue)}
+.hero-classic .sub{font:400 18px/1.6 var(--bf);color:#4B5563;max-width:470px;margin:0}
+.hero-classic .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+@media (max-width:760px){
+  .hero-classic h1{font-size:clamp(32px,9vw,38px);margin:0 0 14px}
+  .hero-classic .sub{font-size:16.5px}
+  .hero-classic .ctas{margin-top:22px}
+}
