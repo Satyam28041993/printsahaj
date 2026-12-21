@@ -819,3 +819,22 @@ body.pg-p .wa-float{display:none}
   .hc-since{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.hc-caret{animation:none}}
+
+/* v19e: machines behind the whole banner, on the right, under a light colour layer */
+.hero.hero-classic{background:linear-gradient(120deg,#F5F8FD 0%,#E9F0FA 55%,#DCE6F6 100%)}
+.hero.hero-classic::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(27,60,154,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(27,60,154,.055) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%,#000 100%)}
+.hc-bg{left:0;right:0;top:0;bottom:0;width:auto}
+.hc-glow{left:50%;right:4%;bottom:7%;height:12%}
+.hc-img{left:auto;right:4%;top:3%;bottom:auto;width:66%;height:94%;object-position:center;filter:drop-shadow(0 26px 26px rgba(20,44,115,.2))}
+.hc-veil{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(245,248,253,.97) 0%,rgba(245,248,253,.92) 32%,rgba(245,248,253,.55) 48%,rgba(245,248,253,.12) 60%,rgba(245,248,253,0) 70%)}
+.hero-classic .hero-in{z-index:3}
+@media (max-width:1100px){.hc-bg{width:auto}.hc-img{width:68%;right:1%}}
+@media (max-width:760px){
+  .hero.hero-classic{min-height:0}
+  .hero.hero-classic::before{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+  .hc-bg{position:absolute;inset:0;width:auto;height:auto}
+  .hc-img{left:auto;right:-4%;top:auto;bottom:3%;width:92%;height:46%;object-position:right bottom}
+  .hc-glow{left:20%;right:4%;bottom:2%;height:8%}
+  .hc-veil{background:linear-gradient(180deg,rgba(245,248,253,.97) 0%,rgba(245,248,253,.9) 46%,rgba(245,248,253,.35) 62%,rgba(245,248,253,0) 74%)}
+  .hero-classic .hero-in{padding:34px 0 300px}
+}

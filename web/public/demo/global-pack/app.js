@@ -328,7 +328,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-flip
 
 V.home = () => `
   <section class="hero hero-classic" aria-label="Global Pack Machinery">
-    <div class="hc-bg" aria-hidden="true"><span class="hc-glow"></span>${SLIDES.map((x, i) => `<img class="hc-img${i ? '' : ' on'}" src="${x.img}" alt="" width="${x.w}" height="${x.h}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('')}</div>
+    <div class="hc-bg" aria-hidden="true"><span class="hc-glow"></span>${SLIDES.map((x, i) => `<img class="hc-img${i ? '' : ' on'}" src="${x.img}" alt="" width="${x.w}" height="${x.h}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('')}<span class="hc-veil"></span></div>
     <div class="wrap hero-in">
       <div class="hero-t">
         <h1><span class="hc-sr">Packaging machines for band sealing, liquid filling, pouch packing and shrink wrapping</span><span class="hc-l1" aria-hidden="true">Packaging Machines for</span><span class="hc-type" aria-hidden="true"><b>${esc(SLIDES[0].type)}</b><i class="hc-caret"></i></span></h1>
