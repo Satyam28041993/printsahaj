@@ -80,6 +80,12 @@ const waIcon = (cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidde
 const LOGO = `<span class="gpm-logo" aria-hidden="true"><b>Gl<i></i>bal</b><span><em>Pack</em><em>Machinery</em></span></span>`;
 
 /* ---------- picks (all from the client's own catalogue and listings) ---------- */
+const BANNERS = [
+  { img: 'assets/img/hero/banner-1.webp', label: 'Band sealers' },
+  { img: 'assets/img/hero/banner-2.webp', label: 'Liquid filling' },
+  { img: 'assets/img/hero/banner-3.webp', label: 'Pouch packing' },
+  { img: 'assets/img/hero/banner-4.webp', label: 'Shrink wrapping' }
+];
 const HOME_CATS = ['automatic-pouch-packaging-machine', 'continuous-band-sealer-machine', 'shrink-wrapping-machine', 'liquid-filling-machine', 'vacuum-packaging-machine', 'cup-sealing-machine', 'box-strapping-machine', 'batch-coding-machine'];
 const FEATURED = ['vertical-band-sealer-machine', 'automatic-l-sealer-with-shrink-tunnel-machine', 'automatic-liquid-filling-machine', 'vffs-cup-filler-machine', 'vacuum-packaging-machine', 'automatic-cup-sealing-machine', 'semi-automatic-bottle-labelling-machine', 'hand-coder-machine'];
 const WHY = [
@@ -299,16 +305,15 @@ function catOptions() {
 document.addEventListener('click', e => { const b = e.target.closest('[data-flip]'); if (!b) return; e.preventDefault(); b.closest('.op-flip').classList.toggle('on'); });
 
 V.home = () => `
-  <section class="hero hero-video" aria-label="Global Pack Machinery">
-    <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/img/hero/hero-banner-poster.webp" aria-hidden="true" tabindex="-1">
-      <source src="assets/img/hero/hero-banner.mp4" type="video/mp4">
-    </video>
+  <section class="hero hero-video hero-photos" aria-label="Global Pack Machinery">
+    <div class="hp-slides" aria-hidden="true">${BANNERS.map((b, i) => `<img class="hp-img${i ? '' : ' on'}" src="${b.img}" alt="" width="1920" height="900"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('')}</div>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-t">
         <h1>Industrial Packaging Machines</h1>
         <p class="sub">Sealing, filling, shrink wrapping &amp; packing lines built for your production floor.</p>
         <div class="ctas"><a class="btn btn-pri" href="#enquire" data-scroll>Get a Quote ${ui('arrow')}</a><a class="btn btn-wa" href="${esc(waText('Hi, I would like details of your packaging machines.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp Us</a><a class="tlink" href="#products">View All Machines ${ui('arrow')}</a></div>
+        <div class="hp-dots">${BANNERS.map((b, i) => `<button type="button" class="hp-dot${i ? '' : ' on'}" data-i="${i}" aria-label="Show ${esc(b.label)}"><span>${esc(b.label)}</span></button>`).join('')}</div>
       </div>
     </div>
   </section>
@@ -532,10 +537,12 @@ $('#foot').innerHTML = `<div class="wrap ft">
 let timer = null;
 function startSlider() {
   clearInterval(timer);
-  const v = $('.hero-bg'); if (!v) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.classList.add('rm'); return; }
-  v.muted = true;
-  const p = v.play(); if (p && p.catch) p.catch(() => {});
+  const imgs = $$('.hp-img'), dots = $$('.hp-dot'); if (!imgs.length) return;
+  let cur = 0;
+  const show = i => { cur = (i + imgs.length) % imgs.length; imgs.forEach((m, k) => m.classList.toggle('on', k === cur)); dots.forEach((d, k) => { d.classList.toggle('on', k === cur); d.setAttribute('aria-current', String(k === cur)); }); };
+  const run = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(cur + 1), 6000); };
+  dots.forEach(d => d.addEventListener('click', () => { show(+d.dataset.i); run(); }));
+  show(0); run();
 }
 document.addEventListener('click', e => { const a = e.target.closest('[data-scroll]'); if (!a) return; e.preventDefault(); const t = $(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth' }); });
 
