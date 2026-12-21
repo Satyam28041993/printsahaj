@@ -838,3 +838,15 @@ body.pg-p .wa-float{display:none}
   .hc-veil{background:linear-gradient(180deg,rgba(245,248,253,.97) 0%,rgba(245,248,253,.9) 46%,rgba(245,248,253,.35) 62%,rgba(245,248,253,0) 74%)}
   .hero-classic .hero-in{padding:34px 0 300px}
 }
+/* v19f: smaller banner machine so it stays sharp (pictures are 760 px at most) */
+.hc-img{right:6%;top:50%;width:44%;height:72%;max-width:540px;max-height:420px;transform:translateY(-50%) scale(.97)}
+.hc-img.on{transform:translateY(-50%)}
+.hc-glow{left:56%;right:6%;bottom:12%}
+.hc-veil{background:linear-gradient(90deg,rgba(245,248,253,.97) 0%,rgba(245,248,253,.92) 30%,rgba(245,248,253,.5) 43%,rgba(245,248,253,.1) 52%,rgba(245,248,253,0) 58%)}
+@media (max-width:1100px){.hc-img{width:46%;right:3%}}
+@media (max-width:760px){
+  .hc-img{top:auto;bottom:4%;right:4%;width:76%;height:36%;max-height:260px;transform:scale(.97)}
+  .hc-img.on{transform:none}
+  .hero-classic .hero-in{padding-bottom:280px}
+}
+@media (prefers-reduced-motion:reduce){.hc-img,.hc-img.on{transition:none}}
