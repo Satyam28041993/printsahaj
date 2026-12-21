@@ -850,3 +850,14 @@ body.pg-p .wa-float{display:none}
   .hero-classic .hero-in{padding-bottom:280px}
 }
 @media (prefers-reduced-motion:reduce){.hc-img,.hc-img.on{transition:none}}
+/* v19g: less empty space, so the whole banner fits in one screen without scrolling */
+.hero.hero-classic{min-height:clamp(400px,calc(100svh - 150px),500px)}
+.hero-classic .hero-in{padding:34px 0 38px}
+.hero-classic h1{margin-bottom:16px}
+.hero-classic .ctas{margin-top:24px}
+.hc-img{height:80%}
+@media (max-width:760px){
+  .hero.hero-classic{min-height:0}
+  .hero-classic .hero-in{padding:22px 0 232px}
+  .hc-img{height:auto;top:auto;bottom:3%;max-height:210px;height:210px}
+}
