@@ -590,6 +590,19 @@ window.CATALOGUE = {
     "Continues Band sealer is one of the best sealing machines which is specially designed for high production pouch sealing machine. Continuous band Sealer Comprised of power On Off switch, Variable Speed DC Drive, Cooling Blower, Special Digital Temperature controller & Conveyor Belt, which can be adjusted according to the pouch. The set point of temperature in Continuous band sealer machine is kept according to the speed of band sealer and the thickness of the pouch. The Only Accessories which need to be changed time to time in band sealer is Teflon belt.",
     "The pouch is inserted between the revolving pulley and it passes from hot sealing jaws following cooling area, embossing wheel and then comes out with finished sealing. & Low maintenance with easy operation. Continuous Band Sealer is used to seal LD, Aluminium Foil Pouch, P.P., BOPP, Laminated Pouch, etc."
    ],
+   "highlights": [
+    ["tune", "Variable speed DC drive"],
+    ["clock", "Digital PID temperature controller"],
+    ["vacuum", "Cooling blower after the hot jaws"],
+    ["conveyor", "Conveyor belt that adjusts to the pouch"]
+   ],
+   "process": [
+    "The pouch goes in between the moving belts.",
+    "Hot sealing jaws seal the pouch mouth.",
+    "The cooling block sets the seal.",
+    "The embossing wheel finishes the seal and the pouch comes out."
+   ],
+   "materials": ["LD", "Aluminium foil pouch", "PP", "BOPP", "Laminated pouch", "Metallic pouch"],
    "optionalFeatures": [
     "Batch Coding on the Sealing width",
     "Nitrogen Gas Flushing Unit for Food Items.",
