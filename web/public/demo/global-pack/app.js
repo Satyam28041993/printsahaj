@@ -351,6 +351,14 @@ const faqHome = () => `<section class="sec hm-faq"><div class="wrap pv-fq">
   <div>${head('FAQ', 'Questions buyers ask us', '', 'left')}<div class="pv-ask"><b>Need help choosing?</b><p>Send a photo of your product or pack on WhatsApp and the team will suggest a machine.</p><a class="btn btn-wa" href="${esc(waText('Hi, please help me choose a packaging machine.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp us</a></div></div>
   ${faqList(HOME_FAQ)}</div></section>`;
 
+
+/* Clients row (v20b): logos cut from the client's own "Trusted by leading clients" graphic. One row, scrolls on its own, pauses on hover. */
+const CLIENTS = [['capital-foods','Capital Foods'],['amul','Amul'],['pg','P&G'],['itc','ITC Limited'],['haldirams',"Haldiram's"],['nestle','Nestle'],['alkem','Alkem'],['cipla','Cipla'],['macleods','Macleods'],['cadila','Cadila Pharmaceuticals'],['intas','Intas'],['zydus-wellness','Zydus Wellness'],['aashirvaad','Aashirvaad'],['pidilite','Pidilite'],['hul','Hindustan Unilever'],['acg','ACG Worldwide'],['asian-paints','Asian Paints'],['allana','Allana'],['emami','Emami'],['everest','Everest'],['vital','Vital'],['mahyco','Mahyco'],['tree','Client'],['national','National'],['nataraj','Nataraj'],['apsara','Apsara'],['emerson','Emerson'],['perfect','Perfect'],['rcf','RCF'],['iffco','IFFCO'],['novozymes','Novozymes'],['godrej','Godrej'],['joyo','Joyo'],['saint-gobain','Saint-Gobain'],['kitchen-essentials','Kitchen Essentials'],['neelam','Neelam'],['mangalam','Mangalam'],['ashtang','Ashtang Ayurveda'],['camlin','Camlin'],['kaya','Kaya Clinic'],['nandi','Nandi International'],['pedigree','Pedigree'],['hem','HEM Incense'],['dhanuka','Dhanuka Group'],['hettich','Hettich'],['bikaners',"Bikaner's"],['patanjali','Patanjali']];
+const clientsRow = () => { const one = (aria) => CLIENTS.map(([f, n]) => `<li><img src="assets/img/clients/${f}.webp" alt="${aria ? '' : esc(n)}" loading="lazy" decoding="async" width="160" height="70"></li>`).join('');
+  return `<section class="sec cl-sec" aria-label="Our clients"><div class="wrap">
+  <div class="cl-head"><span class="fm-kick">Trusted by leading clients</span><h2>Brands across India pack with our machines</h2><p>Food, pharma, FMCG, chemicals and more.</p></div></div>
+  <div class="cl-mq"><ul class="cl-track">${one(false)}</ul><ul class="cl-track" aria-hidden="true">${one(true)}</ul></div></section>`; };
+
 V.home = () => `
   <section class="hero hero-classic" aria-label="Global Pack Machinery">
     <div class="hc-bg" aria-hidden="true"><span class="hc-glow"></span>${SLIDES.map((x, i) => `<img class="hc-img${i ? '' : ' on'}" src="${x.img}" alt="" width="${x.w}" height="${x.h}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('')}<span class="hc-veil"></span></div>
@@ -368,6 +376,8 @@ V.home = () => `
   ${featured()}
 
   ${statsBand()}
+
+  ${clientsRow()}
 
   ${industriesHome()}
 
