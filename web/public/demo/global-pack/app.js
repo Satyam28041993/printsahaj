@@ -516,7 +516,7 @@ V.p = pid => {
         <div class="pv-sub"><button type="button" class="pv-link" data-go="pv-spec">${ui('layers')}Full specifications</button>${specs.length ? `<button type="button" class="pv-link" data-print>${ui('file')}Save spec sheet (PDF)</button>` : ''}</div>
       </div>
       <p class="pv-print">Global Pack Machinery, Vasai East. ${esc(PHONE_TXT)}, ${esc(CO.email)}</p>
-      <ul class="pv-assure"><li>${ui('tune')}<span>Built to your<br>pack size</span></li><li>${ui('wrench')}<span>Repair and<br>maintenance</span></li><li>${ui('globe')}<span>India and<br>export supply</span></li></ul>
+      <ul class="pv-assure"><li>${ui('tune')}<span>Built to your <br>pack size</span></li><li>${ui('wrench')}<span>Repair and <br>maintenance</span></li><li>${ui('globe')}<span>India and <br>export supply</span></li></ul>
     </div>
   </section>
 
