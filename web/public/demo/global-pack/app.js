@@ -77,8 +77,8 @@ const UI = {
 };
 const ui = (k, cls = '') => I(UI[k] || UI.grid, cls);
 const waIcon = (cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>`;
-/* GPM's logo, redrawn sharp: "Gl(o)bal" in blue with the red target "o", then "Pack / Machinery". */
-const LOGO = `<span class="gpm-logo" aria-hidden="true"><b>Gl<i></i>bal</b><span><em>Pack</em><em>Machinery</em></span></span>`;
+/* The logo file sent by the client's designer (Dec 2026), white background removed. */
+const LOGO = `<img class="gpm-logo" src="assets/img/logo/global-pack-logo-v2.webp" alt="" width="900" height="158">`;
 
 /* ---------- picks (all from the client's own catalogue and listings) ---------- */
 const SLIDES = [
@@ -431,8 +431,8 @@ V.c = cid => {
    Optional product fields (all 91 machines can adopt them one by one):
    model, images[] (images[0] = main photo, keep "image" equal to it), description[] (paragraphs),
    optionalFeatures[], applications[], specs{}. A product without them renders as before. */
-const WM = 'assets/img/logo/global-pack-logo.webp';
-const wmark = cls => `<img class="${cls}" src="${WM}" alt="" aria-hidden="true" width="600" height="110" draggable="false">`;
+const WM = 'assets/img/logo/global-pack-logo-v2.webp';
+const wmark = cls => `<img class="${cls}" src="${WM}" alt="" aria-hidden="true" width="900" height="158" draggable="false">`;
 const pImages = p => p.images && p.images.length ? p.images : (p.image ? [p.image] : []);
 const pSummary = p => { const t = p.description && p.description[0]; return !t ? (p.about || CAT[p.category].intro) : t.length > 160 ? t.slice(0, t.lastIndexOf(' ', 157)) + '...' : t; };
 const photoAlt = (p, i, n) => n > 1 ? `${p.name} photo ${i + 1} of ${n}` : p.name;
@@ -683,10 +683,14 @@ $('#foot').innerHTML = `<div class="wrap ft">
   <div class="ft-a"><a class="logo light" href="#home" aria-label="Global Pack Machinery home">${LOGO}</a>
     <p>Manufacturer, trader, exporter and supplier of packaging machines in Vasai East since ${CO.established}.</p>
     <div class="ft-soc"><a href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp">${waIcon()}</a><a href="${IG}" target="_blank" rel="noopener" aria-label="Instagram">${ui('insta')}</a><a href="mailto:${esc(CO.email)}" aria-label="Email">${ui('mail')}</a></div></div>
-  <div><h4>Top categories</h4>${TOP.map(c => `<a href="#c-${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div>
-  <div><h4>Quick links</h4><a href="#home">Home</a><a href="#about">About Us</a><a href="#products">All Machines</a><a href="#industries">Industries</a><a href="#contact">Contact</a></div>
-  <div><h4>Contact</h4><p>${CO.address.map(esc).join('<br>')}</p><a href="${TEL}">${ui('phone')}${esc(PHONE_TXT)}</a><a href="${WA}" target="_blank" rel="noopener">${waIcon()}WhatsApp</a><a href="mailto:${esc(CO.email)}">${ui('mail')}${esc(CO.email)}</a><span>${ui('clock')}${esc(CO.hours)}</span></div>
-</div><div class="fbot"><div class="wrap"><span>&copy; 2026 Global Pack Machinery</span><span class="credit">Website by <a href="https://printsahaj.com/" target="_blank" rel="noopener">PrintSahaj</a></span></div></div>`;
+  <div class="ft-c"><h4>Top categories</h4><div class="ft-cats">${TOP.map(c => `<a href="#c-${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div></div>
+  <div class="ft-q"><h4>Quick links</h4><a href="#home">Home</a><a href="#about">About Us</a><a href="#products">All Machines</a><a href="#industries">Industries</a><a href="#contact">Contact</a></div>
+</div><div class="wrap ft-con"><h4>Contact</h4><ul>
+  <li>${ui('pin')}<span>${CO.address.map(esc).join(', ')}</span></li>
+  <li><a href="${TEL}">${ui('phone')}${esc(PHONE_TXT)}</a></li>
+  <li><a href="${WA}" target="_blank" rel="noopener">${waIcon()}WhatsApp</a></li>
+  <li><a href="mailto:${esc(CO.email)}">${ui('mail')}${esc(CO.email)}</a></li>
+  <li>${ui('clock')}<span>${esc(CO.hours)}</span></li></ul></div><div class="fbot"><div class="wrap"><span>&copy; 2026 Global Pack Machinery</span><span class="credit">Website by <a href="https://printsahaj.com/" target="_blank" rel="noopener">PrintSahaj</a></span></div></div>`;
 
 let timer = null;
 function startSlider() {
