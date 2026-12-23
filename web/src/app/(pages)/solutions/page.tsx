@@ -10,13 +10,10 @@ import SolutionsPrint from "@/components/solutions/SolutionsPrint";
 import SolutionsProblem from "@/components/solutions/SolutionsProblem";
 import SolutionsStartSmall from "@/components/solutions/SolutionsStartSmall";
 import SolutionsTrust from "@/components/solutions/SolutionsTrust";
-import { solutions } from "@content/solutions";
+import { metadataForPath } from "@/lib/seo";
 import "../../solutions.css";
 
-export const metadata: Metadata = {
-  title: { absolute: `${solutions.meta.title} | PrintSahaj` },
-  description: solutions.meta.description,
-};
+export const metadata: Metadata = metadataForPath("/solutions/");
 
 export default function SolutionsPage() {
   return (

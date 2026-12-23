@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { flexpack } from "@content/flexpack";
+import { metadataForPath } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Flexible Packaging Calculators",
-  description: flexpack.intro,
-};
+export const metadata: Metadata = metadataForPath("/calculators/flexible/");
 
 export default function FlexibleHubPage() {
   return (

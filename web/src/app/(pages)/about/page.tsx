@@ -8,12 +8,9 @@ import AboutPrintDocument from "@/components/about/AboutPrintDocument";
 import AboutProducts from "@/components/about/AboutProducts";
 import AboutTimeline from "@/components/about/AboutTimeline";
 import AboutVisitingCard from "@/components/about/AboutVisitingCard";
-import { about } from "@content/about";
+import { metadataForPath } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: about.meta.title,
-  description: about.meta.description,
-};
+export const metadata: Metadata = metadataForPath("/about/");
 
 export default function AboutPage() {
   return (

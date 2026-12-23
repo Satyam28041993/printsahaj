@@ -5,23 +5,10 @@ import "./home.css";
 import "./motion.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { printSahajSite } from "@content/site";
-import { EMAIL } from "@/data/contact";
+import { OG_IMAGE, SITE_URL } from "@content/seo";
+import { siteJsonLd } from "@/lib/jsonLd";
 
-const orgJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "PrintSahaj",
-  url: "https://printsahaj.com",
-  email: EMAIL,
-  telephone: "+91-96507-44197",
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer support",
-    email: EMAIL,
-    telephone: "+91-96507-44197",
-    areaServed: "IN",
-  },
-});
+const orgJsonLd = JSON.stringify(siteJsonLd);
 
 /**
  * Google Sans Flex, a free (OFL) variable sans: one file serves every weight the
@@ -42,15 +29,31 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: printSahajSite.meta.title,
-    template: "%s — PrintSahaj",
+    template: "%s | PrintSahaj",
   },
   description: printSahajSite.meta.description,
+  applicationName: "PrintSahaj",
   // Referenced explicitly: the small SVG and apple-touch PNG live in public/.
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "PrintSahaj",
+    title: printSahajSite.meta.title,
+    description: printSahajSite.meta.description,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: printSahajSite.meta.title,
+    description: printSahajSite.meta.description,
+    images: [OG_IMAGE.url],
   },
 };
 

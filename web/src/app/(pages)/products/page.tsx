@@ -4,11 +4,9 @@ import PageIntro from "@/components/PageIntro";
 import CtaButton from "@/components/landing/CtaButton";
 import { home } from "@content/home";
 import { printSahajSite } from "@content/site";
+import { metadataForPath } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Products",
-  description: home.selectedProducts.supporting,
-};
+export const metadata: Metadata = metadataForPath("/products/");
 
 export default function ProductsPage() {
   return (

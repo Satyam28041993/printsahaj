@@ -9,9 +9,9 @@ import { printSahajSite } from "./site";
 
 export const solutions = {
   meta: {
-    title: "Solutions | AI, Automation & Digital Solutions for Growing Businesses",
+    title: "Solutions | Websites, CRM, ERP, AI & Automation | PrintSahaj",
     description:
-      "PrintSahaj helps growing businesses use AI, automation and digital tools to solve real problems — simply, practically and without unnecessary complexity.",
+      "PrintSahaj helps growing businesses with websites, custom CRM and ERP software, AI, automation and Digital Growth & Marketing — practical systems for real problems.",
   },
   hero: {
     eyebrow: "Solutions for growing businesses",

@@ -3,13 +3,11 @@ import PageIntro from "@/components/PageIntro";
 import CtaButton from "@/components/landing/CtaButton";
 import { home } from "@content/home";
 import { printSahajSite } from "@content/site";
+import { metadataForPath } from "@/lib/seo";
 
 const product = home.selectedProducts.items.find((item) => item.name === "Flexora");
 
-export const metadata: Metadata = {
-  title: "Flexora",
-  description: product?.positioning ?? "ERP + HRMS platform designed for flexographic label printing workflows.",
-};
+export const metadata: Metadata = metadataForPath("/products/flexora/");
 
 export default function FlexoraProductPage() {
   return (

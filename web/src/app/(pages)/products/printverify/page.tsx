@@ -4,13 +4,11 @@ import CtaButton from "@/components/landing/CtaButton";
 import { PrintVerifyFaqSection } from "@/components/landing/FaqSection";
 import { home } from "@content/home";
 import { artworkTool } from "@content/tools";
+import { metadataForPath } from "@/lib/seo";
 
 const product = home.selectedProducts.items.find((item) => item.name === "PrintVerify");
 
-export const metadata: Metadata = {
-  title: "PrintVerify",
-  description: product?.positioning ?? artworkTool.summary,
-};
+export const metadata: Metadata = metadataForPath("/products/printverify/");
 
 export default function PrintVerifyProductPage() {
   return (

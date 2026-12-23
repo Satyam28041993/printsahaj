@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import ToolPage from "@/components/flexpack/ToolPage";
 import PouchCostTool from "@/components/flexpack/PouchCostTool";
+import { metadataForPath } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Pouch Cost Calculator",
-  description: "3-side seal, center seal ya standy pouch ka cost — film, conversion, cylinder, zipper, packing aur profit ke saath. First order aur repeat order alag, GST alag.",
-};
+export const metadata: Metadata = metadataForPath("/calculators/flexible/cost/");
 
 export default function Page() {
   return (

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import SiteNav from "@/components/landing/SiteNav";
 import ScrollProgress from "@/components/landing/ScrollProgress";
 import HomeHero from "@/components/landing/HomeHero";
@@ -15,6 +16,9 @@ import FaqSection from "@/components/landing/FaqSection";
 import HomeFinalCta from "@/components/landing/HomeFinalCta";
 import SiteFooter from "@/components/landing/SiteFooter";
 import MotionRoot from "@/lib/motion/MotionRoot";
+import { metadataForPath } from "@/lib/seo";
+
+export const metadata: Metadata = metadataForPath("/");
 
 export default function HomePage() {
   return (

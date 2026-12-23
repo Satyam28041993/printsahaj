@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import CrmHero from "@/components/crm/CrmHero";
-import { crmHero } from "@content/crm";
+import { metadataForPath } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "CRM",
-  description: crmHero.standfirst,
-};
+export const metadata: Metadata = metadataForPath("/crm/");
 
 export default function CrmPage() {
   return <CrmHero />;

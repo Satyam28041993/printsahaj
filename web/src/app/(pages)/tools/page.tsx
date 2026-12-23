@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { tools } from "@content/tools";
 import ToolVisual from "@/components/landing/visuals/ToolVisual";
+import { metadataForPath } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Tools",
-  description: tools.intro,
-};
+export const metadata: Metadata = metadataForPath("/tools/");
 
 export default function ToolsPage() {
   return (

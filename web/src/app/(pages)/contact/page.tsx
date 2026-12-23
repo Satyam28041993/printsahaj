@@ -3,11 +3,9 @@ import PageIntro from "@/components/PageIntro";
 import CtaButton from "@/components/landing/CtaButton";
 import { home } from "@content/home";
 import { printSahajSite } from "@content/site";
+import { metadataForPath } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Start a Project",
-  description: home.finalCta.supporting,
-};
+export const metadata: Metadata = metadataForPath("/contact/");
 
 export default function ContactPage() {
   return (

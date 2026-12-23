@@ -11,9 +11,9 @@ import { printSahajSite } from "./site";
 
 export const about = {
   meta: {
-    title: "About",
+    title: "About PrintSahaj | Technology, AI & Digital Solutions in Vasai East",
     description:
-      "PrintSahaj is a technology, AI and digital solutions company. Founded by Satyam Singh.",
+      "PrintSahaj is a technology, AI and digital solutions company founded by Satyam Singh, based in Sativali, Vasai East, Maharashtra.",
   },
   company: {
     eyebrow: "About PrintSahaj",

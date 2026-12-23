@@ -142,7 +142,7 @@ export const printSahajSite: PrintSahajSite = {
   meta: {
     title: "PrintSahaj — Technology, AI & Digital Solutions for Modern Businesses",
     description:
-      "Software, AI, automation and digital growth systems built around real business problems, with deep expertise in printing & packaging.",
+      "Website development, custom CRM and ERP software, AI and automation, and print and packaging tools from PrintSahaj in Vasai East. Serving Mumbai, Vasai-Virar, Palghar and India.",
   },
   contact: {
     email: EMAIL,

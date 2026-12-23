@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { artworkTool } from "@content/tools";
+import { metadataForPath } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: artworkTool.name,
-  description: artworkTool.summary,
-};
+export const metadata: Metadata = metadataForPath("/tools/artwork-verification/");
 
 export default function ArtworkVerificationToolPage() {
   return (

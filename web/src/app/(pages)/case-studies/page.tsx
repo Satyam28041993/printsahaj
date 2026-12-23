@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import React from "react";
 import { caseStudies, caseStudiesIntro, type CaseStudy } from "@content/caseStudies";
+import { metadataForPath } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Case studies",
-  description: caseStudiesIntro.standfirst,
-};
+export const metadata: Metadata = metadataForPath("/case-studies/");
 
 /**
  * The cases in full: the files, what was wrong, and — where it was captured —

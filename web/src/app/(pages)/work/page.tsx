@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageIntro from "@/components/PageIntro";
 import { home } from "@content/home";
+import { metadataForPath } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: home.selectedWork.supporting,
-};
+export const metadata: Metadata = metadataForPath("/work/");
 
 export default function WorkPage() {
   const items = home.selectedWork.items.filter((item) => item.public);
