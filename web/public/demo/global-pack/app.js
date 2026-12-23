@@ -709,9 +709,37 @@ lb.addEventListener('touchend', e => tEnd(e, d => lbShow(LB.i + d)), { passive: 
 document.addEventListener('touchstart', e => { swiped = false; if (e.target.closest('.pd-open')) tStart(e); }, { passive: true });
 document.addEventListener('touchend', e => { const o = e.target.closest('.pd-open'); if (o) tEnd(e, d => { const g = galOf(o); if (pImages(P[g.dataset.gal]).length > 1) { swiped = true; galShow(g, +(g.dataset.i || 0) + d); } }); }, { passive: true });
 
-V.industries = () => pageHead('Industries We Serve', 'Pick your industry to see the machine categories that fit what you pack.', [['#home', 'Home'], ['', 'Industries']]) +
-  `<section class="sec"><div class="wrap ilist">${INDUSTRIES.map(([i, t, d, cats]) => `<div class="irow"><div class="ir-h"><span class="ic">${ui(i)}</span><div><h2>${esc(t)}</h2><p>${esc(d)}</p></div></div>
-    <div class="ir-cats">${cats.filter(id => CAT[id]).map(id => catCard(CAT[id])).join('')}</div></div>`).join('')}</div></section>${enquiryBand()}`;
+/* ---------- Industries (v28). Text comes from INDUSTRIES and the catalogue; photos are the client's own machines. ---------- */
+/* one photo per industry, in the order of INDUSTRIES: a machine id, or [file, caption, link, width, height] for a banner photo */
+const IND_PHOTOS = [
+  ['assets/img/hero/pouch-packing.webp', 'Pouch packing machine', '#c-automatic-pouch-packaging-machine', 727, 633],
+  'vffs-cup-filler-machine', 'semi-automatic-bottle-labelling-machine', 'automatic-liquid-filling-machine', 'automatic-cup-sealing-machine', 'box-strapping-machine'
+];
+const indPhoto = x => Array.isArray(x) ? x : [P[x].image, P[x].name, '#p-' + x, 500, 500];
+V.industries = () => {
+  const listed = new Set(INDUSTRIES.flatMap(x => x[3])), rest = C.categories.filter(c => !listed.has(c.id));
+  const rows = INDUSTRIES.map(([i, t, d, cats], k) => {
+    const [src, cap, href, w, h] = indPhoto(IND_PHOTOS[k]);
+    return `<section class="in-sec${k % 2 ? ' tint flip' : ''}" id="in-${k}" aria-labelledby="in-h${k}"><div class="wrap in-g">
+      <figure class="in-ph"><a href="${esc(href)}"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" width="${w}" height="${h}"></a><figcaption><a href="${esc(href)}">${esc(cap)}</a></figcaption></figure>
+      <div class="in-t"><h2 id="in-h${k}">${esc(t)}</h2><p class="in-d">${esc(d)}</p>
+        <ul class="in-l">${cats.map(id => CAT[id]).filter(Boolean).map(c => `<li><a href="#c-${esc(c.id)}"><span><b>${esc(shortName(c.name))}</b><small>${esc(c.intro)}</small></span><em>${mCount(c)}</em>${ui('arrow')}</a></li>`).join('')}</ul>
+        <a class="btn btn-wa" href="${esc(waText(`Hi, I need a packaging machine for ${t.toLowerCase()}. Please suggest one.`))}" target="_blank" rel="noopener">${waIcon()} Ask about ${esc(t.toLowerCase())}</a></div></div></section>`; }).join('');
+  return `<section class="au-hero in-hero"><div class="wrap au-hin">
+    <div class="au-ht">${crumbs([['#home', 'Home'], ['', 'Industries']])}
+      <h1>Find the right machine for what you pack.</h1>
+      <p>Pick your industry to see the machine types that suit it, from filling and sealing to dispatch.</p>
+      <div class="au-acts"><a class="btn btn-pri lg" href="#enquire" data-scroll>Get a Quote ${ui('arrow')}</a><a class="btn btn-line lg" href="#products">See all ${C.products.length} machines</a></div></div>
+    <div class="au-hp"><img src="assets/img/hero/shrink-wrapping.webp" alt="Shrink wrapping machine with tunnel" width="1322" height="1053" fetchpriority="high"></div>
+  </div></section>
+  <nav class="in-nav" aria-label="Industries on this page"><div class="wrap">${INDUSTRIES.map(([i, t], k) => `<a href="#in-${k}" data-scroll>${ui(i)}<span>${esc(t)}</span></a>`).join('')}</div></nav>
+  ${rows}
+  <section class="in-more"><div class="wrap"><h2>Pack something else?</h2>
+    <p>Each machine is set up for your product and pack size, so tell us what it is. These machine types are also in the range:</p>
+    <div class="in-ml">${rest.map(c => `<a href="#c-${esc(c.id)}">${esc(shortName(c.name))}</a>`).join('')}</div></div></section>
+  ${clientsRow()}
+  ${enquiryBand()}`;
+};
 
 /* ---------- About Us (v26). Every fact comes from COMPANY and CATALOGUE; photos are the client's own machines. ---------- */
 const ABOUT_RANGE = [
@@ -774,13 +802,37 @@ V.about = () => {
   </div></section>`;
 };
 
-V.contact = () => pageHead('Contact Global Pack Machinery', 'Call, WhatsApp or visit our works in Vasai East.', [['#home', 'Home'], ['', 'Contact']]) +
-  `<section class="sec"><div class="wrap con">
-    <div class="con-l"><div class="eb-acts"><a class="btn btn-blue" href="${TEL}">${ui('phone')} ${esc(PHONE_TXT)}</a><a class="btn btn-wa" href="${WA}" target="_blank" rel="noopener">${waIcon()} WhatsApp us</a></div>${contactList()}
-      <a class="insta" href="${IG}" target="_blank" rel="noopener">${ui('insta')}@${esc(CO.instagram)}</a></div>
-    ${formHTML('', 'Send your requirement')}</div></section>
-  <section class="sec tint map-sec"><div class="wrap">${head('Find us', 'Shivam Industrial Estate, Vasai East')}${mapBox()}
-    <div class="center"><a class="btn btn-blue" href="${DIRECTIONS}" target="_blank" rel="noopener">${ui('nav')} Get directions</a></div></div></section>`;
+/* ---------- Contact (v28) ---------- */
+const TELL_US = [
+  ['What you pack', 'The product, and whether it is a liquid, paste, powder, granule or solid.'],
+  ['Your pack', 'Pouch, bottle, cup, tray, tube or box, with its size or weight.'],
+  ['Your output', 'How many packs you need in an hour or in a day.']
+];
+V.contact = () => `<section class="ct-hero"><div class="wrap ct-g">
+    <div class="ct-t">${crumbs([['#home', 'Home'], ['', 'Contact']])}
+      <h1>Talk to us about your machine.</h1>
+      <p class="ct-sub">Call, WhatsApp or send your requirement. The team will suggest a machine and send a quote.</p>
+      <a class="ct-tel" href="${TEL}"><small>Call ${esc(CO.proprietor)}, Proprietor</small><b>${esc(PHONE_TXT)}</b></a>
+      <div class="au-acts"><a class="btn btn-wa lg" href="${esc(waText('Hi, I would like a quote for a packaging machine.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp us</a><a class="btn btn-line lg" href="#ct-visit" data-scroll>${ui('pin')} Visit our works</a></div>
+      <dl class="ct-dl"><div><dt>Email</dt><dd><a href="mailto:${esc(CO.email)}">${esc(CO.email)}</a></dd></div>
+        <div><dt>Working hours</dt><dd>${esc(CO.hours)}</dd></div>
+        <div><dt>Instagram</dt><dd><a href="${IG}" target="_blank" rel="noopener">@${esc(CO.instagram)}</a></dd></div></dl></div>
+    <div class="ct-f">${formHTML('', 'Send your requirement')}</div>
+  </div></section>
+
+  <section class="sec ct-tell"><div class="wrap"><h2>Three details help us suggest the right machine</h2>
+    <div class="ct-tg">${TELL_US.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+    <p class="ct-ph">${ui('camera')}<span>Not sure how to describe it? <a class="lnk" href="${esc(waText('Hi, I am sending a photo of my product. Please suggest a machine.'))}" target="_blank" rel="noopener">Send a photo of your pack on WhatsApp</a>.</span></p></div></section>
+
+  <section class="ct-visit" id="ct-visit"><div class="wrap">
+    <div class="ct-map">${mapBox()}</div>
+    <div class="ct-card"><span class="fm-kick">Visit us</span><h2>Our works in Vasai East</h2>
+      <address>${CO.address.map(esc).join(', ')}</address>
+      <p>Open ${esc(CO.hours)}. Please call before you visit.</p>
+      <a class="btn btn-blue lg wide" href="${DIRECTIONS}" target="_blank" rel="noopener">${ui('nav')} Get directions</a></div>
+  </div></section>
+
+  ${faqHome()}`;
 
 V.notfound = () => `<div class="wrap empty-page"><h1>Page not found</h1><p>This page does not exist.</p><a class="btn btn-pri" href="#home">Go to home</a></div>`;
 
@@ -825,7 +877,7 @@ const META = {
   home: ['Packaging Machines Manufacturer in Vasai | Global Pack Machinery', `Global Pack Machinery, Vasai East: band sealers, pouch packing, liquid and powder fillers, shrink wrapping and conveyors. ${C.products.length} machines in ${C.categories.length} categories.`],
   products: ['All Packaging Machines | Global Pack Machinery', `Browse ${C.products.length} packaging machines in ${C.categories.length} categories from Global Pack Machinery, Vasai East.`],
   about: ['About Us | Global Pack Machinery, Vasai', `Global Pack Machinery has built packaging machines in Vasai East since ${CO.established}: ${C.products.length} machines for food, pharma, chemical and FMCG lines, supplied across India and abroad.`],
-  industries: ['Industries We Serve | Global Pack Machinery', 'Packaging machines for food, spices, pharma, chemicals, dairy and logistics.'],
+  industries: ['Industries We Serve | Global Pack Machinery', 'Packaging machines for food and snacks, spices, pharma and cosmetics, chemicals, dairy and logistics, from Global Pack Machinery, Vasai East.'],
   contact: ['Contact Us | Global Pack Machinery, Vasai East', `Call or WhatsApp ${PHONE_TXT}. Shivam Industrial Estate, Vasai East 401208.`]
 };
 function setMeta(title, desc, ld) {
