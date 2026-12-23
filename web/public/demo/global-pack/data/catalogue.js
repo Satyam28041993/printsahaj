@@ -698,7 +698,7 @@ window.CATALOGUE = {
    "id": "vertical-band-sealer-machine",
    "category": "continuous-band-sealer-machine",
    "name": "Vertical Band Sealer Machine",
-   "image": "assets/img/p/continuous-sealing-machine-gpm1001v.webp",
+   "image": "assets/img/p/continuous-sealing-machine-gpm1001v-cut.webp",
    "about": "Vertical continuous band sealer for all types of pouches. Delivery in 10-15 days, packed in corrugated or wooden box.",
    "specs": {
     "Model": "GPM1001V",
