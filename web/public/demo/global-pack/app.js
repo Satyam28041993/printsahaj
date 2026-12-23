@@ -71,6 +71,8 @@ const UI = {
   close:'<path d="M6 6l12 12M18 6L6 18"/>',
   store:'<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M9.5 20v-5h5v5"/>',
   map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  ruler:'<path d="M3 15L15 3l6 6L9 21z"/><path d="M7 11l2 2M10 8l3 3M13 5l2 2"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   file:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
   zoom:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21M11 8v6M8 11h6"/>'
@@ -451,15 +453,15 @@ const gallery = p => {
     <div class="pd-img"><button type="button" class="pd-open" aria-label="Enlarge photo: ${esc(photoAlt(p, 0, n))}">
       <img class="pd-main" src="${esc(imgs[0])}" alt="${esc(photoAlt(p, 0, n))}" width="640" height="480" fetchpriority="high">
       <span class="pd-hint">${ui('zoom')}<span class="h-mouse">Click to enlarge</span><span class="h-touch">Tap to enlarge</span></span>
-      ${wmark('pd-wm')}</button></div>
+      ${p.ai ? '' : wmark('pd-wm')}${n > 1 ? `<span class="pd-count"><b>1</b> / ${n}</span>` : ''}</button></div>
     ${n > 1 ? `<div class="pd-thumbs" style="--cols:${Math.max(4, Math.min(n, 6))}" aria-label="Photos of ${esc(p.name)}">${imgs.map((src, i) => `<button type="button" class="pd-th${i ? '' : ' on'}" data-i="${i}" aria-current="${i ? 'false' : 'true'}" aria-label="Show ${esc(photoAlt(p, i, n))}"><img src="${esc(src)}" alt="${esc(photoAlt(p, i, n))}" loading="lazy" width="160" height="120"></button>`).join('')}</div>` : ''}
   </div>`;
 };
-const listCard = (title, icon, items, cls) => `<div class="pd-list ${cls}"><h2>${ui(icon)}${esc(title)}</h2><ul>${items.map(x => `<li>${ui('check')}<span>${esc(x)}</span></li>`).join('')}</ul></div>`;
-
-/* ---------- product page v20: "spec-first" layout ----------
-   Gallery (left) is unchanged. Right: name, model, short summary, key figures, price note, actions.
-   Then a sticky section bar: Overview, Specifications, Options, Applications, FAQ.
+/* ---------- product page v23: mobile first ----------
+   Top: photo, name, type chips, key figures, four actions.
+   Then one stack of panels (<details>): on phones they work as an accordion, on desktop all start open
+   next to a sticky quote form. After that: compare table, FAQ, related machines.
+   Everything is read from the catalogue. A machine without specs shows what the buyer can ask for.
    Optional product fields: highlights[] ([icon, title]), process[] (steps), materials[] (chips). */
 const SPEC_GROUPS = [
   ['Build', /body|frame|jaw|head|construction|mounting|drive|motor/i],
@@ -497,81 +499,139 @@ const pFaq = (p, feats) => [
   ['Do you supply outside Maharashtra and abroad?', `Yes. Machines go to buyers across India and are exported to ${CO.exports.join(', ').replace(/, ([^,]*)$/, ' and $1')}.`],
   ['Is service available after purchase?', 'Yes. Global Pack Machinery offers repair and maintenance support after your machine is installed.']
 ];
-const TABS = [['pv-over', 'Overview'], ['pv-spec', 'Specifications'], ['pv-opts', 'Options'], ['pv-apps', 'Applications'], ['pv-buy', 'How to buy'], ['pv-faq', 'FAQ']];
+const TABS = [['pv-spec', 'Specifications'], ['pv-over', 'Overview'], ['pv-opts', 'Options'], ['pv-apps', 'Applications'], ['pv-buy', 'How to buy'], ['pv-cmp', 'Compare'], ['pv-faq', 'FAQ']];
+
+/* type chips under the name: short facts that are not already in the key figures */
+const CHIP_KEYS = /^(automation|no\. of heads|container type|mounting|operation type|bottle type|chamber type|machine type|system type|sealer type|sealing type)/i;
+const typeChips = (p, figs) => specList(p).filter(([k, v]) => CHIP_KEYS.test(k) && v.length < 26 && !figs.some(f => f[0] === k)).slice(0, 2).map(([, v]) => v);
+const figIcon = k => /speed|output/i.test(k) ? 'clock' : /power|voltage|phase|supply/i.test(k) ? 'bolt' : /range|width|length|area|size|dimension/i.test(k) ? 'ruler' : /capacity|load|weight/i.test(k) ? 'box' : 'tune';
+/* what the machine works with, only when the catalogue says so */
+const worksWith = p => p.materials || (specList(p).filter(([k]) => /^(suitable for|product type|film|film material|container type|tube material|supported surface|strap material)$/i.test(k)).map(([, v]) => v)[0] || '').split(', ').filter(Boolean);
+const catIndustries = c => INDUSTRIES.filter(x => x[3].includes(c.id));
+
+/* compare table: rows this machine shares with others in its category */
+const CMP_ROWS = [
+  ['Automation', /^automation/i], ['Heads', /^(no\. of|filling) heads$/i], ['Filling range', /^filling range$/i],
+  ['Speed', /^(filling|sealing|packing|packaging|production|labelling|line) speed$|^sealing output$/i],
+  ['Seal area', /^max seal area$/i], ['Seal length', /^(max seal|sealing) length$/i], ['Seal width', /^seal(ing)? width$/i],
+  ['Pouch load', /^max\. pouch load$/i], ['Capacity', /^capacity$/i], ['Tunnel size', /^tunnel size$/i], ['Film', /^film( material)?$/i],
+  ['Bottle size', /^bottle size$/i], ['Tube diameter', /^tube diameter$/i], ['Conveyor speed', /^conveyor speed$/i],
+  ['Container', /^container type$/i], ['Material', /^(body )?material( grade)?$/i], ['Power', /^(power|power supply|voltage)$/i]
+];
+const cmpVal = (p, rx) => (specList(p).find(([k]) => rx.test(k)) || [])[1];
+const compareSet = p => {
+  const sibs = catProducts(CAT[p.category]).filter(x => x.id !== p.id && specList(x).length);
+  const own = CMP_ROWS.filter(([, rx]) => cmpVal(p, rx));
+  const shared = x => own.filter(([, rx]) => cmpVal(x, rx)).length;
+  const others = sibs.filter(x => shared(x) > 1).sort((a, b) => shared(b) - shared(a)).slice(0, 3);
+  const rows = own.filter(([, rx]) => others.some(x => cmpVal(x, rx))).slice(0, 6);
+  return others.length && rows.length > 1 ? { list: [p, ...others], rows } : null;
+};
+const compareTable = ({ list, rows }) => `<div class="cmp-w" tabindex="0" role="region" aria-label="Compare machines, scroll sideways for more"><table class="cmp"><thead><tr><td></td>${list.map((x, i) => `<th scope="col"${i ? '' : ' class="me"'}>${i ? `<a href="#p-${esc(x.id)}">${pic(x)}<span>${esc(x.name)}</span></a>` : `${pic(x)}<span>${esc(x.name)}</span><small>You are viewing</small>`}</th>`).join('')}</tr></thead>
+  <tbody>${rows.map(([t, rx]) => `<tr><th scope="row">${esc(t)}</th>${list.map((x, i) => `<td${i ? '' : ' class="me"'}>${esc(cmpVal(x, rx) || 'On request')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+/* for a machine without listed specs: the points its category is usually specified by */
+const askPoints = p => {
+  const n = {};
+  catProducts(CAT[p.category]).forEach(x => specList(x).forEach(([k]) => { n[k] = (n[k] || 0) + 1; }));
+  const keys = Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 6);
+  return keys.length > 3 ? keys : ['Output per hour', 'Pack size range', 'Power supply', 'Machine size', 'Body material', 'Price and delivery'];
+};
+const relCard = p => {
+  const f = keyFigs(p).slice(0, 2);
+  return `<a class="rc" href="#p-${esc(p.id)}"><span class="pc-img">${pic(p)}</span><span class="rc-b"><b>${esc(p.name)}</b>${f.length ? `<span class="rc-f">${f.map(([k, v]) => `<span><i>${esc(k)}</i>${esc(v)}</span>`).join('')}</span>` : ''}<span class="rc-go">View machine ${ui('arrow')}</span></span></a>`;
+};
+const quickForm = p => `<form class="qf" data-product="${esc(p.id)}"><h2>Tell us what you pack</h2><p>Three short answers. They open as a ready WhatsApp message.</p>
+  <label>Product to pack<input name="pack" placeholder="Name of your product"></label>
+  <div class="qf-2"><label>Pack size<input name="size" placeholder="In g, kg or ml"></label><label>Output needed<input name="output" placeholder="Per hour or day"></label></div>
+  <button class="btn btn-wa lg wide" type="submit">${waIcon()} Send on WhatsApp</button>
+  <button class="qf-alt enq" type="button" data-product="${esc(p.id)}">Or fill the enquiry form</button></form>`;
 
 V.p = pid => {
   const p = P[pid]; if (!p) return V.notfound();
   const c = CAT[p.category];
-  const specs = specList(p), groups = specGroups(p), figs = keyFigs(p);
-  const rel = photoFirst(catProducts(c).filter(x => x.id !== pid)).slice(0, 4);
-  const rich = !!(p.images && p.images.length);
+  const specs = specList(p), groups = specGroups(p), figs = keyFigs(p), chipsT = typeChips(p, figs);
   const desc = p.description && p.description.length ? p.description : null;
   const feats = p.optionalFeatures || [], apps = p.applications || [];
-  const hl = p.highlights || [], proc = p.process || [], mats = p.materials || [];
-  const has = { 'pv-over': !!(desc || hl.length || proc.length), 'pv-spec': true, 'pv-opts': feats.length > 0, 'pv-apps': apps.length > 0, 'pv-buy': true, 'pv-faq': true };
+  const hl = p.highlights || [], proc = p.process || [], works = worksWith(p), inds = catIndustries(c);
+  const cmp = compareSet(p);
+  const others = photoFirst(catProducts(c).filter(x => x.id !== pid)), notCmp = others.filter(x => !cmp || !cmp.list.includes(x));
+  const rel = (notCmp.length > 1 ? notCmp : others).slice(0, 4);
+  const plain = x => esc(x.replace(/\.$/, ''));
+  const wide = pvWide.matches;
+  /* [id, icon, title, short note, html, open on phones]; an empty html drops the panel */
+  const panels = [
+    ['pv-spec', 'layers', 'Specifications', '', specs.length
+      ? groups.map(([t, rows]) => `<div class="pv-tbl">${t ? `<h3>${esc(t)}</h3>` : ''}<table class="spec"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>`).join('')
+        + '<p class="note">Specifications as listed by Global Pack Machinery. They can change with your requirement and the options you pick.</p>'
+      : `<p>Specifications for this machine are shared on request, matched to your product and output. You can ask the team for:</p><ul class="pp-tags">${askPoints(p).map(k => `<li>${esc(k)}</li>`).join('')}</ul>
+        <a class="btn btn-wa pp-btn" href="${esc(waText(`Hi, please share the specifications of the ${p.name}: ${askPoints(p).join(', ')}.`))}" target="_blank" rel="noopener">${waIcon()} Ask for specifications</a>`, true],
+    ['pv-over', 'file', desc ? 'Overview' : 'Where it fits', '', (desc ? `<div class="pd-desc">${desc.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : '')
+      + (hl.length ? `<h3>Built with</h3><ul class="pp-hl">${hl.map(([i, t]) => `<li>${ui(i)}${esc(t)}</li>`).join('')}</ul>` : '')
+      + (proc.length ? `<h3>How it works</h3><ol class="pp-num">${proc.map(t => `<li><span>${esc(t)}</span></li>`).join('')}</ol>` : '')
+      + (works.length > 1 ? `<h3>Works with</h3><ul class="pp-tags">${works.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : '')
+      + (inds.length ? `<h3>Industries that use ${esc(shortName(c.name).toLowerCase())} machines</h3><ul class="pp-hl">${inds.map(([i, t]) => `<li>${ui(i)}${esc(t)}</li>`).join('')}</ul>` : ''), false],
+    ['pv-opts', 'plus', 'Options you can add', String(feats.length), feats.length ? `<ul class="pp-list">${feats.map(x => `<li>${ui('plus')}${plain(x)}</li>`).join('')}</ul>` : '', false],
+    ['pv-apps', 'pouch', 'Used for packing', String(apps.length), apps.length ? `<ul class="pp-list two">${apps.map(x => `<li>${ui('check')}${plain(x)}</li>`).join('')}</ul>` : '', false],
+    ['pv-buy', 'hand', 'How to buy', '4 steps', `<ol class="pp-num">${STEPS.map(([, t, d]) => `<li><span><b>${esc(t)}</b>${esc(d)}</span></li>`).join('')}</ol>`, false]
+  ].filter(x => x[4]);
+  const has = id => panels.some(x => x[0] === id) || id === 'pv-faq' || (id === 'pv-cmp' && !!cmp);
   track('product_view', { product: pid });
-  return `<section class="phead slim"><div class="wrap">${crumbs([['#home', 'Home'], ['#products', 'Products'], ['#c-' + c.id, c.name], ['', p.name]])}</div></section>
+  return `<section class="phead slim"><div class="wrap">${crumbs([['#home', 'Home'], ['#products', 'Products'], ['#c-' + c.id, c.name], ['', p.name]])}<a class="pv-back" href="#c-${esc(c.id)}">${ui('left')}${esc(c.name)}</a></div></section>
   <section class="wrap pd pv-top">
-    <div class="pd-media">${rich ? gallery(p) : `<div class="pd-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" width="640" height="480">` : ph(c.icon, true)}</div>`}${p.ai ? '<p class="pd-note">Representative image. The actual machine may differ.</p>' : ''}</div>
+    <div class="pv-print">${wmark('')}<span>Vasai East, Maharashtra<br>${esc(PHONE_TXT)}<br>${esc(CO.email)}</span></div>
+    <div class="pd-media">${p.image ? gallery(p) + (p.ai ? '<p class="pd-rep">Representative image. The actual machine may differ.</p>' : '') : `<div class="pd-img">${ph(c.icon, true)}</div>`}</div>
     <div class="pd-t pv-buybox">
-      <a class="pv-cat" href="#c-${esc(c.id)}">${ui(c.icon)}${esc(c.name)}</a>
+      <div class="pv-meta">${p.model ? `<span class="pv-chip">Model <b>${esc(p.model)}</b></span>` : ''}${chipsT.map(t => `<span class="pv-chip">${esc(t)}</span>`).join('')}<span class="pv-chip">${ui('factory')}Made in Vasai</span></div>
       <h1>${esc(p.name)}</h1>
-      <div class="pv-meta">${p.model ? `<span class="pv-chip">Model <b>${esc(p.model)}</b></span>` : ''}<span class="pv-chip">${ui('factory')}Made in Vasai</span><span class="pv-chip pv-rate">${ui('star')}Google ${esc(gR.score)}/5</span></div>
       <p class="pv-sum">${esc(pSummary(p))}${desc ? ` <button type="button" class="pv-more" data-go="pv-over">Read more</button>` : ''}</p>
-      ${figs.length ? `<dl class="pv-figs">${figs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+      ${figs.length ? `<dl class="pv-figs">${figs.map(([k, v]) => `<div>${ui(figIcon(k))}<dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
       <div class="pv-cta">
-        <p class="pv-price">${ui('chat')}<span><b>Price on request</b>Quoted for your product, pack size and options.</span></p>
-        <div class="pv-acts"><button class="btn pv-quote lg enq" type="button" data-product="${esc(p.id)}">Get Best Quote ${ui('arrow')}</button><a class="btn btn-wa lg" href="${esc(waFor(p.name))}" target="_blank" rel="noopener">${waIcon()} WhatsApp</a><a class="btn btn-line lg icon-only pv-call" href="${TEL}" aria-label="Call ${esc(PHONE_TXT)}">${ui('phone')}</a></div>
-        <div class="pv-sub"><button type="button" class="pv-link" data-go="pv-spec">${ui('layers')}Full specifications</button>${specs.length ? `<button type="button" class="pv-link" data-print>${ui('file')}Save spec sheet (PDF)</button>` : ''}</div>
+        <div class="pv-acts"><button class="btn pv-quote lg enq" type="button" data-product="${esc(p.id)}">Get a quote ${ui('arrow')}</button><a class="btn btn-wa lg" href="${esc(waFor(p.name))}" target="_blank" rel="noopener">${waIcon()} WhatsApp</a>
+        <a class="btn btn-line" href="${TEL}">${ui('phone')} Call us</a>${specs.length ? `<button type="button" class="btn btn-line" data-print>${ui('file')} Spec sheet</button>` : `<button type="button" class="btn btn-line" data-go="pv-spec">${ui('layers')} Specifications</button>`}</div>
+        <p class="pv-price"><b>Price on request.</b> Quoted for your product, pack size and options.</p>
       </div>
-      <p class="pv-print">Global Pack Machinery, Vasai East. ${esc(PHONE_TXT)}, ${esc(CO.email)}</p>
-      <ul class="pv-assure"><li>${ui('tune')}<span>Built to your <br>pack size</span></li><li>${ui('wrench')}<span>Repair and <br>maintenance</span></li><li>${ui('globe')}<span>India and <br>export supply</span></li></ul>
+      <ul class="pv-assure"><li>${ui('tune')}Built to your pack size</li><li>${ui('wrench')}Repair and maintenance</li><li>${ui('globe')}India and export supply</li></ul>
     </div>
   </section>
 
   <nav class="pv-tabs" aria-label="Sections of this page"><div class="wrap pv-tabs-in">
-    <div class="pv-tl">${TABS.filter(([id]) => has[id]).map(([id, t], k) => `<button type="button" data-go="${id}"${k ? '' : ' class="on"'}>${t}</button>`).join('')}</div>
-    <div class="pv-tr"><b>${esc(p.name)}</b><button class="btn pv-quote sm enq" type="button" data-product="${esc(p.id)}">Get a Quote</button></div>
+    <div class="pv-tl">${TABS.filter(([id]) => has(id)).map(([id, t], k) => `<button type="button" data-go="${id}"${k ? '' : ' class="on"'}>${id === 'pv-over' && !desc ? 'Where it fits' : t}</button>`).join('')}</div>
+    <div class="pv-tr"><b>${esc(p.name)}</b><button class="btn pv-quote sm enq" type="button" data-product="${esc(p.id)}">Get a quote</button></div>
   </div></nav>
 
-  ${has['pv-over'] ? `<section class="sec pv-sec" id="pv-over"><div class="wrap pv-over">
-    <div class="pv-ot">${head('Overview', 'About the ' + p.name, '', 'left')}
-      ${desc ? `<div class="pd-desc">${desc.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}
-      ${mats.length ? `<div class="pv-mats"><b>Works with</b><div>${mats.map(m => `<span>${esc(m)}</span>`).join('')}</div></div>` : ''}</div>
-    <div class="pv-or">
-      ${hl.length ? `<div class="pv-hl"><h3>Built with</h3><ul>${hl.map(([i, t]) => `<li><span>${ui(i)}</span>${esc(t)}</li>`).join('')}</ul></div>` : ''}
-      ${proc.length ? `<div class="pv-proc"><h3>How it works</h3><ol>${proc.map((t, k) => `<li><i>${k + 1}</i><span>${esc(t)}</span></li>`).join('')}</ol></div>` : ''}
-    </div></div></section>` : ''}
-
-  <section class="sec tint pv-sec" id="pv-spec"><div class="wrap pv-sg">
-    <div class="pv-specs">${head('Specifications', 'Technical details', p.model ? 'Model ' + p.model : '', 'left')}
-      ${specs.length ? groups.map(([t, rows]) => `<div class="pv-tbl">${t ? `<h3>${esc(t)}</h3>` : ''}<table class="spec"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>`).join('')
-        + `<p class="note">Specifications as listed by Global Pack Machinery. They can change with your requirement and the options you pick.</p>`
-        : `<div class="ask"><span class="ai">${ui('chat')}</span><div><b>Specifications on request</b><p>The team shares the full specifications for this model, matched to your product and output.</p><a class="btn btn-wa sm" href="${esc(waText(`Hi, please share the specifications of the ${p.name}.`))}" target="_blank" rel="noopener">${waIcon()} Ask on WhatsApp</a></div></div>`}
-    </div>
-    <aside class="pv-form">${formHTML(p.id, 'Get a quote for this machine')}
-      <div class="pv-talk"><span>Prefer to talk?</span><a href="${TEL}">${ui('phone')}${esc(PHONE_TXT)}</a><a class="wa" href="${esc(waFor(p.name))}" target="_blank" rel="noopener">${waIcon()}WhatsApp</a></div></aside>
+  <section class="tint pv-body"><div class="wrap pv-grid">
+    <div class="pv-panels">${panels.map(([id, icon, title, note, body, open]) => `<details class="pp" id="${id}"${open || wide ? ' open' : ''}><summary><span class="pp-i">${ui(icon)}</span><h2>${esc(title)}</h2>${note ? `<small>${esc(note)}</small>` : ''}${ui('down', 'pp-ch')}</summary><div class="pp-b">${body}</div></details>`).join('')}</div>
+    <aside class="pv-form">${formHTML(p.id, 'Get a quote for this machine')}${quickForm(p)}</aside>
   </div></section>
 
-  ${feats.length || apps.length ? `<section class="sec pv-sec pv-oa-sec"><div class="wrap pv-oa${feats.length && apps.length ? '' : ' one'}">
-    ${feats.length ? `<div id="pv-opts" class="pv-box">${head('Options', 'Add-ons you can choose', '', 'left')}<ul class="pv-addons">${feats.map(x => `<li><span>${ui('plus')}</span>${esc(x.replace(/\.$/, ''))}</li>`).join('')}</ul></div>` : ''}
-    ${apps.length ? `<div id="pv-apps" class="pv-box">${head('Applications', 'Used for packing', '', 'left')}<ul class="pv-apps">${apps.map(x => `<li>${ui('check')}${esc(x.replace(/\.$/, ''))}</li>`).join('')}</ul></div>` : ''}
-  </div></section>` : ''}
+  ${cmp ? `<section class="sec pv-cmp" id="pv-cmp"><div class="wrap">${head('Compare', 'Compare with similar machines', '', 'left')}${compareTable(cmp)}</div></section>` : ''}
 
-  <section class="sec tint pv-sec" id="pv-buy"><div class="wrap">${head('How to buy', 'From your first message to dispatch', 'Four simple steps. Talk to the team at any step.')}${steps()}</div></section>
-
-  <section class="sec pv-sec" id="pv-faq"><div class="wrap pv-fq">
+  <section class="sec${cmp ? ' tint' : ''}" id="pv-faq"><div class="wrap pv-fq">
     <div>${head('FAQ', 'Questions buyers ask', '', 'left')}<div class="pv-ask"><b>Still have a question?</b><p>Ask the team on WhatsApp. Send a photo of your pack for a quicker answer.</p><a class="btn btn-wa" href="${esc(waFor(p.name))}" target="_blank" rel="noopener">${waIcon()} Ask on WhatsApp</a></div></div>
     ${faqList(pFaq(p, feats))}</div></section>
 
-  ${rel.length ? `<section class="sec tint"><div class="wrap">${head('Same category', 'Related machines')}<div class="pgrid four">${rel.map(card).join('')}</div></div></section>` : ''}`;
+  ${rel.length ? `<section class="sec${cmp ? '' : ' tint'} pv-rel"><div class="wrap"><div class="rel-h">${head('Same category', 'Related machines', '', 'left')}<a class="tlink" href="#c-${esc(c.id)}">View all ${c.products.length} ${ui('arrow')}</a></div><div class="rel-row">${rel.map(relCard).join('')}</div></div></section>` : ''}`;
 };
 /* section bar: scroll to a section, highlight the one in view, print the spec sheet */
 const hdrH = () => ($('#hdr') || {}).offsetHeight || 70;
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]');
-  if (g) { const t = document.getElementById(g.dataset.go); if (t) { const bar = $('.pv-tabs'); window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - hdrH() - (bar ? bar.offsetHeight : 0) + 2, behavior: 'smooth' }); } return; }
+  if (g) { const t = document.getElementById(g.dataset.go); if (t) { if (t.tagName === 'DETAILS') t.open = true; const bar = $('.pv-tabs'); window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - hdrH() - (bar ? bar.offsetHeight : 0) + 2, behavior: 'smooth' }); } return; }
   if (e.target.closest('[data-print]')) window.print();
+});
+/* panels: accordion on phones, all open on desktop and on the printed spec sheet */
+const pvWide = matchMedia('(min-width:901px)');
+const openPanels = () => $$('.pp').forEach(d => { d.open = true; });
+pvWide.addEventListener('change', e => { if (e.matches) openPanels(); });
+window.addEventListener('beforeprint', openPanels);
+/* quick enquiry: three short answers become one WhatsApp message */
+document.addEventListener('submit', e => {
+  const f = e.target.closest('.qf'); if (!f) return;
+  e.preventDefault();
+  const rows = [['Product to pack', f.pack.value], ['Pack size', f.size.value], ['Output needed', f.output.value]].filter(([, v]) => v.trim());
+  track('quick_enquiry', { product: f.dataset.product });
+  window.open(waText(`Hi, I am interested in the ${P[f.dataset.product].name}.${rows.map(([k, v]) => `\n${k}: ${v.trim()}`).join('')}\nPlease share price and details.`), '_blank', 'noopener');
 });
 let pvObs = null;
 function pvWatch() {
@@ -601,6 +661,7 @@ function galShow(g, i) {
   const p = P[g.dataset.gal], imgs = pImages(p), n = imgs.length;
   i = (i + n) % n; g.dataset.i = i;
   const m = $('.pd-main', g); m.src = imgs[i]; m.alt = photoAlt(p, i, n);
+  const ct = $('.pd-count b', g); if (ct) ct.textContent = i + 1;
   $('.pd-open', g).setAttribute('aria-label', 'Enlarge photo: ' + photoAlt(p, i, n));
   $$('.pd-th', g).forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-current', String(k === i)); });
 }
@@ -610,6 +671,7 @@ function lbShow(i) {
   lbImg.src = imgs[LB.i]; lbImg.alt = photoAlt(LB.p, LB.i, n);
   lbCap.textContent = n > 1 ? `${LB.p.name} \u00b7 ${LB.i + 1} / ${n}` : LB.p.name;
   lb.classList.toggle('single', n < 2);
+  lb.classList.toggle('rep', !!LB.p.ai);
 }
 function lbOpen(g) {
   LB.p = P[g.dataset.gal]; LB.g = g;
