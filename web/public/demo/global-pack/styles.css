@@ -1117,3 +1117,12 @@ h1,h2,h3,h4{color:var(--navy)}
 /* v22: form boxes stay white with the soft border */
 .fgrid input,.fgrid select,.fgrid textarea{background:#fff}
 .pf input{color:var(--ink)}
+
+/* v24: the client's sharp machine photos in the banner: larger, and in front of the light layer so no part looks faded */
+.hc-glow{display:none}
+.hc-img{z-index:3;height:88%;max-width:620px;max-height:440px}
+@media (max-width:1100px){.hc-img{width:42%}}
+@media (max-width:760px){
+  .hc-img{right:5%;width:90%;height:260px;max-height:260px;object-position:center bottom}
+  .hero-classic .hero-in{padding-bottom:286px}
+}
