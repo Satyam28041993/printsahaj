@@ -245,7 +245,7 @@ $('#mCall').href = TEL; $('#mWa').href = WA;
 const cols = 4, per = Math.ceil(C.categories.length / cols);
 $('#menu').innerHTML = `<div class="wrap mega"><div class="mg-cols">${[...Array(cols)].map((_, k) => `<div>${C.categories.slice(k * per, k * per + per).map(c => `<a href="#c-${esc(c.id)}"><span class="mi">${ui(c.icon)}</span><span>${esc(c.name)}<small>${c.products.length} machines</small></span></a>`).join('')}</div>`).join('')}</div>
   <div class="mg-side"><b>Need help choosing?</b><p>Share your product and pack size. The team will suggest the right machine.</p>
-  <a class="btn btn-pri sm" href="#products">View all ${C.products.length} machines</a><a class="btn btn-wa sm" href="${esc(waText('Hi, please help me choose a packaging machine.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp</a></div></div>`;
+  <a class="btn btn-blue sm" href="#products">View all ${C.products.length} machines</a><a class="btn btn-wa sm" href="${esc(waText('Hi, please help me choose a packaging machine.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp</a></div></div>`;
 const dd = $('#dd'), ddBtn = $('#ddBtn');
 const setDD = open => { dd.classList.toggle('open', open); ddBtn.setAttribute('aria-expanded', String(open)); };
 ddBtn.addEventListener('click', e => { e.preventDefault(); setDD(!dd.classList.contains('open')); });
@@ -258,7 +258,7 @@ drawer.innerHTML = `<div class="dr-in"><div class="dr-top">${LOGO}<button class=
   <nav aria-label="Mobile"><a href="#home">Home</a><a href="#about">About Us</a>
   <details><summary>Products<span>${ui('down')}</span></summary><div class="dr-cats"><a href="#products" class="all">All ${C.products.length} machines</a>${C.categories.map(c => `<a href="#c-${esc(c.id)}">${ui(c.icon)}${esc(c.name)}</a>`).join('')}</div></details>
   <a href="#industries">Industries</a><a href="#contact">Contact</a></nav>
-  <div class="dr-cta"><a class="btn btn-pri wide" href="${TEL}">${ui('phone')} Call ${esc(PHONE_TXT)}</a><a class="btn btn-wa wide" href="${WA}" target="_blank" rel="noopener">${waIcon()} WhatsApp us</a></div></div>`;
+  <div class="dr-cta"><a class="btn btn-blue wide" href="${TEL}">${ui('phone')} Call ${esc(PHONE_TXT)}</a><a class="btn btn-wa wide" href="${WA}" target="_blank" rel="noopener">${waIcon()} WhatsApp us</a></div></div>`;
 function closeDrawer() { drawer.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); document.body.classList.remove('dlock'); }
 burger.addEventListener('click', () => { drawer.classList.add('open'); burger.setAttribute('aria-expanded', 'true'); document.body.classList.add('dlock'); });
 drawer.addEventListener('click', e => { if (e.target === drawer || e.target.closest('#drClose') || e.target.closest('.dr-in nav a')) closeDrawer(); });
@@ -303,7 +303,7 @@ const ratingsBand = () => `<section class="sec ratings"><div class="wrap">
 const enquiryBand = (pid = '') => `<section class="sec enq-band" id="enquire"><div class="wrap eb-in">
   ${formHTML(pid, 'Get a quote')}
   <div class="eb-r">${head("Let's talk", 'Tell us what you pack', 'Share your product, pack size and output. The team will suggest the right machine and send a quote.', 'left')}
-    <div class="eb-acts"><a class="btn btn-pri" href="${TEL}">${ui('phone')} ${esc(PHONE_TXT)}</a><a class="btn btn-wa" href="${esc(waText('Hi, I would like a quote for a packaging machine.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp us</a></div>
+    <div class="eb-acts"><a class="btn btn-blue" href="${TEL}">${ui('phone')} ${esc(PHONE_TXT)}</a><a class="btn btn-wa" href="${esc(waText('Hi, I would like a quote for a packaging machine.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp us</a></div>
     ${contactList()}</div></div></section>`;
 
 /* Popular categories: four design options shown one under another, for the client to pick one (Dec 2026). */
@@ -332,11 +332,11 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-flip
 const statsBand = () => { const yrs = new Date().getFullYear() - CO.established;
   const st = [[yrs + '+', 'Years building machines', 'Since ' + CO.established + ' in Vasai East'], [String(C.products.length), 'Machines in the range', C.categories.length + ' categories'], [gR.score + '/5', 'Google rating', gR.count.replace(' on Google Maps', '')], [String(CO.exports.length), 'Export countries', CO.exports.slice(0, 2).join(', ') + ' and more']];
   return `<section class="hm-stats" aria-label="Global Pack Machinery in numbers"><div class="wrap hm-st">${st.map(([n, t, d]) => `<div><b>${esc(n)}</b><span>${esc(t)}</span><small>${esc(d)}</small></div>`).join('')}</div></section>`; };
-const industriesHome = () => `<section class="sec hm-ind-sec"><div class="wrap">
+const industriesHome = () => `<section class="sec tint hm-ind-sec"><div class="wrap">
   <div class="fm-head"><div><span class="fm-kick">Industries we serve</span><h2>Machines for what you pack</h2></div><a class="fm-all" href="#industries">See all industries ${ui('arrow')}</a></div>
   <div class="hm-ind">${INDUSTRIES.map(([i, t, d, cats]) => `<article class="hm-ic"><span class="hm-ii">${ui(i)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p>
     <div class="hm-il">${cats.map(id => CAT[id]).filter(Boolean).map(c => `<a href="#c-${esc(c.id)}">${esc(shortName(c.name))}</a>`).join('')}</div></article>`).join('')}</div></div></section>`;
-const howHome = () => `<section class="sec tint hm-how"><div class="wrap">
+const howHome = () => `<section class="sec hm-how"><div class="wrap">
   <div class="fm-head"><div><span class="fm-kick">How we work</span><h2>From your requirement to a running machine</h2></div><a class="fm-all" href="#enquire" data-scroll>Start with a quote ${ui('arrow')}</a></div>
   ${steps('home')}</div></section>`;
 const HOME_FAQ = [
@@ -383,7 +383,7 @@ V.home = () => `
 
   ${howHome()}
 
-  <section class="sec who"><div class="wrap who-in">
+  <section class="sec tint who"><div class="wrap who-in">
     <div class="who-t">${head('Who we are', 'Packaging machines, made in Vasai since ' + CO.established, '', 'left')}
       <p class="lead">Global Pack Machinery is a manufacturer, trader, exporter and supplier of packaging machinery, run by its proprietor ${esc(CO.proprietor)} from Shivam Industrial Estate, Vasai East.</p>
       <a class="tlink" href="#about">More about us ${ui('arrow')}</a></div>
@@ -669,11 +669,11 @@ V.about = () => {
 
 V.contact = () => pageHead('Contact Global Pack Machinery', 'Call, WhatsApp or visit our works in Vasai East.', [['#home', 'Home'], ['', 'Contact']]) +
   `<section class="sec"><div class="wrap con">
-    <div class="con-l"><div class="eb-acts"><a class="btn btn-pri" href="${TEL}">${ui('phone')} ${esc(PHONE_TXT)}</a><a class="btn btn-wa" href="${WA}" target="_blank" rel="noopener">${waIcon()} WhatsApp us</a></div>${contactList()}
+    <div class="con-l"><div class="eb-acts"><a class="btn btn-blue" href="${TEL}">${ui('phone')} ${esc(PHONE_TXT)}</a><a class="btn btn-wa" href="${WA}" target="_blank" rel="noopener">${waIcon()} WhatsApp us</a></div>${contactList()}
       <a class="insta" href="${IG}" target="_blank" rel="noopener">${ui('insta')}@${esc(CO.instagram)}</a></div>
     ${formHTML('', 'Send your requirement')}</div></section>
   <section class="sec tint map-sec"><div class="wrap">${head('Find us', 'Shivam Industrial Estate, Vasai East')}${mapBox()}
-    <div class="center"><a class="btn btn-pri" href="${DIRECTIONS}" target="_blank" rel="noopener">${ui('nav')} Get directions</a></div></div></section>`;
+    <div class="center"><a class="btn btn-blue" href="${DIRECTIONS}" target="_blank" rel="noopener">${ui('nav')} Get directions</a></div></div></section>`;
 
 V.notfound = () => `<div class="wrap empty-page"><h1>Page not found</h1><p>This page does not exist.</p><a class="btn btn-pri" href="#home">Go to home</a></div>`;
 
