@@ -847,17 +847,16 @@ V.notfound = () => `<div class="wrap empty-page"><h1>Page not found</h1><p>This 
 /* ---------- footer ---------- */
 const TOP = FEAT_CATS.slice(0, 8);
 $('#foot').innerHTML = `<div class="wrap ft">
-  <div class="ft-a"><a class="logo light" href="#home" aria-label="Global Pack Machinery home">${LOGO}</a>
-    <p>Manufacturer, trader, exporter and supplier of packaging machines in Vasai East since ${CO.established}.</p>
-    <div class="ft-soc"><a href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp">${waIcon()}</a><a href="${IG}" target="_blank" rel="noopener" aria-label="Instagram">${ui('insta')}</a><a href="mailto:${esc(CO.email)}" aria-label="Email">${ui('mail')}</a></div></div>
-  <div class="ft-c"><h4>Top categories</h4><div class="ft-cats">${TOP.map(c => `<a href="#c-${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div></div>
-  <div class="ft-q"><h4>Quick links</h4><a href="#home">Home</a><a href="#about">About Us</a><a href="#products">All Machines</a><a href="#industries">Industries</a><a href="#contact">Contact</a></div>
-</div><div class="wrap ft-con"><h4>Contact</h4><ul>
-  <li>${ui('pin')}<span>${CO.address.map(esc).join(', ')}</span></li>
-  <li><a href="${TEL}">${ui('phone')}${esc(PHONE_TXT)}</a></li>
-  <li><a href="${WA}" target="_blank" rel="noopener">${waIcon()}WhatsApp</a></li>
-  <li><a href="mailto:${esc(CO.email)}">${ui('mail')}${esc(CO.email)}</a></li>
-  <li>${ui('clock')}<span>${esc(CO.hours)}</span></li></ul></div><div class="fbot"><div class="wrap"><span>&copy; 2026 Global Pack Machinery</span><span class="credit">Website by <a href="https://printsahaj.com/" target="_blank" rel="noopener">PrintSahaj</a></span></div></div>`;
+  <div class="ft-c"><h4>Top categories</h4><div class="ft-cols">${TOP.map(c => `<a href="#c-${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div></div>
+  <i class="ft-sep"></i>
+  <div class="ft-q"><h4>Quick links</h4><div class="ft-cols"><a href="#home">Home</a><a href="#about">About Us</a><a href="#products">All Machines</a><a href="#industries">Industries</a><a href="#contact">Contact</a></div></div>
+</div><div class="ft-blue"><div class="wrap ft">
+  <div class="ft-l"><a class="logo light" href="#home" aria-label="Global Pack Machinery home">${LOGO}</a></div>
+  <i class="ft-sep"></i>
+  <address><h4>Address</h4><span class="ft-i">${ui('pin')}<span>${CO.address.map(esc).join(', ')}</span></span></address>
+  <i class="ft-sep"></i>
+  <div class="ft-t"><h4>Contact</h4><div class="ft-cols"><a href="${TEL}">${ui('phone')}${esc(PHONE_TXT)}</a><a href="${WA}" target="_blank" rel="noopener">${waIcon()}WhatsApp</a><a href="mailto:${esc(CO.email)}">${ui('mail')}${esc(CO.email)}</a><a href="${IG}" target="_blank" rel="noopener">${ui('insta')}Instagram</a><span class="ft-i">${ui('clock')}${esc(CO.hours)}</span></div></div>
+</div><div class="fbot"><div class="wrap"><span>&copy; 2026 Global Pack Machinery</span><span class="credit">Website by <a href="https://printsahaj.com/" target="_blank" rel="noopener">PrintSahaj</a></span></div></div></div>`;
 
 let timer = null;
 function startSlider() {
