@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sample clinic website by PrintSahaj</title>
+<meta name="description" content="Sample demo by PrintSahaj: a clinic website with a three-language rate card, patient rights charter, doctor details and complaint register.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="See your clinic's website: sample demo by PrintSahaj">
+<meta property="og:description" content="Rate card and 11 patient rights in English, मराठी and हिंदी. Sample demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@600;700;800&family=Mukta:wght@400;600;700&display=swap">
+<style>
+/* Clinic colours change with ?type= (see body[data-type] below) */
+:root{--main:#0b4f8a;--deep:#08355e;--sky:#d6e8f7;--wall:#fdf6e6;--accent:#ffcf3f;--ink:#17202a;--soft:#4c5966;--line:#d5dbe1;--ps:#08090b;--cyan:#00aeef;color-scheme:light}
+body[data-type=dental]{--main:#006a75;--deep:#00464e;--sky:#d0eeee}
+body[data-type=hospital]{--main:#8a1c3a;--deep:#5e1027;--sky:#f8dfe2}
+body[data-type=lab]{--main:#4b3a99;--deep:#31256b;--sky:#e4dff8}
+body[data-type=ayush]{--main:#2f6428;--deep:#1e441a;--sky:#e0eed2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Mukta,"Nirmala UI","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,.sign,.name{font-family:"Anek Devanagari",Mukta,"Nirmala UI",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(28px,4vw,40px);font-weight:700}
+h3{font-size:20px;font-weight:700}
+p{margin:0;max-width:66ch}
+a{color:var(--main)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(18px,4vw)}
+section{padding-block:clamp(44px,7vw,84px)}
+.head{display:grid;gap:10px;margin-bottom:28px}
+.soft{color:var(--soft)}
+.note{font-size:15px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 20px;border:2px solid var(--main);border-radius:8px;background:var(--main);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;text-align:center;line-height:1.25}
+.btn.line{background:#fff;color:var(--main)}
+.sample{display:inline-block;background:var(--accent);color:#221a00;font-size:14px;font-weight:700;padding:2px 10px;border-radius:4px;justify-self:start}
+
+/* PrintSahaj strips: always near-black, so they never look like part of the clinic */
+.ribbon{background:var(--ps);color:#fff;font-size:14px;line-height:1.45;padding-block:9px}
+.ribbon .wrap{display:grid;gap:8px}
+.types{display:flex;gap:6px;overflow-x:auto;align-items:center;scrollbar-width:none}
+.types button{flex:none;min-height:44px;padding:4px 14px;border-radius:99px;border:1px solid #555b63;background:none;color:#fff;cursor:pointer}
+.types button[aria-pressed=true]{background:#fff;color:#000;font-weight:700}
+.bar{position:fixed;inset:auto 0 0;z-index:9;background:var(--ps);color:#fff;border-top:3px solid var(--cyan);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.bar p{font-size:15px;line-height:1.3;font-weight:600}
+.bar small{display:block;font-size:13px;font-weight:400;color:#c3c9d0}
+.go{flex:none;display:inline-flex;align-items:center;min-height:46px;padding:6px 18px;border-radius:8px;background:var(--cyan);color:#001722;font-weight:700;text-decoration:none}
+
+header{position:sticky;top:0;z-index:8;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:9px}
+.name{padding-top:4px;font-size:18px;line-height:1.4;font-weight:700;color:var(--deep);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lang{flex:none;display:flex;border:2px solid var(--main);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:#fff;color:var(--main);min-height:44px;min-width:44px;padding:0 9px;font-weight:700;font-size:15px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--main);color:#fff}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px 24px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;min-height:46px;display:flex;align-items:center;font-weight:600;text-decoration:none;color:var(--ink)}
+
+.hero{background:var(--sky);padding-block:26px 0}
+.hero .wrap{display:grid;gap:26px}
+.shop{align-self:end}
+.sign{background:var(--main);color:#fff;border:5px solid var(--deep);border-radius:8px 8px 0 0;padding:16px 16px 13px;text-align:center;font-weight:800;font-size:clamp(25px,4.1vw,42px)}
+.sign small{display:block;font:600 16px/1.35 Mukta,"Nirmala UI",sans-serif;margin-top:6px}
+.shop svg{display:block;width:100%;height:auto}
+.shop svg a{cursor:pointer}
+.pitch{display:grid;gap:16px;align-content:center;padding-bottom:34px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.toast{background:#fff;border-radius:8px;padding:10px 14px;font-size:15px}
+@media(min-width:860px){.hero .wrap{grid-template-columns:5fr 6fr;gap:48px}.hero{padding-top:48px}.shop{order:2}.name{font-size:22px}}
+
+.svc{display:grid;gap:0 48px;list-style:none;margin:0;padding:0}
+.svc li{border-top:2px solid var(--main);padding:14px 0 22px}
+@media(min-width:700px){.svc{grid-template-columns:1fr 1fr}}
+
+.tint{background:var(--sky)}
+.two{display:grid;gap:32px}
+@media(min-width:900px){.two{grid-template-columns:7fr 5fr;gap:52px;align-items:start}}
+table{width:100%;border-collapse:collapse}
+.rates{background:#fff;border-radius:8px;overflow:hidden}
+.rates th{background:var(--main);color:#fff;text-align:start;padding:10px 16px}
+.rates td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.rates tr:last-child td{border:0}
+.rates :is(td,th):last-child{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rates td:last-child{font-weight:700}
+.tri{display:block}.tri+.tri{color:var(--soft);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.bill{background:#fff;padding:20px 20px 26px;filter:drop-shadow(0 3px 5px #0003);clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px))}
+.bill td{padding:6px 0;border-bottom:1px dashed #aab3bc;font-size:16px}
+.bill td:last-child{text-align:end;white-space:nowrap;padding-inline-start:12px;font-variant-numeric:tabular-nums}
+.bill tr:last-child td{border:0;font-weight:700;font-size:19px}
+.rules{margin:22px 0 0;padding-inline-start:20px;display:grid;gap:8px}
+
+.cert{border:3px double var(--main);outline:1px solid var(--main);outline-offset:5px;margin:6px;padding:24px 20px;text-align:center;display:grid;gap:8px;justify-items:center}
+.cert .sample{justify-self:center}
+dl{margin:0}
+.docs{display:grid;gap:22px}
+.doc{display:grid;grid-template-columns:72px 1fr;gap:16px;border-bottom:1px solid var(--line);padding-bottom:22px}
+.doc svg{width:72px;height:84px;border-radius:8px;background:var(--sky)}
+.doc dl{display:grid;gap:2px;margin-top:4px}
+dt{font-size:14px;color:var(--soft)}dd{margin:0 0 6px;font-weight:600}
+
+.rights{background:var(--deep);color:#fff}
+.rights .soft,.rights .note{color:#e3e9ef}
+.rights ol{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;gap:0 48px}
+@media(min-width:800px){.rights ol{grid-template-columns:1fr 1fr}}
+.rights li{counter-increment:r;display:grid;grid-template-columns:54px 1fr;padding:16px 0;border-top:1px solid #ffffff4d}
+.rights li::before{content:counter(r);font:800 32px/1 "Anek Devanagari",sans-serif;color:var(--accent)}
+.rights h3{margin-bottom:3px}
+.rights .tri+.tri{color:#e3e9ef;margin-top:10px}
+.rights .btn{background:#fff;color:var(--deep);border-color:#fff}
+
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:600}
+input,textarea{width:100%;min-height:48px;padding:9px 12px;border:1.5px solid #75818d;border-radius:8px;background:#fff;font-size:17px;font-weight:400}
+textarea{min-height:104px;resize:vertical}
+.entry{border:2px solid var(--main);border-radius:8px;padding:16px;margin-top:16px;display:grid;gap:4px;background:#fff}
+.sos{background:var(--accent);color:#221a00;padding-block:30px}
+.sos a{color:inherit;font-weight:700}
+.sos .wrap{display:grid;gap:8px}
+
+.owner{background:var(--ps);color:#fff}
+.owner .soft,.owner .note{color:#c3c9d0}
+.owner a:not(.go){color:#7fd6f7}
+.need{list-style:none;margin:0 0 36px;padding:0}
+.need li{border-top:1px solid #3a4047;padding:14px 0;display:grid;gap:4px 28px}
+.need b{font-weight:600}
+.need span{font-size:15px;color:#c3c9d0}
+.need .web{color:#5fd0fa;font-weight:700}
+@media(min-width:760px){.need li{grid-template-columns:7fr 2fr 4fr;align-items:baseline}}
+.steps{list-style:none;margin:16px 0 28px;padding:0;display:grid;gap:18px}
+.steps li{border-top:4px solid var(--cyan);padding-top:10px}
+.steps b{display:block;font:700 21px/1.2 "Anek Devanagari",sans-serif}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.owner .note{margin-top:22px;max-width:82ch}
+footer{padding-block:26px;font-size:15px;color:var(--soft)}
+@media(max-width:420px){.lang button{padding:0 6px;font-size:14px;min-width:42px}.bar p{font-size:14px}.go{padding:6px 13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== PrintSahaj realistic upgrade ===== */
+:root{--radius:18px;--shadow:0 18px 40px -18px rgba(8,30,60,.35);--shadow-sm:0 6px 18px -10px rgba(8,30,60,.28)}
+body{background:#fbfcfd}
+img{max-width:100%}
+.pslogo{display:block;height:34px;width:auto;object-fit:contain;flex:none}
+
+/* top demo strip */
+.ribbon{padding-block:8px}
+.ribbon .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.ribbonBrand{display:flex;align-items:center;gap:10px;flex:none}
+.ribbonBrand .pslogo{height:26px}
+.ribbonBrand span{font-weight:700;font-size:14px;color:#fff;border-left:1px solid #3a4047;padding-left:10px;line-height:1.2}
+.ribbon p{flex:1 1 320px;color:#c9cfd6}
+.types{flex:none;max-width:100%}
+.types button{min-height:38px}
+
+/* header / navbar */
+header{background:rgba(255,255,255,.94);backdrop-filter:saturate(160%) blur(10px);box-shadow:0 1px 0 var(--line),0 6px 20px -16px rgba(8,30,60,.4);border-bottom:0}
+header .wrap{padding-block:10px;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:inherit}
+.brand .pslogo{height:40px}
+.brandText{display:grid;min-width:0;line-height:1.15}
+.name{padding-top:0;font-size:19px;line-height:1.2;color:var(--deep)}
+.brandSub{font-size:13px;color:var(--soft);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demoPill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 12px;border:1px solid var(--line);border-radius:99px;background:#f5f7f9;font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap}
+.demoPill .pslogo{height:20px}
+.headRight{display:flex;align-items:center;gap:10px;flex:none;margin-left:auto}
+nav{background:#fff}
+nav a{transition:color .15s}
+nav a:hover{color:var(--main)}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--sky) 70%,#fff) 0%,#fff 100%);padding-block:clamp(28px,5vw,64px) clamp(36px,5vw,72px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% auto;width:520px;height:520px;border-radius:50%;background:var(--sky);opacity:.55;filter:blur(10px);pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:30px;align-items:center}
+.pitch{padding-bottom:0;gap:18px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;justify-self:start;background:#fff;border:1px solid color-mix(in srgb,var(--main) 25%,#fff);color:var(--main);font-weight:700;font-size:14px;padding:5px 14px 5px 10px;border-radius:99px;box-shadow:var(--shadow-sm)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#19a463;box-shadow:0 0 0 3px #19a46333}
+h1{letter-spacing:-.01em}
+.pitch>p{font-size:18px;color:#33404d}
+.btn{border-radius:12px;box-shadow:0 8px 18px -10px color-mix(in srgb,var(--main) 70%,transparent);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.line{box-shadow:none;background:#fff}
+.btn.waBtn{background:#1fa855;border-color:#1fa855;color:#fff}
+.btn svg,.go svg{width:20px;height:20px;flex:none;margin-right:8px}
+.badges{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.badges li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);border:1px solid #fff;box-shadow:var(--shadow-sm);border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px;color:var(--deep)}
+.badges li svg{width:20px;height:20px;flex:none;color:var(--main)}
+.heroMedia{position:relative;margin:0}
+.photoFrame{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:var(--sky);aspect-ratio:16/10;border:6px solid #fff}
+.photoFrame picture,.photoFrame img{display:block;width:100%;height:100%}
+.photoFrame img{object-fit:cover;object-position:center}
+.floatCard{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px) saturate(150%);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:10px 14px;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
+.floatCard .fcIcon{flex:none;width:42px;height:42px;border-radius:12px;background:var(--main);display:grid;place-items:center;color:#fff}
+.floatCard .fcIcon svg{width:26px;height:26px}
+.floatCard .fcText{display:grid;min-width:0;line-height:1.2}
+.floatCard b{font-family:"Anek Devanagari",Mukta,sans-serif;font-size:18px;color:var(--deep);font-weight:700}
+.floatCard small{font-size:14px;color:var(--soft);font-weight:600}
+.trustChip{position:absolute;top:18px;right:18px;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:700;color:var(--deep);box-shadow:var(--shadow-sm)}
+.trustChip svg{width:18px;height:18px;color:#19a463}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,11fr) minmax(0,12fr);gap:56px}.heroMedia{order:2}}
+@media(max-width:899px){.photoFrame{aspect-ratio:4/3}}
+
+/* services cards */
+.svc{gap:18px}
+.svc li{border-top:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 22px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.svc li::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--main)}
+.svcIco{width:44px;height:44px;border-radius:12px;background:var(--sky);display:grid;place-items:center;color:var(--main);margin-bottom:12px}
+.svcIco svg{width:24px;height:24px}
+@media(min-width:700px){.svc{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.svc{grid-template-columns:repeat(4,1fr)}}
+
+/* rates */
+.tint{background:color-mix(in srgb,var(--sky) 55%,#fff)}
+.rates{border-radius:16px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.bill{border-radius:4px}
+
+/* doctors */
+.doc{grid-template-columns:120px 1fr;background:#fff;border:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
+.docPhoto{display:block;width:120px;aspect-ratio:4/5;object-fit:cover;object-position:top center;border-radius:14px;background:var(--sky)}
+.docPh{width:120px;aspect-ratio:4/5;border-radius:14px;background:var(--sky);display:grid;place-items:center;color:var(--main)}
+.docPh svg{width:64px;height:64px}
+.photoNote{font-size:13px;color:var(--soft);margin-top:2px}
+.cert{background:#fffdf6;border-radius:6px;box-shadow:var(--shadow-sm)}
+@media(max-width:420px){.doc{grid-template-columns:92px 1fr;gap:12px;padding:12px}.docPhoto,.docPh{width:92px}}
+
+/* complaints form card */
+#complaints form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+
+/* footer + sticky bar */
+footer{background:#0f1720;color:#c3c9d0;padding-block:34px}
+footer a{color:#e6eaee}
+.footBrand{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:12px;font-weight:600}
+.footBrand .pslogo{height:30px}
+.footBrand a.psLink{display:inline-flex;align-items:center}
+.bar .wrap{gap:12px}
+.barBrand{display:flex;align-items:center;gap:12px;min-width:0}
+.barBrand .pslogo{height:30px}
+.go{border-radius:10px;gap:0}
+@media(max-width:520px){
+  .brand .pslogo{height:32px}
+  .name{font-size:16px}
+  .brandSub{font-size:12px}
+  .demoPill{font-size:0;padding:4px 7px;gap:0}
+  .demoPill .pslogo{height:20px}
+  .barBrand .pslogo{height:26px}
+  .floatCard{left:12px;right:12px;bottom:12px;padding:8px 10px}
+  .floatCard b{font-size:16px}
+  .badges li{font-size:14px;padding:7px 10px}
+}
+
+/* fixes */
+.docPhoto{height:auto}
+.heroMedia{width:100%}
+.acts .btn{white-space:nowrap}
+@media(min-width:900px){.acts{flex-wrap:nowrap}}
+@media(max-width:640px){
+  header .wrap{flex-wrap:wrap;row-gap:6px}
+  .brand{flex:1 1 100%;gap:10px}
+  .brand .pslogo{height:30px}
+  .brandText{flex:1}
+  .name{font-size:18px;white-space:normal;-webkit-line-clamp:2}
+  .brandSub{font-size:13px}
+  .headRight{margin-left:0;width:100%;justify-content:space-between}
+  .demoPill{font-size:13px;padding:4px 10px 4px 12px;gap:6px}
+  .heroMedia{margin-top:4px}
+}
+
+@media(max-width:640px){html{scroll-padding-top:190px}}
+
+section[id],.hero{scroll-margin-top:96px}
+@media(max-width:640px){section[id],.hero{scroll-margin-top:200px}}
+
+/* light logo sizes + mobile photo higher */
+.ribbonBrand .pslogo{height:30px}
+.footBrand .pslogo{height:34px}
+.barBrand .pslogo{height:32px}
+@media(max-width:899px){
+  .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  .pitch{display:contents}
+  .eyebrow{order:1}.pitch h1{order:2}.pitch>p{order:3}
+  .heroMedia{order:4}
+  .acts{order:5}.toast{order:6}.badges{order:7}
+  .photoFrame{aspect-ratio:16/10}
+}
+@media(max-width:520px){.barBrand .pslogo{height:28px}}
+
+@media(max-width:520px){.bar small{display:none}.bar p{font-size:14px}.barBrand{gap:8px}.barBrand .pslogo{height:26px}}
+</style>
+<link rel="icon" href="assets/printsahaj-logo.png">
+</head>
+<body data-type="clinic">
+
+<div class="ribbon"><div class="wrap">
+  <div class="ribbonBrand"><img class="pslogo" src="assets/printsahaj-logo-light.png" alt="PrintSahaj" width="712" height="240"><span>Clinic Compliance Demo</span></div>
+  <p id="ribbonText"></p>
+  <div class="types" id="types" role="group" aria-label="Sample type"></div>
+</div></div>
+
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Home">
+    <img class="pslogo" id="brandLogo" src="assets/printsahaj-logo.png" alt="PrintSahaj" width="712" height="240">
+    <span class="brandText"><span class="name" id="headName"></span><span class="brandSub" id="brandSub"></span></span>
+  </a>
+  <div class="headRight">
+  <span class="demoPill" id="demoPill" hidden><span data-t="demoBy"></span><img class="pslogo" src="assets/printsahaj-logo.png" alt="PrintSahaj" width="712" height="240"></span>
+  <div class="lang" id="lang" role="group" aria-label="Language / भाषा">
+    <button data-l="0" lang="en" aria-label="English">EN</button><button data-l="1" lang="mr">मराठी</button><button data-l="2" lang="hi">हिंदी</button>
+  </div>
+  </div>
+</div></header>
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#services" data-t="nServices"></a><a href="#rates" data-t="nRates"></a><a href="#doctors" data-t="nDoctors"></a><a href="#rights" data-t="nRights"></a><a href="#complaints" data-t="nComplaints"></a><a href="#visit" data-t="nVisit"></a>
+</div></nav>
+
+<main>
+<div class="hero" id="top"><div class="wrap">
+  <div class="pitch">
+    <span class="eyebrow" id="eyebrow"></span>
+    <h1 id="h1"></h1>
+    <p id="heroSub"></p>
+    <div class="acts" id="acts"></div>
+    <p class="toast" id="toast" role="status" hidden></p>
+    <ul class="badges">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-t="badgeReg"></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 6.6a5 5 0 0 0-7.1 0L12 8.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-7.3a5 5 0 0 0 0-7.1z"/></svg><span data-t="badgeRights"></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span data-t="badgeRates"></span></li>
+    </ul>
+  </div>
+  <figure class="heroMedia">
+    <div class="photoFrame">
+      <picture><source id="heroWebp" type="image/webp" srcset="assets/hero-clinic.webp"><img id="heroImg" src="assets/hero-clinic.jpg" alt="" width="1280" height="720" fetchpriority="high"></picture>
+      <div class="trustChip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-t="badgeReg"></span></div>
+    </div>
+    <figcaption class="floatCard">
+      <span class="fcIcon"><svg id="icon" viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></span>
+      <span class="fcText"><b id="signName"></b><small id="signSub"></small></span>
+    </figcaption>
+  </figure>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="head"><h2 data-t="services"></h2></div>
+  <ul class="svc" id="svc"></ul>
+</div></section>
+
+<section id="rates" class="tint"><div class="wrap">
+  <div class="head"><span class="sample" data-t="sampleRates"></span><h2 data-t="rates"></h2><p data-t="ratesSub"></p></div>
+  <div class="two">
+    <div>
+      <div class="tools"><button class="btn line tribtn" id="tri1"></button></div>
+      <table class="rates"><thead><tr><th data-t="service"></th><th data-t="charge"></th></tr></thead><tbody id="rateRows"></tbody></table>
+    </div>
+    <div>
+      <div class="bill"><h3 data-t="billTitle"></h3><p class="note" data-t="billNo"></p><table><tbody id="billRows"></tbody></table></div>
+      <ul class="rules"><li data-t="bill1"></li><li data-t="bill2"></li><li data-t="bill3"></li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="doctors"><div class="wrap">
+  <div class="head"><h2 data-t="doctors"></h2><p class="soft" data-t="doctorsSub"></p></div>
+  <div class="two">
+    <div class="docs" id="docs"></div>
+    <div class="cert"><span class="sample" data-t="sample"></span><h3 data-t="certTitle"></h3><p id="certName"></p>
+      <dl><dt data-t="certNo"></dt><dd>SAMPLE-0000-0000</dd><dt data-t="certBy"></dt><dd data-t="certAuth"></dd></dl>
+      <p class="note" data-t="certNote"></p></div>
+  </div>
+</div></section>
+
+<section id="rights" class="rights"><div class="wrap">
+  <div class="head"><h2 data-t="rights"></h2><p class="soft" data-t="rightsSub"></p></div>
+  <div class="tools"><button class="btn tribtn" id="tri2"></button></div>
+  <ol id="rightList"></ol>
+</div></section>
+
+<section class="sos"><div class="wrap"><h2 data-t="sos"></h2><p data-t="sosText"></p><p><a href="tel:108">108</a> <span data-t="amb"></span> &nbsp; <a href="tel:112">112</a> <span data-t="emg"></span></p></div></section>
+
+<section id="complaints"><div class="wrap two">
+  <div class="head"><h2 data-t="complaints"></h2><p data-t="compSub"></p><p class="note" data-t="compNote"></p></div>
+  <div>
+    <form id="cform">
+      <label for="cname"><span data-t="fName"></span><input id="cname" maxlength="80" autocomplete="name" required></label>
+      <label for="cphone"><span data-t="fPhone"></span><input id="cphone" type="tel" maxlength="16" autocomplete="tel" required></label>
+      <label for="ctext"><span data-t="fText"></span><textarea id="ctext" maxlength="600" required></textarea></label>
+      <button class="btn" data-t="fSend"></button>
+    </form>
+    <div id="entry" class="entry" role="status" hidden></div>
+  </div>
+</div></section>
+
+<section id="visit" class="tint"><div class="wrap two">
+  <div class="head" style="margin:0"><h2 data-t="visit"></h2><h3 id="visitName"></h3><p id="visitArea"></p><p id="visitPhone"></p></div>
+  <div class="head" style="margin:0"><h3 data-t="hours"></h3><p id="hoursText"></p><p class="note" data-t="hoursNote"></p><p><a class="btn line" id="map" target="_blank" rel="noopener" data-t="map"></a></p></div>
+</div></section>
+
+<section class="owner" id="owners"><div class="wrap">
+  <div class="head"><h2 data-t="own"></h2><p class="soft" data-t="ownSub"></p></div>
+  <ul class="need" id="need"></ul>
+  <h3 data-t="when"></h3>
+  <ol class="steps" id="steps"></ol>
+  <a class="go wa" target="_blank" rel="noopener" data-t="ctaLong"></a>
+  <p class="note"><span data-t="legal"></span> <a href="https://prsindia.org/files/bills_acts/bills_states/maharashtra/2026/Bill51of2026MH.pdf" target="_blank" rel="noopener" data-t="src1"></a> · <a id="src2" target="_blank" rel="noopener" data-t="src2"></a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p id="foot"></p><div class="footBrand"><span data-t="poweredBy"></span><a class="psLink" href="https://printsahaj.com" target="_blank" rel="noopener"><img class="pslogo" src="assets/printsahaj-logo-light.png" alt="PrintSahaj" width="712" height="240"></a><span>· <a href="https://printsahaj.com" target="_blank" rel="noopener">printsahaj.com</a> · <a href="tel:+919650744197">+91 96507 44197</a> · <a href="mailto:info@printsahaj.com">info@printsahaj.com</a></span></div></div></footer>
+
+<div class="bar"><div class="wrap"><div class="barBrand"><img class="pslogo" src="assets/printsahaj-logo-light.png" alt="PrintSahaj" width="712" height="240"><p><small data-t="barSmall"></small><span data-t="bar"></span></p></div><a class="go wa" target="_blank" rel="noopener">WhatsApp</a></div></div>
+
+<script>
+{
+/* ---------- PrintSahaj settings ---------- */
+const PS_WHATSAPP = '919650744197';
+
+/* ---------- Text. Every array is [English, Marathi, Hindi] ---------- */
+const T = {
+nServices:['Services','सेवा','सेवाएँ'], nRates:['Rates','दरपत्रक','दरें'], nDoctors:['Doctors','डॉक्टर','डॉक्टर'], nRights:['Patient rights','रुग्णांचे हक्क','मरीज़ों के अधिकार'], nComplaints:['Complaints','तक्रार','शिकायत'], nVisit:['Visit','पत्ता','पता'],
+sample:['Sample Demo Data','नमुना डेमो माहिती','नमूना डेमो डेटा'],
+sampleRates:['Sample Demo Data: these are not real charges','नमुना डेमो माहिती: हे खरे दर नाहीत','नमूना डेमो डेटा: ये असली दरें नहीं हैं'],
+services:['What we treat and offer','आमच्या सेवा','हमारी सेवाएँ'],
+rates:['Rates and charges','दरपत्रक','दरें और शुल्क'],
+ratesSub:['The usual charge for each main service, so you know before you come in.','प्रत्येक मुख्य सेवेचा नेहमीचा दर. येण्यापूर्वीच माहीत असावा म्हणून.','हर मुख्य सेवा का सामान्य शुल्क, ताकि आने से पहले ही पता हो।'],
+service:['Service','सेवा','सेवा'], charge:['Charge','दर','शुल्क'],
+triOn:['Show all 3 languages','तिन्ही भाषा एकत्र दाखवा','तीनों भाषाएँ एक साथ दिखाएँ'], triOff:['Show one language','एकच भाषा दाखवा','एक भाषा दिखाएँ'],
+billTitle:['Itemised bill','तपशीलवार बिल','मदवार बिल'], billNo:['Sample bill no. DEMO-001','नमुना बिल क्र. DEMO-001','नमूना बिल क्र. DEMO-001'], total:['Total','एकूण','कुल'],
+bill1:['Every patient gets an itemised bill, and a detailed break-up on request.','प्रत्येक रुग्णाला तपशीलवार बिल मिळते. मागितल्यास खर्चाचा सविस्तर तपशीलही मिळतो.','हर मरीज़ को मदवार बिल मिलता है। माँगने पर खर्च का पूरा ब्योरा भी मिलता है।'],
+bill2:['You are not charged more than the displayed rates.','दर्शवलेल्या दरांपेक्षा जास्त रक्कम घेतली जात नाही.','दिखाई गई दरों से ज़्यादा शुल्क नहीं लिया जाता।'],
+bill3:['If complications or extra procedures add to the cost, we give a written estimate and take your consent first, except in an emergency.','गुंतागुंत किंवा अतिरिक्त उपचारांमुळे खर्च वाढणार असेल, तर आधी लेखी अंदाज देऊन तुमची संमती घेतली जाते. आपत्कालीन स्थिती याला अपवाद आहे.','जटिलता या अतिरिक्त प्रक्रिया से खर्च बढ़ने पर पहले लिखित अनुमान देकर आपकी सहमति ली जाती है। आपात स्थिति इसका अपवाद है।'],
+doctors:['Doctors and registration','डॉक्टर आणि नोंदणी','डॉक्टर और पंजीकरण'],
+doctorsSub:['Names, qualifications and registration numbers of the doctors practising here.','येथे सेवा देणाऱ्या डॉक्टरांची नावे, पात्रता आणि नोंदणी क्रमांक.','यहाँ सेवा देने वाले डॉक्टरों के नाम, योग्यता और पंजीकरण संख्या।'],
+qual:['Qualification','पात्रता','योग्यता'], reg:['Registration no.','नोंदणी क्रमांक','पंजीकरण संख्या'], council:['Council','परिषद','परिषद'],
+yourDoc:["Doctor's name goes here",'डॉक्टरांचे नाव येथे येईल','डॉक्टर का नाम यहाँ आएगा'], yourQual:['Your qualification goes here','तुमची पात्रता येथे येईल','आपकी योग्यता यहाँ आएगी'], yourReg:['Your number goes here','तुमचा क्रमांक येथे येईल','आपकी संख्या यहाँ आएगी'],
+certTitle:['Certificate of registration (provisional)','नोंदणी प्रमाणपत्र (तात्पुरते)','पंजीकरण प्रमाणपत्र (अनंतिम)'], certNo:['Certificate no.','प्रमाणपत्र क्रमांक','प्रमाणपत्र संख्या'], certBy:['Issued by','देणारे प्राधिकरण','जारीकर्ता'],
+certAuth:['Clinical Establishment Registering Authority','वैद्यकीय आस्थापना नोंदणी प्राधिकरण','नैदानिक प्रतिष्ठान पंजीकरण प्राधिकरण'],
+certNote:['A placeholder, not a real certificate. A copy of yours goes here once it is issued.','हे केवळ नमुना आहे, खरे प्रमाणपत्र नाही. तुमचे प्रमाणपत्र मिळाल्यावर त्याची प्रत येथे येईल.','यह केवल नमूना है, असली प्रमाणपत्र नहीं। आपका प्रमाणपत्र मिलने पर उसकी प्रति यहाँ आएगी।'],
+rights:['Your 11 rights as a patient','रुग्ण म्हणून तुमचे 11 हक्क','मरीज़ के रूप में आपके 11 अधिकार'],
+rightsSub:['Based on section 13(1) of the Maharashtra Clinical Establishments Bill, 2026.','महाराष्ट्र वैद्यकीय आस्थापना विधेयक, 2026 मधील कलम 13(1) वर आधारित.','महाराष्ट्र नैदानिक प्रतिष्ठान विधेयक, 2026 की धारा 13(1) पर आधारित।'],
+sos:['In an emergency, care comes first','आपत्कालीन स्थितीत आधी उपचार','आपात स्थिति में पहले इलाज'],
+sosText:['Emergency patients get priority. Within our staff and facilities, we examine, give first aid and basic life support, whatever your ability to pay, and then refer you with a medical note if needed.','आपत्कालीन रुग्णांना प्राधान्य दिले जाते. पैसे देण्याची क्षमता न पाहता, उपलब्ध कर्मचारी व सुविधांनुसार तपासणी, प्रथमोपचार आणि प्राथमिक जीवरक्षक मदत दिली जाते. गरज असल्यास वैद्यकीय चिठ्ठीसह पुढे पाठवले जाते.','आपातकालीन मरीज़ों को प्राथमिकता मिलती है। भुगतान की क्षमता देखे बिना, उपलब्ध कर्मचारियों और सुविधाओं के अनुसार जाँच, प्राथमिक उपचार और बुनियादी जीवन रक्षक सहायता दी जाती है। ज़रूरत होने पर मेडिकल नोट के साथ रेफ़र किया जाता है।'],
+amb:['ambulance','रुग्णवाहिका','एम्बुलेंस'], emg:['all emergencies','सर्व आपत्कालीन सेवा','सभी आपात सेवाएँ'],
+complaints:['Complaint register','तक्रार नोंदवही','शिकायत रजिस्टर'],
+compSub:['Something not right? You can record a complaint in the register at our reception, or write it here.','काही चुकीचे वाटले? रिसेप्शनवरील नोंदवहीत तक्रार नोंदवा किंवा येथे लिहा.','कुछ ठीक नहीं लगा? रिसेप्शन के रजिस्टर में शिकायत दर्ज करें या यहाँ लिखें।'],
+compNote:['Demo form: nothing you type is sent or saved.','डेमो फॉर्म: तुम्ही लिहिलेले काहीही पाठवले किंवा साठवले जात नाही.','डेमो फ़ॉर्म: आपका लिखा कुछ भी भेजा या सहेजा नहीं जाता।'],
+fName:['Your name','तुमचे नाव','आपका नाम'], fPhone:['Mobile number','मोबाइल क्रमांक','मोबाइल नंबर'], fText:['What happened?','काय घडले?','क्या हुआ?'], fSend:['Try a sample entry','नमुना नोंद करून पाहा','नमूना प्रविष्टि करके देखें'],
+entryT:['Sample entry DEMO-C-001','नमुना नोंद DEMO-C-001','नमूना प्रविष्टि DEMO-C-001'], entryN:['This is how an entry would look. It was not sent to anyone.','नोंद अशी दिसेल. ती कोणालाही पाठवलेली नाही.','प्रविष्टि ऐसी दिखेगी। यह किसी को नहीं भेजी गई है।'],
+visit:['Visit us','आम्हाला भेटा','हमसे मिलें'], hours:['Opening hours','वेळ','समय'], hoursNote:['Sample Demo Data','नमुना डेमो माहिती','नमूना डेमो डेटा'], map:['Find on Google Maps','Google Maps वर पाहा','Google Maps पर देखें'],
+call:['Call','फोन करा','फ़ोन करें'], wa:['WhatsApp us','WhatsApp करा','WhatsApp करें'], seeRates:['See rates','दर पाहा','दरें देखें'],
+noPhone:['On your own website, this button calls or messages your number.','तुमच्या वेबसाइटवर हे बटण थेट तुमच्या क्रमांकावर संपर्क साधेल.','आपकी वेबसाइट पर यह बटन सीधे आपके नंबर पर संपर्क करेगा।'],
+phoneHere:['Your phone number goes here','तुमचा फोन क्रमांक येथे येईल','आपका फ़ोन नंबर यहाँ आएगा'],
+heroSub:['See doctor details, a clear rate card and your patient rights in English, मराठी and हिंदी.','डॉक्टरांची माहिती, स्पष्ट दरपत्रक आणि तुमचे हक्क. मराठी, हिंदी आणि English मध्ये.','डॉक्टरों की जानकारी, साफ़ दरें और आपके अधिकार। हिंदी, मराठी और English में।'],
+own:['For clinic, lab and hospital owners: what the new Bill asks you to show','क्लिनिक, लॅब आणि हॉस्पिटल मालकांसाठी: नव्या विधेयकानुसार काय दाखवावे लागेल','क्लिनिक, लैब और अस्पताल मालिकों के लिए: नए विधेयक के अनुसार क्या दिखाना होगा'],
+ownSub:['The Maharashtra Clinical Establishments (Registration and Regulation) Bill, 2026 covers clinics, labs, sample collection centres, day care centres and hospitals, including single-doctor practices. You are not required to build a website, but if you have one, your rates must be on it.','महाराष्ट्र वैद्यकीय आस्थापना (नोंदणी व विनियमन) विधेयक, 2026 क्लिनिक, लॅब, नमुना संकलन केंद्रे, डे केअर केंद्रे आणि हॉस्पिटल यांना लागू होते. एकट्या डॉक्टरचे क्लिनिकही त्यात येते. वेबसाइट बनवणे बंधनकारक नाही, पण असल्यास तिच्यावर दर असणे आवश्यक आहे.','महाराष्ट्र नैदानिक प्रतिष्ठान (पंजीकरण और विनियमन) विधेयक, 2026 क्लिनिक, लैब, सैंपल कलेक्शन सेंटर, डे केयर सेंटर और अस्पतालों पर लागू होता है। अकेले डॉक्टर का क्लिनिक भी इसमें आता है। वेबसाइट बनाना अनिवार्य नहीं है, लेकिन अगर है तो उस पर दरें होना ज़रूरी है।'],
+when:['What happens next','पुढे काय होईल','आगे क्या होगा'],
+ctaLong:['Get this website for my clinic','माझ्या क्लिनिकसाठी अशी वेबसाइट हवी','मेरे क्लिनिक के लिए ऐसी वेबसाइट चाहिए'],
+legal:['Based on the Bill as amended by the Joint Committee on 14 December 2026. The start date and the rules, including the exact display formats, are still to be notified, so details may change. This is general information, not legal advice. Sources:','14 डिसेंबर 2026 रोजी संयुक्त समितीने सुधारित केलेल्या विधेयकावर आधारित. अंमलबजावणीची तारीख आणि प्रदर्शनाच्या नमुन्यांसह नियम अजून अधिसूचित व्हायचे आहेत, त्यामुळे तपशील बदलू शकतात. ही सर्वसाधारण माहिती आहे, कायदेशीर सल्ला नाही. स्रोत:','14 दिसंबर 2026 को संयुक्त समिति द्वारा संशोधित विधेयक पर आधारित। लागू होने की तारीख और प्रदर्शन के प्रारूप सहित नियम अभी अधिसूचित होने हैं, इसलिए विवरण बदल सकते हैं। यह सामान्य जानकारी है, कानूनी सलाह नहीं। स्रोत:'],
+src1:['Bill as introduced (PRS)','मूळ विधेयक (PRS)','मूल विधेयक (PRS)'], src2:['Joint Committee report and amended Bill','संयुक्त समिती अहवाल व सुधारित विधेयक','संयुक्त समिति रिपोर्ट और संशोधित विधेयक'],
+demoBy:['Demo by','डेमो:','डेमो:'], poweredBy:['Powered by','द्वारा संचालित:','द्वारा संचालित:'],
+photoSample:['Sample photo','नमुना फोटो','नमूना फ़ोटो'],
+badgeReg:['Registration details displayed','नोंदणी तपशील प्रदर्शित','पंजीकरण विवरण प्रदर्शित'], badgeRights:['11 Patient Rights','रुग्णांचे 11 हक्क','मरीज़ों के 11 अधिकार'], badgeRates:['3-Language Rate Card','3 भाषांत दरपत्रक','3 भाषाओं में दरें'],
+barSmall:['Sample demo by PrintSahaj','PrintSahaj चा नमुना डेमो','PrintSahaj का नमूना डेमो'],
+bar:['Get your Maharashtra compliance-ready clinic website live in 48 hours','महाराष्ट्राच्या नव्या विधेयकासाठी सज्ज क्लिनिक वेबसाइट 48 तासांत सुरू करा','महाराष्ट्र के नए विधेयक के लिए तैयार क्लिनिक वेबसाइट 48 घंटे में शुरू करें'],
+bRates:['Rates','दर','दरें'], bRights:['Rights','हक्क','अधिकार'], bCert:['Certificate','नोंदणी','पंजीकरण']
+};
+
+/* ---------- Section 13(1)(a) to (k): [title, detail] in each language ---------- */
+const RIGHTS = [
+[['Know your illness, treatment and cost','Information on the nature of the illness, provisional diagnosis, proposed tests and treatment, and the estimated cost, which may be revised as treatment progresses.'],['आजार, उपचार आणि खर्चाची माहिती','आजाराचे स्वरूप, प्राथमिक निदान, प्रस्तावित तपासण्या व उपचार आणि अंदाजे खर्च यांची माहिती. उपचारांनुसार हा अंदाज बदलू शकतो.'],['बीमारी, इलाज और खर्च की जानकारी','बीमारी का स्वरूप, प्रारंभिक निदान, प्रस्तावित जाँच व इलाज और अनुमानित खर्च की जानकारी। इलाज के दौरान यह अनुमान बदल सकता है।']],
+[['See and copy your records','Access to your medical records and case papers, and copies of them.'],['तुमची वैद्यकीय कागदपत्रे मिळवणे','तुमच्या वैद्यकीय नोंदी व केस पेपर पाहणे आणि त्यांच्या प्रती मिळवणे.'],['अपने मेडिकल रिकॉर्ड पाना','अपने मेडिकल रिकॉर्ड और केस पेपर देखना और उनकी प्रतियाँ पाना।']],
+[['Say yes or no to a procedure','Give or refuse informed consent before any test or procedure, except where immediate treatment is needed to save life and consent cannot be obtained.'],['संमती देणे किंवा नाकारणे','कोणत्याही तपासणी किंवा प्रक्रियेपूर्वी माहिती घेऊन संमती देणे किंवा नाकारणे. जीव वाचवण्यासाठी तातडीचे उपचार आवश्यक असून संमती घेणे शक्य नसल्यास हा अपवाद आहे.'],['सहमति देना या मना करना','किसी भी जाँच या प्रक्रिया से पहले जानकारी लेकर सहमति देना या मना करना। जान बचाने के लिए तुरंत इलाज ज़रूरी हो और सहमति लेना संभव न हो, तो यह अपवाद है।']],
+[['Get a second opinion','Seek a second opinion from an expert medical practitioner.'],['दुसऱ्या डॉक्टरांचे मत घेणे','तज्ज्ञ वैद्यकीय व्यावसायिकाचे दुसरे मत घेणे.'],['दूसरी राय लेना','किसी विशेषज्ञ चिकित्सक से दूसरी राय लेना।']],
+[['Privacy and dignity','Privacy, confidentiality and human dignity during treatment, subject to any disclosure required by law.'],['गोपनीयता आणि सन्मान','उपचारादरम्यान खासगीपणा, गोपनीयता आणि मानवी सन्मान. कायद्याने आवश्यक असलेली माहिती याला अपवाद आहे.'],['निजता और सम्मान','इलाज के दौरान निजता, गोपनीयता और मानवीय गरिमा। कानून के तहत ज़रूरी जानकारी देना इसका अपवाद है।']],
+[['Equal treatment','No discrimination on religion, race, caste, sex, place of birth, language, disability, gender identity or health status, including HIV status and other conditions.'],['समान वागणूक','धर्म, वंश, जात, लिंग, जन्मस्थान, भाषा, दिव्यांगत्व, लिंगओळख किंवा HIV सह कोणत्याही आरोग्यस्थितीवरून भेदभाव नाही.'],['समान व्यवहार','धर्म, नस्ल, जाति, लिंग, जन्मस्थान, भाषा, दिव्यांगता, लैंगिक पहचान या HIV सहित किसी भी स्वास्थ्य स्थिति के आधार पर भेदभाव नहीं।']],
+[['Know the rates and get an itemised bill','Be told the displayed rates and receive an itemised bill.'],['दर जाणून घेणे आणि तपशीलवार बिल','दर्शवलेल्या दरांची माहिती आणि तपशीलवार बिल मिळवणे.'],['दरें जानना और मदवार बिल पाना','प्रदर्शित दरों की जानकारी और मदवार बिल पाना।']],
+[['Receive a discharge card','Get a discharge card.'],['डिस्चार्ज कार्ड मिळवणे','डिस्चार्ज कार्ड मिळण्याचा हक्क.'],['डिस्चार्ज कार्ड पाना','डिस्चार्ज कार्ड पाने का अधिकार।']],
+[['Record a complaint','Write your complaint in the complaint register kept at the establishment.'],['तक्रार नोंदवणे','आस्थापनेत ठेवलेल्या तक्रार नोंदवहीत तक्रार नोंदवणे.'],['शिकायत दर्ज करना','प्रतिष्ठान में रखे शिकायत रजिस्टर में शिकायत दर्ज करना।']],
+[['Choose another system of medicine','Choose an alternative system of medicine.'],['पर्यायी उपचार पद्धती निवडणे','पर्यायी वैद्यकीय उपचार पद्धती निवडणे.'],['वैकल्पिक चिकित्सा पद्धति चुनना','वैकल्पिक चिकित्सा पद्धति चुनना।']],
+[['Choose where you buy medicines and tests','Choose the shop or clinical establishment for diagnostics and medicines.'],['औषधे व तपासण्या कुठे घ्यायच्या ते ठरवणे','तपासण्या व औषधांसाठी दुकान किंवा वैद्यकीय आस्थापना स्वतः निवडणे.'],['दवा और जाँच की जगह चुनना','जाँच और दवाओं के लिए दुकान या चिकित्सा प्रतिष्ठान खुद चुनना।']]
+];
+
+/* ---------- What the Bill asks: [text, section, where, onWebsite] ---------- */
+const PREM=['Display at your premises','तुमच्या जागेत प्रदर्शित करा','अपने परिसर में प्रदर्शित करें'];
+const NEED = [
+[['Rates for your main services, in Marathi, Hindi and English','मुख्य सेवांचे दर मराठी, हिंदी व इंग्रजीत','मुख्य सेवाओं की दरें मराठी, हिंदी और अंग्रेज़ी में'],'11(1)(b)',['Your premises, and your website if you have one','तुमच्या जागेत, आणि वेबसाइट असल्यास तिच्यावरही','अपने परिसर में, और वेबसाइट हो तो उस पर भी'],1],
+[['Registration certificate, provisional or permanent','नोंदणी प्रमाणपत्र, तात्पुरते किंवा कायम','पंजीकरण प्रमाणपत्र, अनंतिम या स्थायी'],'11(1)(a)',PREM],
+[["Doctors' names, qualifications and registration numbers",'डॉक्टरांची नावे, पात्रता व नोंदणी क्रमांक','डॉक्टरों के नाम, योग्यता और पंजीकरण संख्या'],'11(1)(c)',PREM],
+[['All 11 patient rights, in Marathi, Hindi and English','रुग्णांचे सर्व 11 हक्क मराठी, हिंदी व इंग्रजीत','मरीज़ों के सभी 11 अधिकार मराठी, हिंदी और अंग्रेज़ी में'],'13(3)',PREM],
+[['Itemised bill to every patient; written estimate and consent before extra charges','प्रत्येक रुग्णाला तपशीलवार बिल; अतिरिक्त खर्चापूर्वी लेखी अंदाज व संमती','हर मरीज़ को मदवार बिल; अतिरिक्त शुल्क से पहले लिखित अनुमान और सहमति'],'11(2)',['At billing','बिल देताना','बिल देते समय']],
+[['Complaint register that patients can write in','रुग्ण लिहू शकतील अशी तक्रार नोंदवही','शिकायत रजिस्टर जिसमें मरीज़ लिख सकें'],'13(1)(i)',['Keep at your premises','तुमच्या जागेत ठेवा','अपने परिसर में रखें']]
+];
+const STEPS = [
+[['Start date notified','अंमलबजावणीची तारीख','लागू होने की तारीख'],['The government announces when the law begins. This is still awaited.','कायदा कधी लागू होईल ते शासन जाहीर करेल. याची अजून प्रतीक्षा आहे.','सरकार घोषित करेगी कि कानून कब लागू होगा। इसका अभी इंतज़ार है।']],
+[['Up to 6 months','6 महिन्यांपर्यंत','6 महीने तक'],['Existing establishments apply for provisional registration. It can be earlier if you already hold a registration that is expiring.','विद्यमान आस्थापनांनी तात्पुरत्या नोंदणीसाठी अर्ज करायचा. सध्याची नोंदणी संपत असल्यास मुदत आधी असू शकते.','मौजूदा प्रतिष्ठान अनंतिम पंजीकरण के लिए आवेदन करें। मौजूदा पंजीकरण समाप्त हो रहा हो तो समय सीमा पहले हो सकती है।']],
+[['Within 10 days','10 दिवसांत','10 दिनों में'],['The authority grants a provisional certificate, with no inquiry beforehand.','प्राधिकरण पूर्वचौकशीशिवाय तात्पुरते प्रमाणपत्र देते.','प्राधिकरण बिना पूर्व जाँच के अनंतिम प्रमाणपत्र देता है।']],
+[['Valid for 5 years','5 वर्षे वैध','5 वर्ष वैध'],['Permanent registration, once you show you meet the notified standards.','अधिसूचित मानके पूर्ण केल्याचे दाखवल्यावर कायम नोंदणी.','अधिसूचित मानक पूरे करने का प्रमाण देने पर स्थायी पंजीकरण।']]
+];
+
+/* ---------- Sample content per type. rates: [en, mr, hi, rupees] ---------- */
+const MMC=['Maharashtra Medical Council','महाराष्ट्र वैद्यकीय परिषद','महाराष्ट्र मेडिकल काउंसिल'];
+const DAYH=['Monday to Saturday, 9:30 am to 1 pm and 5 pm to 9 pm','सोमवार ते शनिवार, सकाळी 9:30 ते 1 आणि संध्याकाळी 5 ते 9','सोमवार से शनिवार, सुबह 9:30 से 1 और शाम 5 से 9'];
+const TYPES = {
+clinic:{ label:['Clinic','क्लिनिक','क्लिनिक'], name:['PrintSahaj Care Multispeciality Clinic','प्रिंटसहज केअर मल्टिस्पेशालिटी क्लिनिक','प्रिंटसहज केयर मल्टीस्पेशलिटी क्लिनिक'],
+ h1:['Care for the whole family, with charges shown first','संपूर्ण कुटुंबाची काळजी, दर आधीच स्पष्ट','पूरे परिवार की देखभाल, दरें पहले से साफ़'], hours:DAYH, council:MMC,
+ docs:[[['Dr. Asha Patil','डॉ. आशा पाटील','डॉ. आशा पाटिल'],'MBBS, MD (Medicine)'],[['Dr. Nikhil Raut','डॉ. निखिल राऊत','डॉ. निखिल राउत'],'MBBS, DCH']],
+ svc:[[['General consultation','सामान्य तपासणी','सामान्य परामर्श'],['Fever, cough, stomach and everyday illness.','ताप, खोकला, पोटाचे त्रास आणि नेहमीचे आजार.','बुखार, खाँसी, पेट और रोज़मर्रा की बीमारियाँ।']],[['Child health and vaccination','बाल आरोग्य व लसीकरण','बाल स्वास्थ्य और टीकाकरण'],['Growth checks and routine vaccines.','वाढीची तपासणी आणि नियमित लसी.','विकास की जाँच और नियमित टीके।']],[['Diabetes and blood pressure','मधुमेह व रक्तदाब','मधुमेह और रक्तचाप'],['Regular checks and follow-up.','नियमित तपासणी आणि पाठपुरावा.','नियमित जाँच और फ़ॉलो-अप।']],[['ECG and minor procedures','ECG व किरकोळ उपचार','ECG और छोटी प्रक्रियाएँ'],['ECG, dressing, stitches and nebulisation.','ECG, ड्रेसिंग, टाके आणि नेब्युलायझेशन.','ECG, ड्रेसिंग, टाँके और नेबुलाइज़ेशन।']]],
+ rates:[['First consultation','पहिली तपासणी','पहला परामर्श',300],['Follow-up within 7 days','7 दिवसांत पुनर्तपासणी','7 दिनों में दोबारा परामर्श',150],['ECG','ECG','ECG',250],['Dressing (small)','ड्रेसिंग (लहान)','ड्रेसिंग (छोटी)',150],['Injection charge (medicine extra)','इंजेक्शन शुल्क (औषध वेगळे)','इंजेक्शन शुल्क (दवा अलग)',50],['Nebulisation','नेब्युलायझेशन','नेबुलाइज़ेशन',150],['Blood sugar (glucometer)','रक्तातील साखर (ग्लुकोमीटर)','ब्लड शुगर (ग्लूकोमीटर)',60],['Medical fitness certificate','वैद्यकीय तंदुरुस्ती प्रमाणपत्र','मेडिकल फिटनेस प्रमाणपत्र',200]],
+ icon:'<path d="M10 4v14a12 12 0 0 0 24 0V4M10 4h5M34 4h-5M22 30v4a10 10 0 0 0 20 0v-6"/><circle cx="42" cy="23" r="4"/>' },
+dental:{ label:['Dental','डेंटल','डेंटल'], name:['PrintSahaj Care Dental Clinic','प्रिंटसहज केअर डेंटल क्लिनिक','प्रिंटसहज केयर डेंटल क्लिनिक'],
+ h1:['Dental care explained first, charges shown first','दातांचे उपचार आधी समजून घ्या, दरही आधीच पाहा','दाँतों का इलाज पहले समझें, दरें भी पहले देखें'], hours:DAYH, council:['Maharashtra State Dental Council','महाराष्ट्र राज्य दंत परिषद','महाराष्ट्र राज्य दंत परिषद'],
+ docs:[[['Dr. Asha Patil','डॉ. आशा पाटील','डॉ. आशा पाटिल'],'BDS, MDS (Endodontics)'],[['Dr. Nikhil Raut','डॉ. निखिल राऊत','डॉ. निखिल राउत'],'BDS']],
+ svc:[[['Check-up and cleaning','तपासणी व सफाई','जाँच और सफ़ाई'],['Dental examination, scaling and polishing.','दातांची तपासणी, स्केलिंग आणि पॉलिशिंग.','दाँतों की जाँच, स्केलिंग और पॉलिशिंग।']],[['Fillings and root canal','फिलिंग व रूट कॅनल','फ़िलिंग और रूट कैनाल'],['Treatment for cavities and tooth pain.','किडलेले दात आणि दातदुखीवर उपचार.','कैविटी और दाँत दर्द का इलाज।']],[['Crowns and dentures','कॅप व कवळी','कैप और डेंचर'],['Replace or cover damaged and missing teeth.','खराब दातांवर कॅप आणि नसलेल्या दातांसाठी कवळी.','खराब दाँतों पर कैप और टूटे दाँतों की जगह डेंचर।']],[["Children's dentistry",'मुलांचे दंतोपचार','बच्चों के दाँतों का इलाज'],['Check-ups, fillings and fluoride.','तपासणी, फिलिंग आणि फ्लोराइड.','जाँच, फ़िलिंग और फ़्लोराइड।']]],
+ rates:[['Consultation','तपासणी','परामर्श',200],['Dental X-ray (single)','दातांचा एक्स-रे (एक)','दाँत का एक्स-रे (एक)',150],['Scaling and polishing','स्केलिंग व पॉलिशिंग','स्केलिंग और पॉलिशिंग',800],['Tooth-coloured filling','दाताच्या रंगाचे फिलिंग','दाँत के रंग की फ़िलिंग',900],['Root canal (single root)','रूट कॅनल (एक मूळ)','रूट कैनाल (एक जड़)',2500],['Metal-ceramic crown','मेटल-सिरॅमिक कॅप','मेटल-सिरेमिक कैप',3500],['Tooth removal (simple)','दात काढणे (साधे)','दाँत निकालना (सामान्य)',500],['Complete denture (both jaws)','पूर्ण कवळी (दोन्ही जबडे)','पूरा डेंचर (दोनों जबड़े)',12000]],
+ icon:'<path d="M24 11C18 5 7 6 7 18c0 10 5 13 7 24 1 4 5 4 6 0l2-10c1-3 3-3 4 0l2 10c1 4 5 4 6 0 2-11 7-14 7-24 0-12-11-13-17-7z"/>' },
+hospital:{ label:['Hospital','हॉस्पिटल','अस्पताल'], name:['PrintSahaj Care Hospital','प्रिंटसहज केअर हॉस्पिटल','प्रिंटसहज केयर अस्पताल'],
+ h1:['Hospital care close to home, with charges shown first','घराजवळ हॉस्पिटल सेवा, दर आधीच स्पष्ट','घर के पास अस्पताल की सेवा, दरें पहले से साफ़'], hours:['Open 24 hours. OPD: Monday to Saturday, 10 am to 2 pm and 5 pm to 8 pm','24 तास सुरू. OPD: सोमवार ते शनिवार, सकाळी 10 ते दुपारी 2 आणि संध्याकाळी 5 ते 8','24 घंटे खुला। OPD: सोमवार से शनिवार, सुबह 10 से दोपहर 2 और शाम 5 से 8'], council:MMC,
+ docs:[[['Dr. Asha Patil','डॉ. आशा पाटील','डॉ. आशा पाटिल'],'MBBS, MD (Medicine)'],[['Dr. Nikhil Raut','डॉ. निखिल राऊत','डॉ. निखिल राउत'],'MBBS, MS (General Surgery)']],
+ svc:[[['Emergency care','आपत्कालीन सेवा','आपातकालीन सेवा'],['First aid and stabilisation, day and night.','दिवस-रात्र प्रथमोपचार आणि रुग्ण स्थिर करणे.','दिन-रात प्राथमिक उपचार और मरीज़ को स्थिर करना।']],[['Admission and ICU','भरती व ICU','भर्ती और ICU'],['General ward, private rooms and critical care.','जनरल वॉर्ड, खासगी खोल्या आणि अतिदक्षता.','जनरल वार्ड, निजी कमरे और गहन देखभाल।']],[['Surgery','शस्त्रक्रिया','सर्जरी'],['Planned and urgent general surgery.','नियोजित आणि तातडीच्या शस्त्रक्रिया.','नियोजित और तुरंत ज़रूरी सर्जरी।']],[['Maternity care','प्रसूती सेवा','प्रसूति सेवा'],['Antenatal care, delivery and postnatal care.','प्रसूतीपूर्व तपासणी, प्रसूती आणि नंतरची काळजी.','प्रसव पूर्व जाँच, प्रसव और बाद की देखभाल।']]],
+ rates:[['OPD consultation','OPD तपासणी','OPD परामर्श',400],['Emergency consultation','आपत्कालीन तपासणी','आपातकालीन परामर्श',700],['General ward (per day)','जनरल वॉर्ड (प्रतिदिन)','जनरल वार्ड (प्रतिदिन)',1200],['Private room (per day)','खासगी खोली (प्रतिदिन)','निजी कमरा (प्रतिदिन)',2800],['ICU bed (per day)','ICU बेड (प्रतिदिन)','ICU बेड (प्रतिदिन)',5500],['Nursing charge (per day)','नर्सिंग शुल्क (प्रतिदिन)','नर्सिंग शुल्क (प्रतिदिन)',400],['Normal delivery (package)','सामान्य प्रसूती (पॅकेज)','सामान्य प्रसव (पैकेज)',18000],['X-ray (single view)','एक्स-रे (एक बाजू)','एक्स-रे (एक व्यू)',350]],
+ icon:'<path d="M4 42V12M4 30h40v12M4 34h40M12 30v-8h10v8M22 22h14c5 0 8 3 8 8M32 6v10M27 11h10"/>' },
+lab:{ label:['Lab','लॅब','लैब'], name:['PrintSahaj Care Pathology Lab','प्रिंटसहज केअर पॅथॉलॉजी लॅब','प्रिंटसहज केयर पैथोलॉजी लैब'],
+ h1:['Know the test charge before you give a sample','नमुना देण्यापूर्वी तपासणीचा दर जाणून घ्या','सैंपल देने से पहले जाँच की दर जानें'], hours:['Monday to Saturday, 7 am to 8 pm. Sunday, 7 am to 12 noon','सोमवार ते शनिवार, सकाळी 7 ते रात्री 8. रविवार, सकाळी 7 ते दुपारी 12','सोमवार से शनिवार, सुबह 7 से रात 8। रविवार, सुबह 7 से दोपहर 12'], council:MMC,
+ docs:[[['Dr. Asha Patil','डॉ. आशा पाटील','डॉ. आशा पाटिल'],'MBBS, MD (Pathology)']],
+ svc:[[['Blood tests','रक्त तपासणी','खून की जाँच'],['Blood count, sugar, thyroid, liver and kidney tests.','रक्तपेशी, साखर, थायरॉइड, यकृत व मूत्रपिंड तपासण्या.','ब्लड काउंट, शुगर, थायरॉइड, लिवर और किडनी की जाँच।']],[['Urine and stool tests','लघवी व शौच तपासणी','पेशाब और मल की जाँच'],['Routine examination and culture.','नियमित तपासणी आणि कल्चर.','सामान्य जाँच और कल्चर।']],[['Home sample collection','घरून नमुना संकलन','घर से सैंपल कलेक्शन'],['We visit for elderly and unwell patients.','ज्येष्ठ व आजारी रुग्णांसाठी घरी येऊन नमुना घेतो.','बुज़ुर्ग और बीमार मरीज़ों के लिए घर आकर सैंपल लेते हैं।']],[['Health check packages','आरोग्य तपासणी पॅकेज','स्वास्थ्य जाँच पैकेज'],['Common tests grouped at one displayed price.','नेहमीच्या तपासण्या एकाच दर्शवलेल्या दरात.','आम जाँचें एक ही प्रदर्शित दर पर।']]],
+ rates:[['Complete blood count (CBC)','संपूर्ण रक्तपेशी तपासणी (CBC)','संपूर्ण रक्त गणना (CBC)',250],['Blood sugar (fasting)','रक्तातील साखर (उपाशीपोटी)','ब्लड शुगर (खाली पेट)',70],['HbA1c','HbA1c','HbA1c',450],['Thyroid profile (T3, T4, TSH)','थायरॉइड प्रोफाइल (T3, T4, TSH)','थायरॉइड प्रोफ़ाइल (T3, T4, TSH)',500],['Lipid profile','लिपिड प्रोफाइल','लिपिड प्रोफ़ाइल',550],['Liver function test','यकृत कार्य तपासणी (LFT)','लिवर फ़ंक्शन टेस्ट (LFT)',600],['Urine routine','लघवी नियमित तपासणी','पेशाब की सामान्य जाँच',120],['Home sample collection','घरून नमुना संकलन','घर से सैंपल कलेक्शन',100]],
+ icon:'<path d="M12 4h14M15 4v30a6 6 0 0 0 12 0M23 4v8M15 22h11"/><path d="M36 16c4 6 7 9 7 14a7 7 0 0 1-14 0c0-5 3-8 7-14z"/>' },
+ayush:{ label:['AYUSH','आयुष','आयुष'], name:['PrintSahaj Care Ayurveda Clinic','प्रिंटसहज केअर आयुर्वेद क्लिनिक','प्रिंटसहज केयर आयुर्वेद क्लिनिक'],
+ h1:['Ayurvedic care, with every charge shown first','आयुर्वेदिक उपचार, प्रत्येक दर आधीच स्पष्ट','आयुर्वेदिक देखभाल, हर दर पहले से साफ़'], hours:DAYH, council:['Maharashtra Council of Indian Medicine','महाराष्ट्र भारतीय वैद्यक परिषद','महाराष्ट्र भारतीय चिकित्सा परिषद'],
+ docs:[[['Dr. Asha Patil','डॉ. आशा पाटील','डॉ. आशा पाटिल'],'BAMS, MD (Ayurveda)'],[['Dr. Nikhil Raut','डॉ. निखिल राऊत','डॉ. निखिल राउत'],'BAMS']],
+ svc:[[['Ayurvedic consultation','आयुर्वेदिक तपासणी','आयुर्वेदिक परामर्श'],['Pulse and prakriti assessment.','नाडी आणि प्रकृती परीक्षण.','नाड़ी और प्रकृति परीक्षण।']],[['Panchakarma','पंचकर्म','पंचकर्म'],['Therapies planned after consultation.','तपासणीनंतर ठरवलेले उपचार.','परामर्श के बाद तय की गई थेरेपी।']],[['Diet and lifestyle advice','आहार व दिनचर्या सल्ला','आहार और दिनचर्या सलाह'],['Seasonal routine and food guidance.','ऋतुचर्या आणि आहाराबाबत मार्गदर्शन.','ऋतुचर्या और भोजन संबंधी मार्गदर्शन।']],[['Dispensary','औषधालय','औषधालय'],['Medicines as prescribed. You may also buy elsewhere.','चिठ्ठीनुसार औषधे. ती तुम्ही बाहेरूनही घेऊ शकता.','पर्चे के अनुसार दवाएँ। आप बाहर से भी ले सकते हैं।']]],
+ rates:[['First consultation','पहिली तपासणी','पहला परामर्श',300],['Follow-up','पुनर्तपासणी','दोबारा परामर्श',200],['Abhyanga with steam','अभ्यंग व स्वेदन','अभ्यंग और स्वेदन',900],['Shirodhara (one session)','शिरोधारा (एक सत्र)','शिरोधारा (एक सत्र)',1200],['Basti (one session)','बस्ती (एक सत्र)','बस्ती (एक सत्र)',600],['Nasya (one session)','नस्य (एक सत्र)','नस्य (एक सत्र)',300],['Janu Basti (one session)','जानुबस्ती (एक सत्र)','जानु बस्ती (एक सत्र)',500],['Diet consultation','आहार सल्ला','आहार परामर्श',250]],
+ icon:'<path d="M8 24h32c0 11-6 18-16 18S8 35 8 24zM24 24c-2-9 2-17 13-20 1 11-3 18-13 20zM24 24C22 15 17 11 9 10c0 8 5 13 15 14z"/>' }
+};
+
+/* ---------- Read the link: ?clinic= &doctor= &area= &type= &phone= &lang= ---------- */
+const q=new URLSearchParams(location.search);
+const clean=(k,n)=>(q.get(k)||'').replace(/[\p{Cc}\p{Cf}<>]/gu,m=>/[\u200c\u200d]/.test(m)?m:' ').replace(/\s+/g,' ').trim().slice(0,n);
+const P={clinic:clean('clinic',70),area:clean('area',50),doctor:clean('doctor',60).replace(/^(dr\.?\s+|dr\.|डॉ\.?\s*|डॉक्टर\s+)/i,'')};
+let digits=(q.get('phone')||'').replace(/\D/g,'').replace(/^0+/,'');
+if(digits.length===12&&digits.startsWith('91'))digits=digits.slice(2);
+if(!/^\d{10}$/.test(digits))digits='';
+const mobile=/^[6-9]/.test(digits);
+let type=clean('type',12).toLowerCase(); if(!Object.hasOwn(TYPES,type))type='clinic';
+let L=Math.max(0,['en','mr','hi'].indexOf(q.get('lang'))), tri=false;
+const personal=!!(P.clinic||P.doctor||digits);
+if(personal){const m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.append(m)}
+
+/* ---------- Draw ---------- */
+const $=i=>document.getElementById(i), t=a=>a[L], LANGS=['en','mr','hi'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const order=()=>[L,...[1,2,0].filter(i=>i!==L)];
+const each=f=>(tri?order():[L]).map(i=>`<span class="tri" lang="${LANGS[i]}">${f(i)}</span>`).join('');
+
+function draw(){
+  const D=TYPES[type], name=P.clinic||(P.doctor?'':t(D.name)), dr=P.doctor&&(['Dr. ','डॉ. ','डॉ. '][L]+P.doctor);
+  const shown=name||dr, area=P.area||(personal?'':['Saphale, Palghar','सफाळे, पालघर','सफाले, पालघर'][L]);
+  document.documentElement.lang=LANGS[L]; document.body.dataset.type=type;
+  document.title=shown+' · '+t(T.barSmall);
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(T[e.dataset.t]));
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===L));
+  document.querySelectorAll('.tribtn').forEach(b=>{b.textContent=t(tri?T.triOff:T.triOn);b.setAttribute('aria-pressed',tri)});
+
+  $('ribbonText').textContent=(personal
+    ?[`Sample demo by PrintSahaj, made to show ${shown} how their website could look. This is not their official website, and services and rates are Sample Demo Data.`,`${shown} यांची वेबसाइट कशी दिसू शकेल हे दाखवणारा PrintSahaj चा नमुना डेमो. ही त्यांची अधिकृत वेबसाइट नाही. सेवा व दर नमुना आहेत.`,`${shown} की वेबसाइट कैसी दिख सकती है, यह दिखाने वाला PrintSahaj का नमूना डेमो। यह उनकी आधिकारिक वेबसाइट नहीं है। सेवाएँ और दरें नमूना हैं।`]
+    :['Sample demo by PrintSahaj. This clinic, its doctors and rates are Sample Demo Data. See it as:','PrintSahaj चा नमुना डेमो. हे क्लिनिक, डॉक्टर व दर नमुना आहेत. प्रकार निवडा:','PrintSahaj का नमूना डेमो। यह क्लिनिक, डॉक्टर और दरें नमूना हैं। प्रकार चुनें:'])[L];
+  $('types').hidden=personal;
+  $('types').innerHTML=Object.entries(TYPES).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===type}">${t(v.label)}</button>`).join('');
+
+  $('headName').textContent=$('signName').textContent=$('certName').textContent=$('visitName').textContent=shown;
+  const lead=personal?(name?dr:''):t(D.docs[0][0]);
+  $('demoPill').hidden=!personal; $('brandLogo').hidden=personal;
+  $('brandSub').textContent=personal?[lead,area].filter(Boolean).join(' · '):['Website by PrintSahaj','PrintSahaj ची वेबसाइट','PrintSahaj की वेबसाइट'][L];
+  $('eyebrow').textContent=[lead,area].filter(Boolean).join(' · ')||shown;
+  $('heroWebp').srcset=`assets/hero-${type}.webp`; $('heroImg').src=`assets/hero-${type}.jpg`;
+  $('heroImg').alt={clinic:'Doctor talking with a mother and child in a bright clinic consultation room',dental:'Smiling dentist standing beside a dental chair in a modern dental clinic',hospital:'Friendly staff and doctor in a bright hospital reception and corridor',lab:'Lab technician working with a diagnostic analyser in a pathology laboratory',ayush:'Ayurvedic doctor checking a patient\'s pulse in an Ayurveda clinic'}[type];
+  $('signSub').textContent=[lead,area].filter(Boolean).join(' · ');
+  $('h1').textContent=t(D.h1); $('heroSub').textContent=t(T.heroSub);
+  $('icon').innerHTML=D.icon;
+
+  const greet=encodeURIComponent(['Hello, I would like an appointment.','नमस्कार, मला अपॉइंटमेंट हवी आहे.','नमस्ते, मुझे अपॉइंटमेंट चाहिए।'][L]);
+  const pretty='+91 '+digits.slice(0,5)+' '+digits.slice(5);
+  const WAICON="<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7a10 10 0 0 0 3.9 3.4c1.4.6 2 .7 2.7.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z\"/></svg>";
+  const PHONEICON="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z\"/></svg>";
+  $('acts').innerHTML=(digits
+    ?`<a class="btn" href="tel:+91${digits}">${PHONEICON}${t(T.call)} ${pretty}</a>`+(mobile?`<a class="btn line" target="_blank" rel="noopener" href="https://wa.me/91${digits}?text=${greet}">${WAICON}${t(T.wa)}</a>`:'')
+    :personal
+    ?`<button class="btn demo">${PHONEICON}${t(T.call)}</button><button class="btn line demo">${WAICON}${t(T.wa)}</button>`
+    :`<a class="btn" href="tel:+${PS_WHATSAPP}">${PHONEICON}${t(T.call)} +91 96507 44197</a><a class="btn waBtn" target="_blank" rel="noopener" href="https://wa.me/${PS_WHATSAPP}?text=${greet}">${WAICON}${t(T.wa)}</a>`)+`<a class="btn line" href="#rates">${t(T.seeRates)}</a>`;
+  $('toast').textContent=t(T.noPhone);
+  if(digits)$('visitPhone').innerHTML=`<a href="tel:+91${digits}">${pretty}</a>`; else if(personal)$('visitPhone').textContent=t(T.phoneHere); else $('visitPhone').innerHTML=`<a href="tel:+${PS_WHATSAPP}">+91 96507 44197</a>`;
+
+  const SVCICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M12 8v6M9 11h6"/></svg>';
+  $('svc').innerHTML=D.svc.map(([a,b])=>`<li><div class="svcIco">${SVCICO}</div><h3>${t(a)}</h3><p class="soft">${t(b)}</p></li>`).join('');
+  $('rateRows').innerHTML=D.rates.map(r=>`<tr><td>${each(i=>r[i])}</td><td>${rs(r[3])}</td></tr>`).join('');
+  const items=D.rates.slice(0,3).filter((r,i)=>!(i===1&&['clinic','ayush','hospital'].includes(type))); // first visit and follow-up never share a bill
+  $('billRows').innerHTML=items.map(r=>`<tr><td>${t(r)}</td><td>${rs(r[3])}</td></tr>`).join('')+`<tr><td>${t(T.total)}</td><td>${rs(items.reduce((s,r)=>s+r[3],0))}</td></tr>`;
+
+  // A real doctor's name is never shown beside an invented degree or number
+  const docs=personal?[[dr||t(T.yourDoc),t(T.yourQual),t(T.yourReg)]]:D.docs.map((d,i)=>[t(d[0]),d[1],'SAMPLE-0000'+(i+1),1]);
+  const portrait=i=>personal&&!P.doctor?`<div class="docPh"><svg viewBox="0 0 72 84" aria-hidden="true"><circle cx="36" cy="30" r="15" fill="currentColor"/><path d="M8 84c0-22 11-33 28-33s28 11 28 33z" fill="currentColor"/></svg></div>`
+    :`<picture><source type="image/webp" srcset="assets/doctor-portrait${i===0?'-f':''}.webp"><img class="docPhoto" src="assets/doctor-portrait${i===0?'-f':''}.jpg" alt="${esc(docs[i][0])}" width="600" height="600" loading="lazy"></picture>`;
+  $('docs').innerHTML=docs.map((d,i)=>`<div class="doc">${portrait(i)}<div><h3>${esc(d[0])}</h3>${d[3]?`<span class="sample">${t(T.sample)}</span>`:''}<dl><dt>${t(T.qual)}</dt><dd>${d[1]}</dd><dt>${t(T.reg)}</dt><dd>${d[2]}</dd><dt>${t(T.council)}</dt><dd>${t(D.council)}</dd></dl></div></div>`).join('');
+
+  $('rightList').innerHTML=RIGHTS.map(r=>`<li><div>${each(i=>`<h3>${r[i][0]}</h3><p class="soft">${r[i][1]}</p>`).replace(/span/g,'div')}</div></li>`).join('');
+  $('visitArea').textContent=area; $('hoursText').textContent=t(D.hours);
+  $('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(personal?[shown,P.area,'Maharashtra'].filter(Boolean).join(', '):'Saphale, Palghar, Maharashtra');
+
+  const sec=['Section','कलम','धारा'][L];
+  $('need').innerHTML=NEED.map(n=>`<li><b>${t(n[0])}</b><span>${sec} ${n[1]}</span><span class="${n[3]?'web':''}">${t(n[2])}</span></li>`).join('');
+  $('steps').innerHTML=STEPS.map(s=>`<li><b>${t(s[0])}</b><span class="soft">${t(s[1])}</span></li>`).join('');
+  const msg=personal?`Hi Satyam, I saw the sample website for ${shown}${P.area?', '+P.area:''}. I would like a website like this.`:`Hi Satyam, I saw the PrintSahaj ${TYPES[type].label[0]} website demo. I would like a website like this.`;
+  document.querySelectorAll('.wa').forEach(a=>a.href=`https://wa.me/${PS_WHATSAPP}?text=${encodeURIComponent(msg)}`);
+  $('foot').textContent=$('ribbonText').textContent.replace(/ See it as:| प्रकार निवडा:| प्रकार चुनें:/,'');
+  if(!$('entry').hidden)showEntry();
+}
+function showEntry(){
+  $('entry').innerHTML=`<h3>${t(T.entryT)}</h3><p>${esc($('cname').value)} · ${esc($('cphone').value)}</p><p>${esc($('ctext').value)}</p><p class="note">${t(T.entryN)}</p>`;
+  $('entry').hidden=false;
+}
+$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b){L=+b.dataset.l;draw()}});
+$('types').addEventListener('click',e=>{const b=e.target.closest('button');if(b){type=b.dataset.k;draw();$('types').querySelector('[aria-pressed=true]').focus()}});
+document.querySelectorAll('.tribtn').forEach(b=>b.addEventListener('click',()=>{const y=b.getBoundingClientRect().top;tri=!tri;draw();scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'})}));
+$('acts').addEventListener('click',e=>{if(e.target.closest('.demo'))$('toast').hidden=false});
+$('cform').addEventListener('submit',e=>{e.preventDefault();showEntry()});
+$('src2').href='https://mls.org.in/assembly-bill/2026/bill-no-51/'+encodeURIComponent('संयुक्त समितीचा अहवाल - सन २०२६ चे वि.स.वि.क क्र.५१-इंग्रजी.pdf');
+draw();
+}
+</script>
+</body>
+</html>
