@@ -1116,3 +1116,4 @@ h1,h2,h3,h4{color:var(--navy)}
 }
 /* v22: form boxes stay white with the soft border */
 .fgrid input,.fgrid select,.fgrid textarea{background:#fff}
+.pf input{color:var(--ink)}
