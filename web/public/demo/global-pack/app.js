@@ -188,7 +188,7 @@ const mapBox = () => `<div class="map-box">${LIVE
   ? `<iframe title="Global Pack Machinery on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${MAP_Q}&z=16&output=embed"></iframe>`
   : gmArt()}</div>`;
 
-/* ---------- enquiry form (saved in this browser only, as on the current demo) ---------- */
+/* ---------- enquiry form: opens WhatsApp with the details filled in, the visitor presses send there ---------- */
 function formHTML(pid, title) {
   return `<form class="eform" novalidate><h3>${esc(title)}</h3>
     <div class="fgrid">
@@ -203,7 +203,7 @@ function formHTML(pid, title) {
     </div>
     <p class="err" aria-live="polite"></p>
     <button class="btn btn-pri wide" type="submit">${ui('send')} Send enquiry</button>
-    <p class="note">Demo preview: enquiries are saved in this browser only and are not sent anywhere.</p>
+    <p class="note">WhatsApp opens with your details filled in. Press send there to reach our team.</p>
   </form>`;
 }
 document.addEventListener('submit', e => {
@@ -218,10 +218,14 @@ document.addEventListener('submit', e => {
   delete d.website;
   store('gpm_inquiries', { ...d, productName: prod ? prod.name : '', page: location.hash || '#home', at: new Date().toString() });
   track('inquiry', { product: d.product });
-  f.outerHTML = `<div class="eform"><div class="done"><span class="tick">${ui('check')}</span><h3>Thank you, ${esc(d.name.trim())}</h3>
-    <p>Your enquiry${prod ? ` for <b>${esc(prod.name)}</b>` : ''} is noted in this preview.</p>
-    <p class="note">Nothing was sent. On the live site it will reach the Global Pack team and show up in the CRM as a new enquiry.</p>
-    <a class="btn btn-wa" href="${esc(prod ? waFor(prod.name) : WA)}" target="_blank" rel="noopener">${waIcon()} Continue on WhatsApp</a></div></div>`;
+  const lines = [['Name', d.name], ['Mobile', d.mobile], ['Company', d.company], ['City', d.city], ['Machine', prod ? prod.name : 'Not sure yet, please suggest'], ['Requirement', d.msg]]
+    .filter(([, v]) => v && v.trim()).map(([k, v]) => `${k}: ${v.trim()}`);
+  const link = waText(`Hi, I would like a quote.\n${lines.join('\n')}`);
+  window.open(link, '_blank', 'noopener');
+  f.outerHTML = `<div class="eform"><div class="done"><span class="tick">${ui('check')}</span><h3>One last step, ${esc(d.name.trim())}</h3>
+    <p>Press send in WhatsApp and your enquiry${prod ? ` for <b>${esc(prod.name)}</b>` : ''} reaches our team.</p>
+    <a class="btn btn-wa" href="${esc(link)}" target="_blank" rel="noopener">${waIcon()} Open WhatsApp again</a>
+    <p class="note">No WhatsApp? Call us on <a href="${TEL}">${esc(PHONE_TXT)}</a>.</p></div></div>`;
 });
 const modal = $('#modal'), mBody = $('#mBody');
 let lastFocus = null;
@@ -269,7 +273,8 @@ drawer.addEventListener('click', e => { if (e.target === drawer || e.target.clos
 /* search: one index of categories and machines */
 const INDEX = [...C.categories.map(c => ({ t: c.name, h: '#c-' + c.id, k: 'Category', img: catImg(c), i: c.icon })),
   ...C.products.map(p => ({ t: p.name, h: '#p-' + p.id, k: CAT[p.category].name, img: p.image, i: CAT[p.category].icon }))];
-const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ');
+/* common spellings of the same word, so "labeling" and "vaccum" still find the machine */
+const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/label+ing/g, 'labelling').replace(/vac+u+m/g, 'vacuum');
 const find = text => { const w = norm(text).split(/\s+/).filter(Boolean); return w.length ? INDEX.filter(x => w.every(v => norm(x.t + ' ' + x.k).includes(v))) : []; };
 const q = $('#q'), sres = $('#sres'), sform = $('#sform');
 function hideResults() { sres.hidden = true; sres.innerHTML = ''; }
@@ -280,7 +285,10 @@ q.addEventListener('input', () => {
   sres.innerHTML = hits.length ? hits.map(x => `<a href="${esc(x.h)}"><span class="mt">${x.img ? `<img src="${esc(x.img)}" alt="">` : ui(x.i)}</span><span><b>${esc(x.t)}</b><small>${esc(x.k)}</small></span></a>`).join('')
     : `<p class="none">No machine found. Try a shorter word, or <button class="lnk enq" type="button">send your requirement</button>.</p>`;
 });
-sform.addEventListener('submit', e => { e.preventDefault(); const v = q.value.trim(); hideResults(); q.blur(); location.hash = 'products'; setTimeout(() => { const f = $('#pfilter'); if (f) { f.value = v; f.dispatchEvent(new Event('input')); } }, 0); closeSearch(); });
+sform.addEventListener('submit', e => { e.preventDefault(); const v = q.value.trim(); hideResults(); q.blur(); closeSearch();
+  const apply = () => { const f = $('#pfilter'); if (f) { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); } };
+  /* the page is drawn on hashchange, so filter after that */
+  if (location.hash === '#products') apply(); else { window.addEventListener('hashchange', apply, { once: true }); location.hash = 'products'; } });
 document.addEventListener('click', e => { if (e.target.closest('#sres a')) { hideResults(); q.value = ''; closeSearch(); } else if (!e.target.closest('#sform')) hideResults(); });
 const sBtn = $('#sBtn');
 function closeSearch() { document.body.classList.remove('sopen'); sBtn.setAttribute('aria-expanded', 'false'); }

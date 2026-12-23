@@ -587,7 +587,7 @@ window.CATALOGUE = {
     "assets/img/p/jumbo-band-sealer-machine-5.webp?v=2"
    ],
    "description": [
-    "Continues Band sealer is one of the best sealing machines which is specially designed for high production pouch sealing machine. Continuous band Sealer Comprised of power On Off switch, Variable Speed DC Drive, Cooling Blower, Special Digital Temperature controller & Conveyor Belt, which can be adjusted according to the pouch. The set point of temperature in Continuous band sealer machine is kept according to the speed of band sealer and the thickness of the pouch. The Only Accessories which need to be changed time to time in band sealer is Teflon belt.",
+    "Continuous Band Sealer is one of the best sealing machines which is specially designed for high production pouch sealing machine. Continuous band Sealer Comprised of power On Off switch, Variable Speed DC Drive, Cooling Blower, Special Digital Temperature controller & Conveyor Belt, which can be adjusted according to the pouch. The set point of temperature in Continuous band sealer machine is kept according to the speed of band sealer and the thickness of the pouch. The Only Accessories which need to be changed time to time in band sealer is Teflon belt.",
     "The pouch is inserted between the revolving pulley and it passes from hot sealing jaws following cooling area, embossing wheel and then comes out with finished sealing. & Low maintenance with easy operation. Continuous Band Sealer is used to seal LD, Aluminium Foil Pouch, P.P., BOPP, Laminated Pouch, etc."
    ],
    "highlights": [
@@ -630,8 +630,8 @@ window.CATALOGUE = {
     "Heating Jaw": "Brass material for better bonding",
     "Max Conveyor load": "30kg",
     "Conveyor length": "2000mm",
-    "Body Material": "MS With Powder Coted",
-    "Type of Material": "LD, BOPP, ALLU. Laminated Pouch Metallic Pouch",
+    "Body Material": "MS with powder coating",
+    "Type of Material": "LD, BOPP, Aluminium, Laminated Pouch, Metallic Pouch",
     "Approx. Weight": "250 Kg",
     "Type of Sealing": "Diamond sealing"
    }
