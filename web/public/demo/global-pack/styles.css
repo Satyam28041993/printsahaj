@@ -1106,6 +1106,7 @@ h1,h2,h3,h4{color:var(--navy)}
 @media (max-width:760px){
   .hc-img{right:5%;width:90%;height:260px;max-height:260px;object-position:center bottom}
   .hero-classic .hero-in{padding-bottom:286px}
+}
 
 /* ===== v23: product page, mobile first ===== */
 .pv-back{display:none}
