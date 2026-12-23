@@ -81,11 +81,12 @@ const waIcon = (cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidde
 const LOGO = `<img class="gpm-logo" src="assets/img/logo/global-pack-logo-v2.webp" alt="" width="900" height="158">`;
 
 /* ---------- picks (all from the client's own catalogue and listings) ---------- */
+/* Banner: the client's own machine photos (23 Dec 2026). Only the background is removed, the machines are not redrawn or retouched. */
 const SLIDES = [
-  { img:'assets/img/hero/m1.webp', th:'assets/img/hero/t1.webp', label:'Band sealers', type:'Band Sealing.', title:'Continuous band sealers', w:760, h:682 },
-  { img:'assets/img/hero/m2.webp', th:'assets/img/hero/t2.webp', label:'Liquid filling', type:'Liquid Filling.', title:'Liquid filling machines', w:760, h:526 },
-  { img:'assets/img/hero/m3.webp', th:'assets/img/hero/t3.webp', label:'Pouch packing', type:'Pouch Packing.', title:'Pouch packaging machines', w:381, h:760 },
-  { img:'assets/img/hero/m4.webp', th:'assets/img/hero/t4.webp', label:'Shrink wrapping', type:'Shrink Wrapping.', title:'Shrink wrapping machines', w:760, h:541 }
+  { img:'assets/img/hero/band-sealer.webp', type:'Band Sealing.', w:1365, h:1400 },
+  { img:'assets/img/hero/shrink-wrapping.webp', type:'Shrink Wrapping.', w:1322, h:1053 },
+  { img:'assets/img/hero/pouch-packing.webp', type:'Pouch Packing.', w:727, h:633 },
+  { img:'assets/img/hero/flow-wrap.webp', type:'Flow Wrapping.', w:1154, h:837 }
 ];
 const HOME_CATS = ['automatic-pouch-packaging-machine', 'continuous-band-sealer-machine', 'shrink-wrapping-machine', 'liquid-filling-machine', 'vacuum-packaging-machine', 'cup-sealing-machine', 'box-strapping-machine', 'batch-coding-machine'];
 const FEATURED = ['vertical-band-sealer-machine', 'automatic-l-sealer-with-shrink-tunnel-machine', 'automatic-liquid-filling-machine', 'vffs-cup-filler-machine', 'vacuum-packaging-machine', 'automatic-cup-sealing-machine', 'semi-automatic-bottle-labelling-machine', 'hand-coder-machine'];
@@ -364,7 +365,7 @@ V.home = () => `
     <div class="hc-bg" aria-hidden="true"><span class="hc-glow"></span>${SLIDES.map((x, i) => `<img class="hc-img${i ? '' : ' on'}" src="${x.img}" alt="" width="${x.w}" height="${x.h}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('')}<span class="hc-veil"></span></div>
     <div class="wrap hero-in">
       <div class="hero-t">
-        <h1><span class="hc-sr">Packaging machines for band sealing, liquid filling, pouch packing and shrink wrapping</span><span class="hc-l1" aria-hidden="true">Packaging Machines for</span><span class="hc-type" aria-hidden="true"><b>${esc(SLIDES[0].type)}</b><i class="hc-caret"></i></span></h1>
+        <h1><span class="hc-sr">Packaging machines for band sealing, shrink wrapping, pouch packing and flow wrapping</span><span class="hc-l1" aria-hidden="true">Packaging Machines for</span><span class="hc-type" aria-hidden="true"><b>${esc(SLIDES[0].type)}</b><i class="hc-caret"></i></span></h1>
           <p class="hc-since">Made in Vasai since ${CO.established}, built to your product and pack size.</p>
           <div class="ctas"><a class="btn btn-pri lg" href="#enquire" data-scroll>Get a Quote ${ui('arrow')}</a><a class="btn btn-wa lg" href="${esc(waText('Hi, I would like details of your packaging machines.'))}" target="_blank" rel="noopener">${waIcon()} WhatsApp Us</a></div>
       </div>
