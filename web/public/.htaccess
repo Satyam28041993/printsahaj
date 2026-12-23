@@ -71,3 +71,12 @@ SetEnvIf Request_URI "^/demo(/|$)" CLIENT_DEMO
 <IfModule mod_headers.c>
   Header always set X-Robots-Tag "noindex, nofollow" env=CLIENT_DEMO
 </IfModule>
+
+# /clinic-demo-preview/ is an unlisted static clinic compliance demo for
+# client review. DirectorySlash (above) keeps /clinic-demo-preview →
+# /clinic-demo-preview/ so relative assets/ links resolve. Not linked from
+# nav or sitemap; the page also carries a robots noindex meta tag.
+SetEnvIf Request_URI "^/clinic-demo-preview(/|$)" CLINIC_DEMO_PREVIEW
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow" env=CLINIC_DEMO_PREVIEW
+</IfModule>

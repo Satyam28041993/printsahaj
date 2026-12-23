@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "public/crm/demo/**",
     // Client website demos: plain static sites, not part of this Next.js app.
     "public/demo/**",
+    // Unlisted clinic compliance demo preview (static HTML + assets).
+    "public/clinic-demo-preview/**",
   ]),
 ]);
 
