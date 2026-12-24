@@ -3,6 +3,7 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import FooterMotionGate from "./FooterMotionGate";
 import { printSahajSite } from "@content/site";
+import { servicePath, services } from "@content/services";
 import { tools } from "@content/tools";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/data/contact";
 
@@ -128,6 +129,7 @@ function FooterWordmark({ name }: { name: string }) {
 export default function SiteFooter() {
   const { brand, nav, footer, ctas } = printSahajSite;
   const toolLinks = tools.items.map((item) => ({ label: item.name, href: item.href }));
+  const serviceLinks = services.map((item) => ({ label: item.name, href: servicePath(item.slug) }));
   // The header now calls instead; the footer keeps the way into the project form.
   // Home sits first in the header; the footer list starts at Solutions as before.
   const exploreLinks = [...nav.links.filter((link) => link.href !== "/"), footer.caseStudies, ctas.primary];
@@ -157,7 +159,8 @@ export default function SiteFooter() {
             </ul>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+            <Column heading="Services" links={serviceLinks} />
             <Column heading="Tools" links={toolLinks} />
             <Column heading="Explore" links={exploreLinks} />
             <Column heading="Legal" links={footer.legal} />

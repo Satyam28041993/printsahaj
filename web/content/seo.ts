@@ -51,6 +51,41 @@ export const indexablePages: IndexablePage[] = [
     updated: "2026-12-24",
   },
   {
+    path: "/solutions/website-development/",
+    title: "Website Development Company in Vasai, Mumbai | PrintSahaj",
+    description:
+      "Business websites for manufacturers, printers and service companies in Vasai, Mumbai and across India. See websites we built and what goes into them.",
+    updated: "2026-12-24",
+  },
+  {
+    path: "/solutions/custom-crm-development/",
+    title: "Custom CRM Development Company | PrintSahaj",
+    description:
+      "Custom CRM software with TradeIndia and IndiaMART leads, follow-ups, quotations and stock. See CRMs we built and try a live demo with sample data.",
+    updated: "2026-12-24",
+  },
+  {
+    path: "/solutions/erp-for-printing-packaging/",
+    title: "ERP Software for Printing & Packaging | PrintSahaj",
+    description:
+      "ERP for printing and packaging companies: job cards, plates and dies, production, stock, quality and dispatch in one system. See Flexora, our label ERP.",
+    updated: "2026-12-24",
+  },
+  {
+    path: "/solutions/ai-automation/",
+    title: "AI & Business Process Automation Services | PrintSahaj",
+    description:
+      "Automate lead entry, reminders, reports and document work. AI and business process automation services from PrintSahaj, starting with one small task.",
+    updated: "2026-12-24",
+  },
+  {
+    path: "/solutions/digital-marketing/",
+    title: "SEO & Digital Marketing Company in Vasai | PrintSahaj",
+    description:
+      "SEO audits, landing pages, tracking and lead follow-up for businesses in Vasai, Mumbai and across India. Honest reporting, no backlink packages.",
+    updated: "2026-12-24",
+  },
+  {
     path: "/products/",
     title: "Products | PrintVerify, Flexora & CRM | PrintSahaj",
     description:

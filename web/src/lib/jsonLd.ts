@@ -75,3 +75,9 @@ export const siteJsonLd = {
     },
   ],
 };
+
+/** Who offers a service and where. Points at the business entity above. */
+export const SERVICE_AREA_JSON_LD = {
+  provider: { "@id": SERVICE_ID },
+  areaServed: { "@type": "Country", name: "India" },
+};
