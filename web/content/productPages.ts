@@ -157,6 +157,8 @@ export interface WorkProject {
   points?: string[];
   image: string;
   alt: string;
+  /** The client's live site. The whole card opens it in a new tab. */
+  url?: string;
   /** What the reader is looking at, where the picture needs explaining. */
   note?: string;
 }
@@ -170,12 +172,13 @@ export interface WorkProject {
 export const workPage = {
   websites: {
     heading: "Client websites",
-    intro: "Websites we built for printers, packaging makers and other businesses. Client logos in the pictures are blurred on purpose.",
+    intro: "Websites we built for printers, packaging makers and other businesses. Client logos in the pictures are blurred on purpose. Click a website to open it.",
     items: [
       {
         name: "Prakruti Graphic Pvt Ltd (PGPL Group)",
         meta: "Label printing · Vasai East",
         body: "A website for a label printer, with its products, a gallery and a quote request on the first screen.",
+        url: "https://pgpltechprint.com/",
         image: "/showcase/web-pgpl-full.webp",
         alt: "PGPL Group website home page for a label printer, built by PrintSahaj",
       },
@@ -183,6 +186,7 @@ export const workPage = {
         name: "Tricil Packaging",
         meta: "Flexible packaging · Vasai East",
         body: "Pouches, rolls, cartons and BOPP films each get their own section, along with machinery and certificates.",
+        url: "https://tricil.in/",
         image: "/showcase/web-tricil.webp",
         alt: "Tricil Packaging website home page with the heading Packaging Perfection",
       },
@@ -190,6 +194,7 @@ export const workPage = {
         name: "Shalom Print",
         meta: "Digital printing · Vasai East",
         body: "An online print shop in Hinglish. The customer sees the price for stickers or visiting cards first, then sends the order on WhatsApp.",
+        url: "https://shalomprint.printsahaj.com/",
         image: "/showcase/web-shalom.webp",
         alt: "Shalom Print website home page inviting customers to order printing from home on WhatsApp",
       },
@@ -197,6 +202,7 @@ export const workPage = {
         name: "Propack Industries",
         meta: "Flexible packaging · Vasai East",
         body: "A website for a flexible packaging manufacturer, with product pages, a gallery, the production process and a WhatsApp quote button.",
+        url: "https://propackind.in/",
         image: "/showcase/web-propack.webp",
         alt: "Propack Industries website home page showing printed pouches and a WhatsApp quote button",
       },
@@ -204,6 +210,7 @@ export const workPage = {
         name: "Ashokraj Industries",
         meta: "Perforated metal · Vasai East",
         body: "A website for a perforated metal manufacturer, arranged by product and by the industries it serves.",
+        url: "https://ashokrajindustries.com/",
         image: "/showcase/web-ashokraj.webp",
         alt: "Ashokraj Industries website home page: Precision perforated metal solutions",
       },

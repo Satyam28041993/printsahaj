@@ -57,7 +57,7 @@ export function ProjectSection({
       <p className="mt-3 text-sm leading-relaxed text-muted">{intro}</p>
       <ul className="mt-6 grid gap-6 sm:grid-cols-2">
         {items.map((item) => (
-          <li key={item.name} className="surface-card overflow-hidden rounded-2xl">
+          <li key={item.name} className="surface-card relative overflow-hidden rounded-2xl">
             {/* Static export ships images unoptimized; next/image is not used on this site. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -70,7 +70,22 @@ export function ProjectSection({
               className="aspect-[16/9] h-auto w-full border-b border-hairline object-cover object-top"
             />
             <div className="p-5">
-              <h3 className="font-display font-semibold text-primary">{item.name}</h3>
+              <h3 className="font-display font-semibold text-primary">
+                {item.url ? (
+                  // The ::after layer stretches this one link over the whole card.
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener"
+                    className="underline-offset-4 after:absolute after:inset-0 after:rounded-2xl hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent"
+                  >
+                    {item.name}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  item.name
+                )}
+              </h3>
               <p className="mt-1 text-xs text-muted">{item.meta}</p>
               <p className="mt-3 text-sm leading-relaxed text-muted">{item.body}</p>
               {item.points ? (
@@ -79,6 +94,11 @@ export function ProjectSection({
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
+              ) : null}
+              {item.url ? (
+                <p className="mt-3 text-sm font-semibold text-accent" aria-hidden="true">
+                  {new URL(item.url).hostname} ↗
+                </p>
               ) : null}
               {item.note ? <p className="mt-3 text-xs text-muted">{item.note}</p> : null}
             </div>
