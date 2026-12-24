@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { calculatorPages, type CalculatorPageContent } from "@content/calculators";
 import { flexpack } from "@content/flexpack";
 import { SITE_URL } from "@content/seo";
@@ -7,28 +8,16 @@ import { SITE_URL } from "@content/seo";
 const h2 = "font-display text-title font-semibold text-primary";
 
 function jsonLd(page: CalculatorPageContent) {
-  const url = `${SITE_URL}${page.path}`;
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Calculators", item: `${SITE_URL}/calculators/` },
-          { "@type": "ListItem", position: 2, name: page.name, item: url },
-        ],
-      },
-      {
-        "@type": "WebApplication",
-        name: page.name,
-        url,
-        description: page.lead,
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Any",
-        isAccessibleForFree: true,
-        publisher: { "@id": `${SITE_URL}/#organization` },
-      },
-    ],
+    "@type": "WebApplication",
+    name: page.name,
+    url: `${SITE_URL}${page.path}`,
+    description: page.lead,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    publisher: { "@id": `${SITE_URL}/#organization` },
   };
 }
 
@@ -42,6 +31,7 @@ export default function CalculatorPage({ page, children }: { page: CalculatorPag
   return (
     <div className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(page)) }} />
+      <BreadcrumbJsonLd trail={[{ name: "Calculators", path: "/calculators/" }, { name: page.name, path: page.path }]} />
       <nav aria-label="Breadcrumb" className="text-xs text-muted">
         <Link href="/calculators/" className="font-semibold text-accent underline-offset-4 hover:underline">
           Calculators

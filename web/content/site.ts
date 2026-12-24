@@ -73,6 +73,7 @@ export interface PrintSahajSite {
   footer: {
     lines: string[];
     copyright: string;
+    caseStudies: NavLink;
     legal: NavLink[];
   };
   meta: {
@@ -133,6 +134,7 @@ export const printSahajSite: PrintSahajSite = {
       "Deep expertise in printing & packaging",
     ],
     copyright: "© 2026 PrintSahaj. All rights reserved.",
+    caseStudies: { label: "Case studies", href: "/case-studies/" },
     legal: [
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
@@ -140,9 +142,9 @@ export const printSahajSite: PrintSahajSite = {
     ],
   },
   meta: {
-    title: "PrintSahaj — Technology, AI & Digital Solutions for Modern Businesses",
+    title: "PrintSahaj | Websites, CRM, ERP, AI & Print Tools",
     description:
-      "Website development, custom CRM and ERP software, AI and automation, and print and packaging tools from PrintSahaj in Vasai East. Serving Mumbai, Vasai-Virar, Palghar and India.",
+      "Websites, custom CRM and ERP software, AI automation, and print and packaging tools from PrintSahaj in Vasai East, serving Mumbai, Palghar and all India.",
   },
   contact: {
     email: EMAIL,

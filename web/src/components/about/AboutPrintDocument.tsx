@@ -18,7 +18,8 @@ export default function AboutPrintDocument() {
         </header>
 
         <p className="about-print__kicker">{company.eyebrow}</p>
-        <h1>{company.headline}</h1>
+        {/* Not an h1: the page on screen already has the only one. */}
+        <p className="about-print__headline">{company.headline}</p>
         <p className="about-print__lede">{company.supporting}</p>
         <p className="about-print__philosophy">{company.philosophy}</p>
         <p className="about-print__process">

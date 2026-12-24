@@ -75,8 +75,7 @@ ErrorDocument 404 /404.html
 
 # /prisha/ is a family page (Prisha's Learning Hub), not part of the site:
 # keep it out of search engines. The page also carries a robots noindex meta
-# tag. robots.txt Disallows /prisha/; this header still covers crawlers that
-# fetch the URL anyway.
+# tag. Do not Disallow it in robots.txt: a blocked crawler cannot see noindex.
 SetEnvIf Request_URI "^/prisha(/|$)" PRISHA_PAGE
 <IfModule mod_headers.c>
   Header always set X-Robots-Tag "noindex, nofollow, noarchive" env=PRISHA_PAGE

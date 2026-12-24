@@ -3350,7 +3350,7 @@ details[open] .faq-chevron {
     background: #fff;
   }
 
-  .about-print h1,
+  .about-print .about-print__headline,
   .about-print h2,
   .about-print .about-print__brand,
   .about-print .about-print__role,
@@ -3359,7 +3359,7 @@ details[open] .faq-chevron {
     color: #111;
   }
 
-  .about-print h1 {
+  .about-print .about-print__headline {
     margin: 0 0 10pt;
     font-size: 20pt;
     line-height: 1.2;

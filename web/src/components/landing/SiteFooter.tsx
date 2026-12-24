@@ -130,7 +130,7 @@ export default function SiteFooter() {
   const toolLinks = tools.items.map((item) => ({ label: item.name, href: item.href }));
   // The header now calls instead; the footer keeps the way into the project form.
   // Home sits first in the header; the footer list starts at Solutions as before.
-  const exploreLinks = [...nav.links.filter((link) => link.href !== "/"), ctas.primary];
+  const exploreLinks = [...nav.links.filter((link) => link.href !== "/"), footer.caseStudies, ctas.primary];
 
   return (
     <footer className="site-footer" data-inview="false">
