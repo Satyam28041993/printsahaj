@@ -218,6 +218,7 @@ export const workPage = {
         name: "GR8 Offices",
         meta: "Coworking and managed offices · Dadar",
         body: "Visitors search for office space by type, city, area and team size, then read about coworking, private and virtual offices.",
+        url: "https://gr8offices.com/",
         image: "/showcase/web-gr8.webp",
         alt: "GR8 Offices website home page with a search for coworking and managed office spaces",
       },
