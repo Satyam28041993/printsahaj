@@ -5,6 +5,7 @@ import CtaButton from "@/components/landing/CtaButton";
 import { workPage } from "@content/productPages";
 import { printSahajSite } from "@content/site";
 import { home } from "@content/home";
+import { ProjectSection } from "@/components/PageSections";
 import { metadataForPath } from "@/lib/seo";
 
 export const metadata: Metadata = metadataForPath("/work/");
@@ -18,32 +19,13 @@ export default function WorkPage() {
       title="Work"
       description={home.selectedWork.supporting}
     >
-      <h2 className="mt-12 font-display text-title font-semibold text-primary">{workPage.websites.heading}</h2>
-      <p className="mt-3 text-sm leading-relaxed text-muted">{workPage.websites.intro}</p>
-      <ul className="mt-6 space-y-6">
-        {workPage.websites.items.map((site) => (
-          <li key={site.name} className="surface-card overflow-hidden rounded-2xl">
-            {/* Static export ships images unoptimized; next/image is not used on this site. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={site.shot.src}
-              width={site.shot.width}
-              height={site.shot.height}
-              alt={site.shot.alt}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[16/9] h-auto w-full object-cover"
-              style={{ objectPosition: site.shot.position }}
-            />
-            <div className="p-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">{site.trade}</p>
-              <h3 className="mt-3 font-display text-title font-semibold text-primary">{site.name}</h3>
-              <p className="mt-1 text-sm text-muted">{site.site}</p>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{site.body}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <ProjectSection {...workPage.websites} className="mt-12" />
+      <ProjectSection {...workPage.crms} className="mt-16" />
+      <div className="mt-6">
+        <CtaButton href={workPage.crms.cta.href} variant="ghost">
+          {workPage.crms.cta.label}
+        </CtaButton>
+      </div>
       <h2 className="mt-16 font-display text-title font-semibold text-primary">{workPage.products.heading}</h2>
       <p className="mt-3 text-sm leading-relaxed text-muted">{workPage.products.intro}</p>
       <ul className="mt-6 space-y-4">

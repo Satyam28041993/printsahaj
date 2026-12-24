@@ -95,10 +95,6 @@ export const flexoraPage = {
         answer: "Flexographic label printers. The stages, screens and words follow a label job, from the order to the finished rolls.",
       },
       {
-        question: "Does Flexora include HR?",
-        answer: "Flexora is an ERP + HRMS product, so it is meant to cover the plant and its people together. Ask us to walk you through the HR side for your team.",
-      },
-      {
         question: "Is the data in these pictures from a real plant?",
         answer: "No. The screens use sample data. We do not show a client's orders, stock or rates.",
       },
@@ -153,33 +149,138 @@ export const crmPage = {
   } satisfies HomeFaqContent,
 };
 
+export interface WorkProject {
+  name: string;
+  /** Trade and place, as Satyam gave them on 24 Dec 2026. */
+  meta: string;
+  body: string;
+  points?: string[];
+  image: string;
+  alt: string;
+  /** What the reader is looking at, where the picture needs explaining. */
+  note?: string;
+}
+
+/**
+ * Clients named here were cleared by Satyam on 24 Dec 2026. Not shown yet:
+ * the Applied Techno website and the Inpack CRM, because neither is live.
+ * Pictures carry no client logo and no customer data: sample data or blurred.
+ * All images are 16:9.
+ */
 export const workPage = {
   websites: {
     heading: "Client websites",
-    intro: "Websites we built for printing, packaging and industrial companies. Logos and contact details in the pictures are blurred on purpose.",
+    intro: "Websites we built for printers, packaging makers and other businesses. Client logos in the pictures are blurred on purpose.",
     items: [
       {
-        name: "PGPL Group",
-        site: "pgpltechprint.com",
-        trade: "Label printing",
-        body: "A website for a label printer, with its products, a gallery and a quote request that is easy to reach from the first screen.",
-        shot: { src: "/showcase/web-pgpl-full.webp", width: 1200, height: 676, position: "top", alt: "PGPL Group website (pgpltechprint.com), home page built by PrintSahaj" },
-      },
-      {
-        name: "Ashokraj Industries",
-        site: "ashokrajindustries.com",
-        trade: "Perforated metal",
-        body: "A website for a perforated metal manufacturer, arranged by product and by the industries it serves, with a quote request on the first screen.",
-        shot: { src: "/showcase/web-ashokraj.webp", width: 1200, height: 750, position: "top", alt: "Ashokraj Industries website home page: Precision perforated metal solutions" },
+        name: "Prakruti Graphic Pvt Ltd (PGPL Group)",
+        meta: "Label printing · Vasai East",
+        body: "A website for a label printer, with its products, a gallery and a quote request on the first screen.",
+        image: "/showcase/web-pgpl-full.webp",
+        alt: "PGPL Group website home page for a label printer, built by PrintSahaj",
       },
       {
         name: "Tricil Packaging",
-        site: "tricil.in",
-        trade: "Flexible packaging",
-        body: "A website for a maker of BOPP films, pouches, rolls and cartons. On a phone, the products and the quote button come first.",
-        shot: { src: "/showcase/web-tricil-mobile.webp", width: 520, height: 1125, position: "50% 15%", alt: "Tricil Packaging website on a phone: Packaging Perfection, with buttons for products and a quote" },
+        meta: "Flexible packaging · Vasai East",
+        body: "Pouches, rolls, cartons and BOPP films each get their own section, along with machinery and certificates.",
+        image: "/showcase/web-tricil.webp",
+        alt: "Tricil Packaging website home page with the heading Packaging Perfection",
       },
-    ],
+      {
+        name: "Shalom Print",
+        meta: "Digital printing · Vasai East",
+        body: "An online print shop in Hinglish. The customer sees the price for stickers or visiting cards first, then sends the order on WhatsApp.",
+        image: "/showcase/web-shalom.webp",
+        alt: "Shalom Print website home page inviting customers to order printing from home on WhatsApp",
+      },
+      {
+        name: "Propack Industries",
+        meta: "Flexible packaging · Vasai East",
+        body: "A website for a flexible packaging manufacturer, with product pages, a gallery, the production process and a WhatsApp quote button.",
+        image: "/showcase/web-propack.webp",
+        alt: "Propack Industries website home page showing printed pouches and a WhatsApp quote button",
+      },
+      {
+        name: "Ashokraj Industries",
+        meta: "Perforated metal · Vasai East",
+        body: "A website for a perforated metal manufacturer, arranged by product and by the industries it serves.",
+        image: "/showcase/web-ashokraj.webp",
+        alt: "Ashokraj Industries website home page: Precision perforated metal solutions",
+      },
+      {
+        name: "GR8 Offices",
+        meta: "Coworking and managed offices · Dadar",
+        body: "Visitors search for office space by type, city, area and team size, then read about coworking, private and virtual offices.",
+        image: "/showcase/web-gr8.webp",
+        alt: "GR8 Offices website home page with a search for coworking and managed office spaces",
+      },
+    ] satisfies WorkProject[],
+  },
+  crms: {
+    heading: "CRM systems",
+    intro: "CRMs we built, each one shaped around how that team sells. The screens show sample data, or have the client's figures blurred.",
+    items: [
+      {
+        name: "Pactech Machinery",
+        meta: "Full CRM with stock · Vasai",
+        body: "One system from the first enquiry to material, production and dispatch for a machinery company.",
+        points: [
+          "Leads from TradeIndia and IndiaMART",
+          "Quotations and proforma invoices as PDF",
+          "Vendor purchase orders, goods receipt and raw material stock",
+          "Production orders, dispatch and field visits",
+          "Trading: sales, purchases and party balance",
+        ],
+        image: "/showcase/crm-pactech-trading.webp",
+        alt: "CRM trading screen with sales, purchases, GST and pending payment totals, filled with sample data",
+        note: "The Trading module, shown in our demo CRM with sample data.",
+      },
+      {
+        name: "Next Packaging",
+        meta: "Sales, service and HR CRM",
+        body: "Sales, dispatch, service and HR for a packaging machine team, on the web and on Android.",
+        points: [
+          "Leads, follow-ups and field visits",
+          "Quotation to proforma invoice, sales order and dispatch",
+          "Ready stock, spare parts and service tickets",
+          "Payment follow-ups",
+          "Staff attendance and leave",
+        ],
+        image: "/showcase/crm-next-packaging.webp",
+        alt: "CRM dashboard with total leads, won deals, follow-ups due and an activity table for each employee, filled with sample data",
+        note: "Dashboard with sample data.",
+      },
+      {
+        name: "Applied Techno Group",
+        meta: "Lead and tender CRM",
+        body: "A CRM that keeps regular leads and tenders in one place, with reminders so nothing is left waiting.",
+        points: [
+          "Kanban board for leads, and a separate list for tenders",
+          "Follow-up reminders",
+          "Quotations made from the product catalogue",
+          "Daily work report for each person",
+          "Warning when the same lead is entered twice",
+        ],
+        image: "/showcase/crm-applied-techno.webp",
+        alt: "CRM dashboard with a menu for kanban, tender, follow-ups, analytics, catalogue and quotations; figures are blurred",
+        note: "Original dashboard. The client's figures and names are blurred.",
+      },
+      {
+        name: "Lead Track CRM",
+        meta: "PrintSahaj product · Basic lead management",
+        body: "Enquiries from TradeIndia and IndiaMART come in on their own, so nobody has to copy them into a sheet.",
+        points: [
+          "Automatic lead fetch from TradeIndia and IndiaMART",
+          "Every lead with its status and owner",
+          "Follow-ups and customer list",
+          "Analytics and export",
+        ],
+        image: "/showcase/crm-lead-track.webp",
+        alt: "CRM board of TradeIndia leads in new, contacted, proposal and follow-up columns, filled with sample data",
+        note: "Platform leads, shown in our demo CRM with sample data.",
+      },
+    ] satisfies WorkProject[],
+    cta: { label: "Try the live CRM demo", href: "/crm/" },
   },
   products: {
     heading: "Our own products",

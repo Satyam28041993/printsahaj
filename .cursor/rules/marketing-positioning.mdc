@@ -30,9 +30,9 @@ Homepage: 4–6 verified projects, full list later on `/work`. Sibling apps live
 
 Internal inventory until Satyam confirms otherwise:
 
-- Flexora: Building. Do not describe unverified modules as live features.
-- Pactech Nexus: candidate portfolio project. Do not make an unsupported Live claim.
-- ATS / LeadTrack: hold from public portfolio. CONTENT GAP — PUBLIC NAME NEEDS CONFIRMATION. Do not guess ATS LeadTracker, ATS Lead Tracker, LeadTrack, or LeadTrack CRM as the public name.
+- Flexora: Live (Satyam, 24 Dec 2026: system ready). Do not describe unverified modules as live features.
+- Pactech Machinery CRM (repo PacTech-Nexus): cleared for the Work page by Satyam, 24 Dec 2026. Sample data only.
+- Applied Techno Group CRM (repo atsleadtracker), Next Packaging CRM and Lead Track CRM: public names cleared by Satyam, 24 Dec 2026. Applied Techno website and Inpack CRM are not live, so do not show them.
 - Aivy, SmartTrack, RuchiLeadBot, Ayesha, Birla Opus: hold.
 - Satyam photo/bio: CONTENT GAP.
 - Currently Building homepage section: optional. No placeholder/fake roadmap.

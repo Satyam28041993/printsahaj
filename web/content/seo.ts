@@ -185,9 +185,9 @@ export const indexablePages: IndexablePage[] = [
   },
   {
     path: "/work/",
-    title: "Work | Products, Systems & Digital Projects | PrintSahaj",
+    title: "Our Work: Client Websites & CRM Systems | PrintSahaj",
     description:
-      "Websites built for label printing, packaging and industrial companies, plus PrintSahaj products such as PrintVerify and Flexora.",
+      "Websites and CRM systems PrintSahaj built for label printers, packaging makers and machinery companies in Vasai and Mumbai, with screens and features.",
     updated: "2026-12-24",
   },
   {
