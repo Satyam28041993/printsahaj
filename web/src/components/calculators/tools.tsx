@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import { Card, NumberField, Row, SelectField, Stat } from "@/components/flexpack/ui";
 import { formatInr, formatInt, formatNumber } from "@/lib/flexpack/format";
 import { LABEL_RATE_DEFAULTS, labelAreaPer1kSqm, labelRatePerThousand, type LabelRateInput } from "@/lib/labelRate";
-import { gsmFromSample, reamWeightKg, repeatFromTeeth, SHEET_SIZES, sheetUps, threePlyBoard } from "@/lib/printCalc";
+import { MATERIALS } from "@/lib/flexpack/materials";
+import { filmGsm, gsmFromSample, MICRON_PER_GAUGE, micronFromGsm, reamWeightKg, repeatFromTeeth, SHEET_SIZES, sheetUps, threePlyBoard } from "@/lib/printCalc";
 
 const inputs = "grid grid-cols-1 gap-4 sm:grid-cols-2";
 
@@ -48,6 +49,49 @@ export function GsmTool() {
           </div>
         </Card>
       </Split>
+    </div>
+  );
+}
+
+/** Plain films and foil. Metallised grades need a metal add-on, and paper has no fixed density. */
+const PLAIN_FILMS = MATERIALS.filter((item) => item.density !== null && !item.metallised);
+
+export function MicronGsmTool() {
+  const [film, setFilm] = useState({ id: "pet", density: 1.4 });
+  const [micron, setMicron] = useState(12);
+  const [gsm, setGsm] = useState(16.8);
+  const result = filmGsm(micron, film.density);
+  return (
+    <div className="space-y-5">
+      <Card title="Material" hint="Pick a film, or type the density from your data sheet.">
+        <div className={inputs}>
+          <SelectField
+            label="Film or foil"
+            value={film.id}
+            onChange={(id) => setFilm({ id, density: PLAIN_FILMS.find((item) => item.id === id)?.density ?? film.density })}
+            options={PLAIN_FILMS.map((item) => ({ value: item.id, label: item.id === "custom" ? "Paper or other material" : item.label }))}
+          />
+          <NumberField label="Density" unit="g/cm³" value={film.density} onChange={(density) => setFilm({ ...film, density })} />
+        </div>
+      </Card>
+      <div className="grid items-start gap-5 lg:grid-cols-2">
+        <Card title="Micron to GSM">
+          <NumberField label="Thickness" unit="micron" value={micron} onChange={setMicron} />
+          <div className="mt-5">
+            <Stat label="GSM" value={`${formatNumber(result)} g/m²`} />
+          </div>
+          <div className="mt-4">
+            <Row label="Area per kg" value={result > 0 ? `${formatNumber(1000 / result)} m²` : "—"} />
+            <Row label="Same thickness in gauge" value={formatNumber(micron / MICRON_PER_GAUGE, 0)} />
+          </div>
+        </Card>
+        <Card title="GSM to micron">
+          <NumberField label="Film weight" unit="g/m²" value={gsm} onChange={setGsm} />
+          <div className="mt-5">
+            <Stat label="Thickness" value={film.density > 0 ? `${formatNumber(micronFromGsm(gsm, film.density))} micron` : "—"} />
+          </div>
+        </Card>
+      </div>
     </div>
   );
 }

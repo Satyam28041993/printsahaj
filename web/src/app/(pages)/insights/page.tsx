@@ -1,29 +1,28 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageIntro from "@/components/PageIntro";
-import CtaButton from "@/components/landing/CtaButton";
-import { printSahajSite } from "@content/site";
-import { insightsSeo } from "@content/seo";
-import { pageMetadata } from "@/lib/seo";
+import { articlePath, articles, insightsPage } from "@content/insights";
+import { metadataForPath } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata(insightsSeo, {
-  // No articles on this page yet. When the first piece is published:
-  // 1. Remove this robots block (or set index: true).
-  // 2. Add /insights/ to indexablePages in content/seo.ts so it enters sitemap.xml.
-  robots: { index: false, follow: true },
-});
+export const metadata: Metadata = metadataForPath("/insights/");
 
 export default function InsightsPage() {
   return (
-    <PageIntro
-      intent="Insight"
-      title="Insights"
-      description="Notes and writing from PrintSahaj will appear here when there is something worth publishing. There are no articles on this page yet."
-    >
-      <div className="mt-10">
-        <CtaButton href={printSahajSite.ctas.primary.href}>
-          {printSahajSite.ctas.primary.label}
-        </CtaButton>
-      </div>
+    <PageIntro intent="Insight" title={insightsPage.title} description={insightsPage.description}>
+      <ul className="mt-12 space-y-4">
+        {articles.map((article) => (
+          <li key={article.slug}>
+            <Link href={articlePath(article.slug)} className="surface-card block rounded-2xl p-6">
+              <h2 className="font-display text-title font-semibold text-primary">{article.heading}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{article.summary}</p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-10 text-sm leading-relaxed text-muted">
+        Want to run your own numbers? Open the{" "}
+        <Link href="/calculators/" className="font-semibold text-accent underline underline-offset-4">printing and packaging calculators</Link>.
+      </p>
     </PageIntro>
   );
 }

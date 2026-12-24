@@ -74,6 +74,7 @@ export interface PrintSahajSite {
     lines: string[];
     copyright: string;
     caseStudies: NavLink;
+    insights: NavLink;
     legal: NavLink[];
   };
   meta: {
@@ -106,7 +107,7 @@ export const printSahajSite: PrintSahajSite = {
       { label: "Tools", href: "/tools" },
       { label: "Calculators", href: "/calculators" },
       { label: "Work", href: "/work" },
-      // /insights stays on its URL. It returns here when there is a piece to publish.
+      // /insights is linked from the footer; the header has no room for a ninth item at 1024px.
       { label: "About", href: "/about" },
     ],
     callCta: { label: "Call Now", href: "tel:+919650744197", number: "+91 96507 44197" },
@@ -135,6 +136,7 @@ export const printSahajSite: PrintSahajSite = {
     ],
     copyright: "© 2026 PrintSahaj. All rights reserved.",
     caseStudies: { label: "Case studies", href: "/case-studies/" },
+    insights: { label: "Guides", href: "/insights/" },
     legal: [
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },

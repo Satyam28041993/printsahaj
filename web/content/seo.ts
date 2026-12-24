@@ -142,6 +142,13 @@ export const indexablePages: IndexablePage[] = [
     updated: "2026-12-24",
   },
   {
+    path: "/calculators/micron-gsm/",
+    title: "Micron to GSM Calculator & Chart, GSM to Micron | PrintSahaj",
+    description:
+      "Convert micron to GSM or GSM to micron for PET, BOPP, CPP, LDPE, HDPE, nylon and foil. Free calculator with formula, density chart and gauge to micron.",
+    updated: "2026-12-24",
+  },
+  {
     path: "/calculators/label-rate/",
     title: "Label Rate Calculator: Cost per 1,000 Labels | PrintSahaj",
     description:
@@ -219,6 +226,34 @@ export const indexablePages: IndexablePage[] = [
     updated: "2026-12-24",
   },
   {
+    path: "/insights/",
+    title: "Printing & Packaging Guides | PrintSahaj Insights",
+    description:
+      "Short, practical guides for Indian printers and converters: paper GSM, bursting factor and paper sizes, with formulas, charts and worked examples.",
+    updated: "2026-12-24",
+  },
+  {
+    path: "/insights/what-is-gsm-in-paper/",
+    title: "GSM in Paper: Full Form, Meaning, Formula & Chart",
+    description:
+      "GSM full form is grams per square metre. See what paper GSM means, the formula, which GSM suits each print job, and how it changes ream weight.",
+    updated: "2026-12-24",
+  },
+  {
+    path: "/insights/bursting-factor-formula/",
+    title: "Bursting Strength & Bursting Factor (BF) Formula, Chart",
+    description:
+      "Bursting factor formula for kraft paper with examples: BF = bursting strength × 1000 ÷ GSM. BF chart, kPa conversion and 3-ply and 5-ply box working.",
+    updated: "2026-12-24",
+  },
+  {
+    path: "/insights/paper-sizes-india/",
+    title: "Paper Sizes in India: Demy, Crown, Foolscap, A3, A4",
+    description:
+      "Indian printing paper sizes in inches and mm: Demy, Double Demy, Crown, Royal and Foolscap, with A series, RA and SRA sheets and A4 ups per sheet.",
+    updated: "2026-12-24",
+  },
+  {
     path: "/work/",
     title: "Our Work: Client Websites & CRM Systems | PrintSahaj",
     description:
@@ -254,14 +289,6 @@ export const indexablePages: IndexablePage[] = [
     updated: "2026-12-23",
   },
 ];
-
-/** Live, but empty until the first article is published. */
-export const insightsSeo: PageSeo = {
-  path: "/insights/",
-  title: "Insights | PrintSahaj",
-  description:
-    "Notes and writing from PrintSahaj will appear here when there is something worth publishing.",
-};
 
 export function seoFor(path: string): PageSeo {
   const normalised = path === "/" ? "/" : path.endsWith("/") ? path : `${path}/`;
