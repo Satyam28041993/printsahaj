@@ -15,6 +15,7 @@ export interface ToolsContent {
   items: ToolCard[];
 }
 
+/** Old /calculators/?tab=… values. Each now redirects to its own page (content/calculators.ts). */
 export const CALCULATOR_TABS = [
   "label-rate",
   "gsm-weight",
@@ -24,10 +25,6 @@ export const CALCULATOR_TABS = [
 ] as const;
 
 export type CalculatorTab = (typeof CALCULATOR_TABS)[number];
-
-export function isCalculatorTab(value: string | null): value is CalculatorTab {
-  return CALCULATOR_TABS.includes(value as CalculatorTab);
-}
 
 /**
  * Recovered from git history (0237fab) and the live `/calculators` page.
@@ -94,7 +91,7 @@ export const tools: ToolsContent = {
     },
     {
       name: "Label Rate & Matrix Costing",
-      href: "/calculators/?tab=label-rate",
+      href: "/calculators/label-rate/",
       category: "Calculator",
       visual: "label",
       summary:
@@ -103,7 +100,7 @@ export const tools: ToolsContent = {
     },
     {
       name: "GSM to Ream & Sheet Weight",
-      href: "/calculators/?tab=gsm-weight",
+      href: "/calculators/gsm/",
       category: "Calculator",
       visual: "gsm",
       summary:
@@ -112,16 +109,16 @@ export const tools: ToolsContent = {
     },
     {
       name: "Indian Sheet Ups Planner",
-      href: "/calculators/?tab=sheet-ups",
+      href: "/calculators/sheet-ups/",
       category: "Calculator",
       visual: "ups",
       summary:
-        "Mono carton layout optimizer for Demy, Crown, Royal and other Indian sheet sizes.",
+        "Mono carton layout optimizer for Demy, Double Crown and other Indian sheet sizes.",
       status: "Live",
     },
     {
       name: "Flexo Cylinder Repeat",
-      href: "/calculators/?tab=gear-repeat",
+      href: "/calculators/flexo-repeat/",
       category: "Calculator",
       visual: "repeat",
       summary:
@@ -130,7 +127,7 @@ export const tools: ToolsContent = {
     },
     {
       name: "Corrugated Bursting Strength",
-      href: "/calculators/?tab=corrugated-bf",
+      href: "/calculators/corrugated-bf/",
       category: "Calculator",
       visual: "board",
       summary:

@@ -140,7 +140,7 @@ export const homeShowcase: ShowcaseContent = {
       status: "Live",
       promise: "Label Rate & Matrix Costing. Change a number and the rate moves — same formula as the full calculator.",
       chips: ["Real formula", "Runs in your browser", "Roll labels"],
-      cta: { label: "Open the full calculator", href: "/calculators/?tab=label-rate" },
+      cta: { label: "Open the full calculator", href: "/calculators/label-rate/" },
     },
   ],
   miniUi: {
