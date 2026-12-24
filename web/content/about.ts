@@ -45,7 +45,7 @@ export const about = {
       {
         name: "Flexora",
         status: "Live",
-        description: "ERP + HRMS platform designed for flexographic label printing workflows.",
+        description: "ERP designed for flexographic label printing workflows.",
         href: "/products/flexora",
       },
       {

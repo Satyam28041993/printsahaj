@@ -250,7 +250,7 @@ export const solutions = {
     statement: ["The industry may be specific.", "The way we solve problems isn't."] as const,
     primary: {
       name: "Flexora",
-      line: "ERP and HRMS for flexographic label printing.",
+      line: "ERP for flexographic label printing.",
       href: "/products/flexora/",
       link: "See Flexora",
       slug: "flexora",

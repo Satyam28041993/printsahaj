@@ -40,8 +40,8 @@ const flexora: WorkProject = {
   meta: "PrintSahaj product · Flexographic label printing",
   body: "Our own ERP for label printers. It follows a job from the order through plates, press and QC to dispatch.",
   image: "/showcase/hd/flexora-dashboard.webp",
-  alt: "Flexora demo dashboard for a label plant with orders, production stages, stock alerts and dispatch",
-  note: "Demo screen with sample data.",
+  alt: "Design preview of the Flexora dashboard for a label plant, with orders, production stages and dispatch, filled with sample data",
+  note: "Design preview with sample data.",
 };
 
 /** The same four steps on every service page, in the words of /solutions. */
@@ -151,7 +151,7 @@ export const services: Service[] = [
         },
         {
           question: "Can leads from IndiaMART and TradeIndia come in automatically?",
-          answer: "Yes. We have built CRMs that fetch leads from both. You need an account with them that allows it.",
+          answer: "Yes. We have built CRMs that fetch leads from both. TradeIndia needs its API details and IndiaMART needs its Pull API key, both from your own seller account. New leads are then checked every hour.",
         },
         {
           question: "Does it work on a phone?",

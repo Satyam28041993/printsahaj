@@ -44,7 +44,7 @@ Inspect sibling folders before claiming shipped features. Homepage: 4–6 verifi
 | Name | Status / rule |
 |---|---|
 | PrintVerify | In this repo. Product, not the company. |
-| Flexora | Building. ERP + HRMS concept/spec for flexographic labels (PGPL). Do not list unverified modules as live features. Spec: Flexora `Doc/Flexora-Master-Requirements-v1.2.md`. |
+| Flexora | Live. ERP for flexographic labels (PGPL). No HR module in the code, so never write HRMS (Satyam, 24 Dec 2026). Do not list unverified modules as live features. Spec: Flexora `Doc/Flexora-Master-Requirements-v1.2.md`. |
 | Pactech Nexus | Candidate portfolio project. Keep in internal inventory. Do not make an unsupported Live claim. |
 | ATS / LeadTrack | Hold from public portfolio. CONTENT GAP — PUBLIC NAME NEEDS CONFIRMATION. Do not guess ATS LeadTracker, ATS Lead Tracker, LeadTrack, or LeadTrack CRM. |
 | Aivy, SmartTrack, RuchiLeadBot, Ayesha, Birla Opus | Hold. Not public unless source, ship status, and permission are verified. |

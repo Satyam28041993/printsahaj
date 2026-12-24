@@ -40,8 +40,8 @@ export const showcase = {
     },
     {
       name: "Flexora",
-      tag: "ERP + HRMS",
-      description: "ERP and HRMS built around how flexographic label printers actually run.",
+      tag: "ERP",
+      description: "ERP built around how flexographic label printers actually run.",
       href: "/products/flexora",
       icon: "erp",
     },

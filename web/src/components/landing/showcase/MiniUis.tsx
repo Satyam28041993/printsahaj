@@ -55,7 +55,7 @@ function FlexoraUi() {
         ))}
       </div>
       <div className="mu-card mu-in mt-3 flex items-center gap-3" style={idx(6)}>
-        <span className="mu-label">{c.hrmsLabel}</span>
+        <span className="mu-label">{c.pressLabel}</span>
         <span className="flex flex-1 items-end gap-1.5" aria-hidden="true">
           {[60, 85, 70, 95, 80, 55, 90].map((height, i) => (
             <i key={i} className="block flex-1 rounded-sm" style={{ height: height * 0.22, background: "var(--brand-gradient)", opacity: 0.85 }} />

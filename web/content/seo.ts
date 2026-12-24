@@ -89,7 +89,7 @@ export const indexablePages: IndexablePage[] = [
     path: "/products/",
     title: "Products | PrintVerify, Flexora & CRM | PrintSahaj",
     description:
-      "PrintSahaj products: PrintVerify for artwork checks, Flexora ERP + HRMS for flexographic labels, and CRM for printing and packaging teams.",
+      "PrintSahaj products: PrintVerify for artwork checks, Flexora ERP for flexographic label printers, and CRM for printing and packaging teams.",
     updated: "2026-12-24",
   },
   {
@@ -103,7 +103,7 @@ export const indexablePages: IndexablePage[] = [
     path: "/products/flexora/",
     title: "Flexora: ERP for Flexo Label Printing | PrintSahaj",
     description:
-      "Flexora is ERP + HRMS software for flexo label printers. See the demo screens: orders, plates and dies, press, QC, stock and dispatch in one place.",
+      "Flexora is ERP software for flexo label printers: orders, job cards, plates and dies, press planning, material rolls, QC and dispatch in one place.",
     updated: "2026-12-24",
   },
   {
