@@ -41,7 +41,7 @@ export interface ShowcaseContent {
       title: string;
       badges: [string, string];
       columns: { name: string; cards: [string, string][] }[];
-      hrmsLabel: string;
+      pressLabel: string;
     };
     crm: {
       title: string;
@@ -96,8 +96,8 @@ export const homeShowcase: ShowcaseContent = {
       id: "flexora",
       label: "Flexora ERP",
       status: "Live",
-      promise: "ERP + HRMS shaped around how flexographic label printers actually run.",
-      chips: ["ERP", "HRMS", "Flexographic workflows"],
+      promise: "ERP shaped around how flexographic label printers actually run.",
+      chips: ["Job cards", "Plates and dies", "Order to dispatch"],
       cta: { label: "See Flexora", href: "/products/flexora/" },
     },
     {
@@ -146,13 +146,13 @@ export const homeShowcase: ShowcaseContent = {
   miniUi: {
     flexora: {
       title: "Demo data · ERP",
-      badges: ["ERP", "HRMS"],
+      badges: ["ERP", "Labels"],
       columns: [
         { name: "Order", cards: [["SO-2417 · 5,000 labels", "40%"], ["SO-2421 · 12,000 labels", "15%"]] },
         { name: "Job", cards: [["JOB-1182 · 6C + Varnish", "70%"], ["JOB-1179 · 4 COL", "55%"]] },
         { name: "Dispatch", cards: [["DSP-0931 · 12 cartons", "100%"], ["DSP-0928 · 8 cartons", "95%"]] },
       ],
-      hrmsLabel: "HRMS · Attendance 42/45 · Shift A",
+      pressLabel: "Press plan · Day shift",
     },
     crm: {
       title: "Demo data · CRM",

@@ -471,7 +471,7 @@ export const home: HomeContent = {
         name: "Flexora",
         status: "Live",
         positioning:
-          "ERP + HRMS platform designed for flexographic label printing workflows.",
+          "ERP designed for flexographic label printing workflows.",
         href: "/products/flexora",
       },
     ],
@@ -572,7 +572,7 @@ export const home: HomeContent = {
         name: "Flexora",
         kind: "product",
         tag: "Live",
-        description: "ERP + HRMS platform designed for flexographic label printing workflows.",
+        description: "ERP designed for flexographic label printing workflows.",
         href: "/products/flexora",
       },
       {
@@ -672,7 +672,7 @@ export const home: HomeContent = {
       {
         name: "Flexora",
         status: "Live",
-        caption: "ERP + HRMS shaped around order, job and system.",
+        caption: "ERP shaped around order, job and system.",
         href: "/products/flexora",
         visual: "flexora",
       },
@@ -746,7 +746,7 @@ export const home: HomeContent = {
         category: "Product",
         status: "Live",
         description:
-          "ERP + HRMS platform designed for flexographic label printing workflows.",
+          "ERP designed for flexographic label printing workflows.",
         url: "/products/flexora",
         public: true,
       },

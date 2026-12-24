@@ -3,8 +3,8 @@ import type { HomeFaqContent } from "./home";
 /**
  * Longer copy for /products/, /products/flexora/, /crm/, /work/ and /contact/.
  *
- * Screens are demo screens with sample data. The Flexora copy describes only
- * what those demo screens show, and the CRM copy only what opens in the live
+ * Screens are demo screens with sample data. The Flexora feature list
+ * describes only what is built in the flexora_erp code (it has no HR module), and the CRM copy only what opens in the live
  * demo at /crm/demo/. Add a feature here once it can be seen in one of them.
  */
 
@@ -58,33 +58,33 @@ export const productsPage = {
 };
 
 export const flexoraPage = {
-  lead: "Flexora is ERP + HRMS software shaped around how flexographic label printers actually run. A label job moves through plates, dies, the press and QC before it ships, and Flexora is laid out in that same order.",
+  lead: "Flexora is ERP software shaped around how flexographic label printers actually run. A label job moves through plates, dies, the press and QC before it ships, and Flexora is laid out in that same order.",
   shots: [
     {
       src: "/showcase/hd/flexora-dashboard.webp",
       width: 2000,
       height: 1250,
-      alt: "Flexora demo dashboard for a label plant: open orders, jobs in production, plates pending, production stage funnel, pending dispatch and low stock alerts",
-      caption: "Plant dashboard. Demo screen with sample data.",
+      alt: "Design preview of the Flexora plant dashboard with open orders, jobs in production, production stages and pending dispatch, filled with sample data",
+      caption: "Plant dashboard. Design preview with sample data.",
     },
     {
       src: "/showcase/hd/flexora-flow.webp",
       width: 2000,
       height: 1250,
-      alt: "Flexora demo screen showing nine stages of a label job from order in to shipping, with the press stage active",
-      caption: "One job, stage by stage. Demo screen with sample data.",
+      alt: "Design preview showing nine stages of a label job from order in to shipping, with the press stage active",
+      caption: "One job, stage by stage. Design preview with sample data.",
     },
   ] satisfies PageShot[],
   features: {
-    heading: "What the demo screens show",
-    intro: "These are the parts of a label plant you can follow in the Flexora demo screens above.",
+    heading: "What Flexora does",
+    intro: "These are the parts you can use today, in the order a label job moves through them.",
     items: [
-      { title: "Orders and jobs", body: "Open orders and the jobs in production, counted on one dashboard." },
-      { title: "Plates and dies", body: "Pre-press and tooling sit before the press stage, so a pending plate is visible early." },
-      { title: "Production stages", body: "Pre-press, plates and dies, press, post-press, QC hold and ready to ship, with the jobs at each stage." },
-      { title: "Quality", body: "QC rejections grouped by reason, such as colour mismatch, register or barcode scan fail." },
-      { title: "Materials and stores", body: "Low stock alerts for film, adhesive and ink that have dropped below the reorder level." },
-      { title: "Dispatch", body: "Finished jobs waiting to go out, with roll quantity, promised date and status." },
+      { title: "Orders and job cards", body: "Enter the customer's PO with its delivery date, then make the job card with material, colours, winding direction and special instructions." },
+      { title: "Plates and dies", body: "Each plate and die has a code, rack location, condition, revision and running count, so you know what is ready before the job starts." },
+      { title: "Press planning and stages", body: "Jobs are queued by machine and shift, then move from approval and plate to schedule, post-press and dispatch. Setup time, downtime and waste are logged." },
+      { title: "Material rolls", body: "Rolls are received, issued to a job and returned as separate entries, so you can compare planned, issued and used metres for each job." },
+      { title: "Quality checks", body: "Checks for incoming material, press start-up and final inspection. A failed check is recorded with its reason." },
+      { title: "Packing and dispatch", body: "Packing lists by box and roll, and delivery challans that show the dispatched and balance quantity." },
     ],
   } satisfies FeatureSection,
   faq: {
@@ -96,7 +96,7 @@ export const flexoraPage = {
       },
       {
         question: "Is the data in these pictures from a real plant?",
-        answer: "No. The screens use sample data. We do not show a client's orders, stock or rates.",
+        answer: "No. They are design previews with sample data, so some panels differ from the screens in the software. We do not show a client's orders, stock or rates.",
       },
       {
         question: "How do I see it?",
@@ -276,10 +276,10 @@ export const workPage = {
       {
         name: "Lead Track CRM",
         meta: "PrintSahaj product · Basic lead management",
-        body: "Enquiries from TradeIndia and IndiaMART come in on their own, so nobody has to copy them into a sheet.",
+        body: "Enquiries from TradeIndia come in on their own every hour, so nobody has to copy them into a sheet.",
         points: [
-          "Automatic lead fetch from TradeIndia and IndiaMART",
-          "Every lead with its status and owner",
+          "Automatic lead fetch from TradeIndia",
+          "Every lead with its status",
           "Follow-ups and customer list",
           "Analytics and export",
         ],

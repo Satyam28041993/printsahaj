@@ -50,7 +50,7 @@ export default function ProductChapters() {
                 {flexora.name}
               </h2>
               <div data-m="reveal">
-                <p data-m-child className="mt-4 max-w-sm text-muted">ERP + HRMS for flexographic label businesses.</p>
+                <p data-m-child className="mt-4 max-w-sm text-muted">ERP for flexographic label businesses.</p>
                 <Link data-m-child href={flexora.href} className="founder-linkedin mt-6">
                   Flexora page
                 </Link>
