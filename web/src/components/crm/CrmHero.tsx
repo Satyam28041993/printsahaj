@@ -19,7 +19,7 @@ export default function CrmHero() {
             <br />
             <span className="hero-accent-text">{crmHero.headingAccent}</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-xl text-base text-muted sm:text-lg">{crmHero.standfirst}</p>
+          <p className="mx-auto mt-6 max-w-xl text-[1rem] text-muted sm:text-lg">{crmHero.standfirst}</p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <GlowButton href={crmHero.primaryCta.href}>{crmHero.primaryCta.label}</GlowButton>

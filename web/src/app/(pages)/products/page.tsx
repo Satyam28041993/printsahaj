@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageIntro from "@/components/PageIntro";
 import CtaButton from "@/components/landing/CtaButton";
+import { FeatureGrid } from "@/components/PageSections";
+import { crmProduct, productsPage } from "@content/productPages";
 import { home } from "@content/home";
 import { printSahajSite } from "@content/site";
 import { metadataForPath } from "@/lib/seo";
@@ -16,7 +18,7 @@ export default function ProductsPage() {
       description={home.selectedProducts.supporting}
     >
       <ul className="mt-10 space-y-4">
-        {home.selectedProducts.items.map((product) => (
+        {[...home.selectedProducts.items, crmProduct].map((product) => (
           <li key={product.name}>
             <Link
               href={product.href}
@@ -35,7 +37,9 @@ export default function ProductsPage() {
           </li>
         ))}
       </ul>
-      <div className="mt-10">
+      <FeatureGrid content={productsPage.choose} />
+      <p className="mt-10 text-sm leading-relaxed text-muted">{productsPage.custom}</p>
+      <div className="mt-6">
         <CtaButton href={printSahajSite.ctas.primary.href}>
           {printSahajSite.ctas.primary.label}
         </CtaButton>

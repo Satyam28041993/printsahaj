@@ -1,3 +1,4 @@
+import Analytics from "@/components/Analytics";
 import SiteNav from "@/components/landing/SiteNav";
 import SiteFooter from "@/components/landing/SiteFooter";
 
@@ -20,6 +21,7 @@ export default function PagesLayout({
         {children}
       </main>
       <SiteFooter />
+      <Analytics />
     </div>
   );
 }
