@@ -85,6 +85,36 @@ export const indexablePages: PageSeo[] = [
       "Free printing and packaging calculators for label rate, GSM, sheet ups, gear repeat, corrugated BF, and flexible packaging costing.",
   },
   {
+    path: "/calculators/gsm/",
+    title: "GSM Calculator: Paper GSM, Ream Weight & Cost | PrintSahaj",
+    description:
+      "Free GSM calculator for paper and board. Find GSM from a cut sample, or ream weight and cost per sheet from size and GSM, with formula and chart.",
+  },
+  {
+    path: "/calculators/label-rate/",
+    title: "Label Rate Calculator: Cost per 1,000 Labels | PrintSahaj",
+    description:
+      "Free label rate calculator for roll labels. Cost per label and per 1,000 from size, gaps, paper rate per m², ink, varnish and wastage.",
+  },
+  {
+    path: "/calculators/sheet-ups/",
+    title: "Sheet Ups Calculator & Demy Paper Size Chart | PrintSahaj",
+    description:
+      "Count how many ups fit on Demy, Double Demy, Double Crown and other Indian sheet sizes, straight or rotated, with a size chart in inches and mm.",
+  },
+  {
+    path: "/calculators/flexo-repeat/",
+    title: "Flexo Repeat Calculator: Teeth to mm, 1/8 CP | PrintSahaj",
+    description:
+      "Convert gear teeth to flexo repeat length in mm and inches at 1/8 inch circular pitch, with pitch diameter, formula and a teeth-to-repeat chart.",
+  },
+  {
+    path: "/calculators/corrugated-bf/",
+    title: "Bursting Strength & BF Calculator, 3-Ply | PrintSahaj",
+    description:
+      "Bursting factor formula and calculator for 3-ply corrugated board. Get board GSM and estimated bursting strength from liner GSM, flute GSM and BF.",
+  },
+  {
     path: "/calculators/flexible/",
     title: "Flexible Packaging Calculators | GSM, Cost, Cylinder & Ink | PrintSahaj",
     description:

@@ -202,7 +202,7 @@ export const solutions = {
       lines: ["Turn everyday business data into something useful."] as const,
       body: ["Your business already has data.", "The challenge is making it easy to understand and use."] as const,
       examples: ["Calculators", "Reports", "Dashboards", "Tracking tools", "Cost analysis", "Performance monitoring"] as const,
-      link: { label: "Open the full calculator", href: "/calculators/?tab=label-rate" },
+      link: { label: "Open the full calculator", href: "/calculators/label-rate/" },
     },
   },
   trust: {
@@ -276,7 +276,7 @@ export const solutions = {
       {
         name: "Label Rate",
         line: "Roll-label costing from size, paper, ink and wastage.",
-        href: "/calculators/?tab=label-rate",
+        href: "/calculators/label-rate/",
         link: "Open the full calculator",
         resultLabel: "Per 1,000 labels",
       },

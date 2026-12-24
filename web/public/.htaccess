@@ -15,6 +15,19 @@ DirectoryIndex index.html
   RewriteRule ^index\.html$ / [R=301,L]
 
   RewriteRule ^verification/?$ /tools/artwork-verification/ [R=301,L]
+
+  # The calculators were tabs on one page until Dec 2026. Each has its own page
+  # now; the trailing ? drops the old query string.
+  RewriteCond %{QUERY_STRING} (^|&)tab=gsm-weight(&|$)
+  RewriteRule ^calculators/?$ /calculators/gsm/? [R=301,L]
+  RewriteCond %{QUERY_STRING} (^|&)tab=label-rate(&|$)
+  RewriteRule ^calculators/?$ /calculators/label-rate/? [R=301,L]
+  RewriteCond %{QUERY_STRING} (^|&)tab=sheet-ups(&|$)
+  RewriteRule ^calculators/?$ /calculators/sheet-ups/? [R=301,L]
+  RewriteCond %{QUERY_STRING} (^|&)tab=gear-repeat(&|$)
+  RewriteRule ^calculators/?$ /calculators/flexo-repeat/? [R=301,L]
+  RewriteCond %{QUERY_STRING} (^|&)tab=corrugated-bf(&|$)
+  RewriteRule ^calculators/?$ /calculators/corrugated-bf/? [R=301,L]
 </IfModule>
 
 # Every route is exported as <route>/index.html (next.config.ts sets
