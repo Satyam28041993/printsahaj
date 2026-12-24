@@ -55,7 +55,7 @@ export const indexablePages: IndexablePage[] = [
     title: "Products | PrintVerify, Flexora & CRM | PrintSahaj",
     description:
       "PrintSahaj products: PrintVerify for artwork checks, Flexora ERP + HRMS for flexographic labels, and CRM for printing and packaging teams.",
-    updated: "2026-12-23",
+    updated: "2026-12-24",
   },
   {
     path: "/products/printverify/",
@@ -68,7 +68,7 @@ export const indexablePages: IndexablePage[] = [
     path: "/products/flexora/",
     title: "Flexora: ERP for Flexo Label Printing | PrintSahaj",
     description:
-      "Flexora is an ERP + HRMS platform designed for flexographic label printing workflows.",
+      "Flexora is ERP + HRMS software for flexo label printers. See the demo screens: orders, plates and dies, press, QC, stock and dispatch in one place.",
     updated: "2026-12-24",
   },
   {
@@ -76,7 +76,7 @@ export const indexablePages: IndexablePage[] = [
     title: "Custom CRM for Printing & Packaging Teams | PrintSahaj",
     description:
       "Follow a customer from the first call to dispatch — a CRM built for the way printing and packaging teams actually work.",
-    updated: "2026-12-23",
+    updated: "2026-12-24",
   },
   {
     path: "/tools/",
@@ -185,16 +185,16 @@ export const indexablePages: IndexablePage[] = [
   },
   {
     path: "/work/",
-    title: "Work | Products, Systems & Digital Projects | PrintSahaj",
+    title: "Our Work: Client Websites & CRM Systems | PrintSahaj",
     description:
-      "A selection of products, systems and digital work built around practical business problems.",
-    updated: "2026-12-23",
+      "Websites and CRM systems PrintSahaj built for label printers, packaging makers and machinery companies in Vasai and Mumbai, with screens and features.",
+    updated: "2026-12-24",
   },
   {
     path: "/contact/",
     title: "Contact PrintSahaj | Websites, CRM, ERP & Automation",
     description:
-      "Tell us what you are trying to improve. PrintSahaj builds websites, custom CRM and ERP software, automation and Digital Growth & Marketing systems.",
+      "Call, WhatsApp or email PrintSahaj in Sativali, Vasai East, Maharashtra for websites, custom CRM and ERP software, automation and digital marketing.",
     updated: "2026-12-24",
   },
   {
@@ -202,7 +202,7 @@ export const indexablePages: IndexablePage[] = [
     title: "Privacy Policy | PrintSahaj",
     description:
       "How PrintSahaj handles client data isolation and privacy for packaging artwork, business files and project information.",
-    updated: "2026-12-23",
+    updated: "2026-12-24",
   },
   {
     path: "/terms/",

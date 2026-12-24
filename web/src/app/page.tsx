@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Analytics from "@/components/Analytics";
 import SiteNav from "@/components/landing/SiteNav";
 import ScrollProgress from "@/components/landing/ScrollProgress";
 import HomeHero from "@/components/landing/HomeHero";
@@ -45,6 +46,7 @@ export default function HomePage() {
       </main>
       <SiteFooter />
       <MobileCtaBar />
+      <Analytics />
     </div>
   );
 }

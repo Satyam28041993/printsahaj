@@ -59,6 +59,13 @@ export default function PrivacyPage() {
               For high-security pharmaceutical packaging printers and ISO-certified security printers, PrintSahaj provides localized on-premises Docker appliance deployments that operate 100% within your factory intranet air-gap.
             </p>
           </section>
+
+          <section className="space-y-3">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">5. Website Analytics</h2>
+            <p>
+              This website uses Google Analytics to count visits and see which pages are useful. Google Analytics sets cookies and receives details such as the page you opened, your device type and your approximate location. You can block it with your browser settings or Google&apos;s opt-out add-on.
+            </p>
+          </section>
         </div>
       </div>
     </div>
