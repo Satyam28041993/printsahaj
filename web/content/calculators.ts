@@ -1,11 +1,16 @@
+import { getMaterial } from "../src/lib/flexpack/materials";
+import { filmGsm } from "../src/lib/printCalc";
 import type { CalculatorTab } from "./tools";
 
-/** Copy for the five standalone calculators. Formulas live in src/lib/printCalc.ts and labelRate.ts. */
+/** Films shown in the micron to GSM chart. Densities come from the flexible packaging materials table. */
+const CHART_FILMS = ["pet", "bopp", "cpp", "ldpe", "hdpe", "bopa", "alu"].map(getMaterial);
+
+/** Copy for the standalone calculators. Formulas live in src/lib/printCalc.ts and labelRate.ts. */
 export interface CalculatorPageContent {
   slug: string;
   path: string;
-  /** Value this calculator had as /calculators/?tab=… — public/.htaccess redirects it here. */
-  oldTab: CalculatorTab;
+  /** Value this calculator had as /calculators/?tab=… — public/.htaccess redirects it here. New pages never had one. */
+  oldTab?: CalculatorTab;
   /** Short name for buttons and breadcrumbs */
   name: string;
   summary: string;
@@ -62,7 +67,7 @@ export const calculatorPages: CalculatorPageContent[] = [
       {
         question: "Can GSM be converted to mm or microns?",
         answer:
-          "Not from GSM alone. Thickness also depends on how dense the paper is, so two 300 GSM boards can have different thickness. If you know the density in g/cm³, thickness in microns = GSM ÷ density.",
+          "Not from GSM alone. Thickness also depends on how dense the paper is, so two 300 GSM boards can have different thickness. If you know the density in g/cm³, thickness in microns = GSM ÷ density. The micron to GSM calculator does this for you.",
       },
       {
         question: "Does this work for fabric?",
@@ -72,6 +77,62 @@ export const calculatorPages: CalculatorPageContent[] = [
       {
         question: "What if my packet does not have 500 sheets?",
         answer: "Divide the ream weight by 500 and multiply by the number of sheets in your packet.",
+      },
+    ],
+  },
+  {
+    slug: "micron-gsm",
+    path: "/calculators/micron-gsm/",
+    name: "Micron to GSM Calculator",
+    summary: "Convert film thickness in microns to GSM and back, for PET, BOPP, CPP, LDPE, nylon and foil.",
+    heading: "Micron to GSM Calculator for Films and Foil",
+    lead: "Convert microns to GSM, or GSM to microns, for PET, BOPP, CPP, polythene, nylon and aluminium foil. Change the density to match your own film or paper.",
+    formulaHeading: "Micron to GSM formula",
+    formulas: [
+      "GSM = Micron × Density (g/cm³)",
+      "Micron = GSM ÷ Density (g/cm³)",
+      "Micron = Gauge × 0.254",
+    ],
+    formulaNotes: [
+      "A layer 1 micron thick over 1 square metre has a volume of 1 cm³. That is why the density in g/cm³ gives the GSM directly.",
+      "Gauge is a thickness unit used for polythene: 100 gauge is one thousandth of an inch, or 25.4 microns. The trade often rounds it to 25.",
+      "Metallised film adds a little metal weight on top. For film already in your factory, a weighed sample is better than any calculated GSM.",
+    ],
+    exampleHeading: "Worked examples",
+    exampleSteps: [
+      "12 micron PET at 1.40 g/cm³: 12 × 1.40 = 16.8 GSM.",
+      "20 micron BOPP at 0.905 g/cm³: 20 × 0.905 = 18.1 GSM.",
+      "A polythene film weighs 46.1 GSM at 0.922 g/cm³: 46.1 ÷ 0.922 = 50 microns.",
+      "200 gauge polythene: 200 × 0.254 = 50.8 microns.",
+    ],
+    table: {
+      heading: "Micron to GSM chart",
+      note: `GSM at nominal density in g/cm³: ${CHART_FILMS.map((film) => `${film.label} ${film.density}`).join(", ")}. Matte, pearl and blended grades differ, so use the density on your supplier's data sheet.`,
+      columns: ["Micron", ...CHART_FILMS.map((film) => film.label)],
+      rows: [10, 12, 15, 18, 20, 25, 30, 40, 50, 60, 80, 100].map((micron) => [
+        String(micron),
+        ...CHART_FILMS.map((film) => filmGsm(micron, film.density ?? 0).toFixed(1)),
+      ]),
+    },
+    faq: [
+      {
+        question: "Is 1 micron equal to 1 GSM?",
+        answer:
+          "Only for a material with a density of 1 g/cm³. BOPP is lighter, so 20 microns is about 18.1 GSM. PET is heavier, so 20 microns is 28 GSM.",
+      },
+      {
+        question: "How do I convert paper GSM to microns?",
+        answer:
+          "Paper has no single density, so you need the figure for your grade. Divide GSM by density in g/cm³, or multiply GSM by bulk in cm³/g if the mill gives bulk. For example, 80 GSM paper with a bulk of 1.25 is 100 microns thick.",
+      },
+      {
+        question: "How do I get the GSM of a laminate?",
+        answer:
+          "Work out each film separately and add them, then add the dry adhesive and ink. The laminate GSM calculator in the flexible packaging section does this layer by layer.",
+      },
+      {
+        question: "How many square metres are in one kg of film?",
+        answer: "Divide 1,000 by the GSM. A 16.8 GSM film gives 1,000 ÷ 16.8 = 59.5 square metres per kg.",
       },
     ],
   },

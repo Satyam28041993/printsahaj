@@ -1,8 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import ChartTable from "@/components/ChartTable";
+import FormulaList from "@/components/FormulaList";
 import { calculatorPages, type CalculatorPageContent } from "@content/calculators";
 import { flexpack } from "@content/flexpack";
+import { articlePath, articles } from "@content/insights";
 import { SITE_URL } from "@content/seo";
 
 const h2 = "font-display text-title font-semibold text-primary";
@@ -28,6 +31,8 @@ export default function CalculatorPage({ page, children }: { page: CalculatorPag
     ...flexpack.tools.map((tool) => ({ name: tool.name, href: tool.href })),
   ];
 
+  const guide = articles.find((item) => item.calculator.href === page.path);
+
   return (
     <div className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(page)) }} />
@@ -50,13 +55,7 @@ export default function CalculatorPage({ page, children }: { page: CalculatorPag
       <div className="mt-14 max-w-3xl space-y-12">
         <section aria-labelledby="formula">
           <h2 id="formula" className={h2}>{page.formulaHeading}</h2>
-          <ul className="mt-4 space-y-2">
-            {page.formulas.map((formula) => (
-              <li key={formula} className="rounded-xl border border-hairline bg-sunken px-4 py-3 font-mono text-xs leading-relaxed text-primary sm:text-sm">
-                {formula}
-              </li>
-            ))}
-          </ul>
+          <FormulaList formulas={page.formulas} />
           {page.formulaNotes.map((note) => (
             <p key={note} className="mt-3 text-sm leading-relaxed text-muted">{note}</p>
           ))}
@@ -82,22 +81,7 @@ export default function CalculatorPage({ page, children }: { page: CalculatorPag
                 )}
               </p>
             )}
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full text-left text-sm tabular-nums">
-                <thead>
-                  <tr className="border-b border-hairline text-xs text-muted">
-                    {page.table.columns.map((column) => <th key={column} scope="col" className="whitespace-nowrap py-2 pr-4 font-semibold">{column}</th>)}
-                  </tr>
-                </thead>
-                <tbody>
-                  {page.table.rows.map((row) => (
-                    <tr key={row.join("|")} className="border-b border-hairline text-primary">
-                      {row.map((cell, index) => <td key={index} className="whitespace-nowrap py-2 pr-4">{cell}</td>)}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ChartTable columns={page.table.columns} rows={page.table.rows} />
           </section>
         )}
 
@@ -112,6 +96,16 @@ export default function CalculatorPage({ page, children }: { page: CalculatorPag
             ))}
           </dl>
         </section>
+
+        {guide && (
+          <section aria-labelledby="guide">
+            <h2 id="guide" className={h2}>Read the guide</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              <Link href={articlePath(guide.slug)} className="font-semibold text-accent underline underline-offset-4">{guide.heading}</Link>
+              : {guide.summary}
+            </p>
+          </section>
+        )}
 
         <section aria-labelledby="related">
           <h2 id="related" className={h2}>More calculators</h2>

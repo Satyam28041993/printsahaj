@@ -15,6 +15,19 @@ export function gsmFromSample(weightG: number, lengthCm: number, widthCm: number
   return finite((weightG * 10_000) / (lengthCm * widthCm));
 }
 
+/** Film or foil GSM: micron × density in g/cm³. */
+export function filmGsm(micron: number, density: number): number {
+  return micron * density;
+}
+
+/** Thickness in micron from GSM and density in g/cm³. 0 when no density is given. */
+export function micronFromGsm(gsm: number, density: number): number {
+  return finite(gsm / density);
+}
+
+/** 100 gauge = 1/1000 inch = 25.4 micron. */
+export const MICRON_PER_GAUGE = 0.254;
+
 export interface SheetSize {
   id: string;
   /** Trade name, only where an Indian mill publishes it for this size. */
