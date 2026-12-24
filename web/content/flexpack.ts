@@ -17,7 +17,7 @@ export interface ComingTool {
 
 export const flexpack = {
   kicker: "Flexible packaging · free calculators",
-  heading: "Flexible packaging costing, sahi formula ke saath.",
+  heading: "Flexible Packaging Calculators",
   intro:
     "Laminate GSM, pouch cost, cylinder spread and ink / adhesive consumption for gravure and flexo converters. Formulas and film densities are sourced. Rates are yours — every example rupee is labelled Example.",
   rateBook: {

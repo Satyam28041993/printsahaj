@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { artworkTool } from "@content/tools";
 import { metadataForPath } from "@/lib/seo";
 
@@ -8,6 +9,7 @@ export const metadata: Metadata = metadataForPath("/tools/artwork-verification/"
 export default function ArtworkVerificationToolPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
+      <BreadcrumbJsonLd trail={[{ name: "Tools", path: "/tools/" }, { name: "PrintVerify", path: "/tools/artwork-verification/" }]} />
       <Link
         href={artworkTool.backHref}
         className="text-sm text-teal-700 hover:underline dark:text-teal-400"
@@ -23,6 +25,11 @@ export default function ArtworkVerificationToolPage() {
       </h1>
       <p className="mt-4 text-slate-600 dark:text-slate-300">
         {artworkTool.summary}
+      </p>
+      <p className="mt-4 text-sm">
+        <Link href="/products/printverify/" className="text-teal-700 underline-offset-4 hover:underline dark:text-teal-400">
+          About PrintVerify
+        </Link>
       </p>
 
       <div className="mt-8">
